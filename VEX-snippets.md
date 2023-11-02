@@ -120,6 +120,10 @@ printf('%s', sort(int_numbers));
 // Result: {1, 2, 3, 4, 5, 6}
 printf('%s', reverse(sort(int_numbers)));
 // Result: {6, 5, 4, 3, 2, 1}
+
+// Initialize array with variables
+int num = 2;
+int nums[] = array(0, 1, num);
 ```
 
 #### Get and set attribute values
