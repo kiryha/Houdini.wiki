@@ -911,10 +911,10 @@ function vector get_cartesian_position(float h_angle, v_angle){
 
 function void add_face(int points[]; int upper_left, upper_right, lower_right, lower_left){
     int prim = addprim(geoself(), "poly");
-    addvertex(0, prim, points[upper_left]);
-    addvertex(0, prim, points[upper_right]);
-    addvertex(0, prim, points[lower_right]);
     addvertex(0, prim, points[lower_left]);
+    addvertex(0, prim, points[lower_right]);
+    addvertex(0, prim, points[upper_right]);
+    addvertex(0, prim, points[upper_left]);
 }
 
 
