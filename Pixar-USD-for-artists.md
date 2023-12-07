@@ -24,15 +24,14 @@ We go a bit further and export scene geometry from Maya 2023. Create any polygon
 
 ```Python
 """
-Export geometry from Maya scene to USD file
+Export geometry from Maya scene to USD file. Short version
 """
 
-import os
 from pxr import Usd, UsdGeom
 import pymel.core as pm
 
 # Create USD stage
-usd_file_path = 'D:/maya_geometry.usda'
+usd_file_path = f'D:/maya_geometry.usda'
 
 # Create USD stage and root object
 stage = Usd.Stage.CreateNew(usd_file_path)
@@ -40,23 +39,18 @@ root_xform = UsdGeom.Xform.Define(stage, '/')
 
 for mesh in pm.ls(type='mesh'):
 
-    # Initialize geometry data
-    vertex_positions = []
-    face_vertex_counts = []
-    face_vertex_indices = []
-
     # Create a USD Mesh primitive for the mesh object
     usd_mesh = UsdGeom.Mesh.Define(stage, root_xform.GetPath().AppendChild(mesh.getParent().name()))
+    
+    # int[] faceVertexCounts, int[] faceVertexIndices
+    face_vertex_counts, face_vertex_indices = mesh.getVertices()
 
-    # Iterate over the faces/vertices and collect geometry data
-    for face in mesh.faces:
-        vertex_indexes = face.getVertices()
-        face_vertex_counts.append(len(vertex_indexes))
-        for vertex_index in vertex_indexes:
-            vertex = mesh.vtx[vertex_index]
-            vertex_position = vertex.getPosition()
-            vertex_positions.append((vertex_position[0], vertex_position[1], vertex_position[2]))
-            face_vertex_indices.append(vertex_index)
+    vertex_positions = []  # point3f[] points
+    for vertex_index in sorted(face_vertex_indices):
+        vertex = mesh.vtx[vertex_index]
+        position = tuple(vertex.getPosition(space='world'))
+        if position not in vertex_positions:
+            vertex_positions.append(position)
 
     # Set the collected attributes for the USD Mesh
     usd_mesh.GetPointsAttr().Set(vertex_positions)
