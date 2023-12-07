@@ -4,6 +4,7 @@
   - [Tools](tools)
   - [Tutorials](pipeline-tutorials)
 * Learn
+  - [USD](pixar-usd-for-artists)
   - [Houdini basics](houdini-basics)
   - [Programming basics](Programming-basics)
   - [Math basics](Math-basics)
