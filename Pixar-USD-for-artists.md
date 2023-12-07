@@ -20,7 +20,14 @@ You will need Python37 and USD Python API. Install Python from the internet. For
 ## Hello USD World!
 Pixar [USD Hello World tutorial](https://openusd.org/release/tut_helloworld.html) is amazing. Once you have USD Python API installed it is easy to build your first USD scene.
 
-We go a bit further with Maya.
+We go a bit further and export scene geometry from Maya 2023. Create any polygons in current scene and run this script:
+
+```Python
+from pxr import Usd, UsdGeom
+import pymel.core as pm
+
+scene_geometry = pm.ls(type='mesh')
+```
 
 # Links
 [Pixar USD Documentation](https://openusd.org/release/tut_usd_tutorials.html)
