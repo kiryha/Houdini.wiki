@@ -34,9 +34,6 @@ import pymel.core as pm
 # Create USD stage
 usd_file_path = 'D:/maya_geometry.usda'
 
-if os.path.exists(usd_file_path):
-    os.remove(usd_file_path)
-
 # Create USD stage and root object
 stage = Usd.Stage.CreateNew(usd_file_path)
 root_xform = UsdGeom.Xform.Define(stage, '/')
