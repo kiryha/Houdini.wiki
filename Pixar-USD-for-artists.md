@@ -12,3 +12,6 @@ PROMO.saveToUSD(city)
 ```
 
 This PROMO then can be used as a middle layer in the text-to-3d Large Language Model. 
+
+# USD Python API
+In 
