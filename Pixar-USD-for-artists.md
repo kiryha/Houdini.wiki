@@ -11,7 +11,8 @@ city = PROMO.createCity(parameters)
 PROMO.saveToUSD(city)
 ```
 
-This PROMO then can be used as a middle layer in the text-to-3d Large Language Model. 
+This PROMO can be a middle layer in the **text-to-3d** Large Language Model. 
 
 # USD Python API
-In 
+## Pre-requizits 
+You will need Python37 and USD Python API. Install Python from the internet. Fortunately, the compiled USD Python API already exists and can be installed with `pip install usd-core`.
