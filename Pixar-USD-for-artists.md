@@ -17,5 +17,10 @@ This PROMO can be a middle layer in the **text-to-3d** Large Language Model.
 ## Prerequisites
 You will need Python37 and USD Python API. Install Python from the internet. Fortunately, the compiled USD Python API already exists and can be installed with `pip install usd-core`.
 
+## Hello USD World!
+Pixar [USD Hello World tutorial](https://openusd.org/release/tut_helloworld.html) is amazing. Once you have USD Python API installed it is easy to build your first USD scene.
+
+We go a bit further with Maya.
+
 # Links
 [Pixar USD Documentation](https://openusd.org/release/tut_usd_tutorials.html)
