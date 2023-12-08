@@ -99,14 +99,14 @@ def export_geometry():
 export_geometry()
 ```
 
-And if we wand to export geometry from Houdini Geometry context it would be even simpler:
+If we need to export geometry from the Houdini geometry context it would be even simpler. The snippet below is a basic solution, you can examine more detailed exporter [here](https://github.com/kiryha/Houdini/blob/master/Eve/tools/usd/houdini_export_geometry.py)
 
 ### Export geometry to USD from Houdini
 ```Python
 """
-Export geometry from Houdini geometry context.
+Export geometry from the Houdini geometry context.
 
-Create Python node in Geometry context and connect your geometry to the first input.
+Create a Python node in a Geometry context and connect your geometry to the first input.
 """
 
 import random
