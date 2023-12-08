@@ -99,7 +99,7 @@ def export_geometry():
 export_geometry()
 ```
 
-If we need to export geometry from the Houdini geometry context it would be even simpler. The snippet below is a basic solution, you can examine more detailed exporter [here](https://github.com/kiryha/Houdini/blob/master/Eve/tools/usd/houdini_export_geometry.py)
+If we need to export geometry from the Houdini geometry context it would be even simpler. The snippet below is a basic solution, you can examine a more detailed [USD exporter](/Eve/tools/usd/houdini_export_geometry.py) which includes normals and potentially other stuff.
 
 ### Export geometry to USD from Houdini
 ```Python
