@@ -34,7 +34,7 @@ import pymel.core as pm
 
 def get_geometry_data(mesh):
     """
-    Get mesh geometry data
+    Get points data for each face for USD file record
     """
 
     points = []  # World position coordinates (tuples) for each geometry point (point3f[] points)
