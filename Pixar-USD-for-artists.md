@@ -169,6 +169,7 @@ def export_geometry():
 export_geometry()
 ```
 
+### Procedurally generate geometry
 Ok, we now can export existing geometry from Maya or Houdini. But what about creating a geometry? How we can manage to build meshes with Python and save them to a USD file?
 
 We already have the exporting part done, we retrieve "points", "face_vertex_counts", and "face_vertex_indices" attributes from mesh and feed them to our USD file to store geometry. Those are the key attributes we need to manipulate to define geometry. The USD file of a single quad looks like this:
