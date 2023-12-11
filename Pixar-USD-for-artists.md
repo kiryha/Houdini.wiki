@@ -169,5 +169,28 @@ def export_geometry():
 export_geometry()
 ```
 
+Ok, we now can export existing geometry from Maya or Houdini. But what about creating a geometry? How we can manage to build meshes with Python and save them to a USD file?
+
+We already have the exporting part done, we retrieve "points", "face_vertex_counts", and "face_vertex_indices" attributes from mesh and feed them to our USD file to store geometry. Those are the key attributes we need to manipulate to define geometry. The USD file of a single quad looks like this:
+
+```c
+#usda 1.0
+
+def Xform "Root"
+{
+    def Mesh "super_plane"
+    {
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 3, 2]
+        uniform token orientation = "leftHanded"
+        point3f[] points = [(-1, 0, -1), (1, 0, -1), (-1, 0, 1), (1, 0, 1)]
+        uniform token subdivisionScheme = "none"
+    }
+}
+```
+
+The **faceVertexIndices** array contains
+
+
 # Links
 [Pixar USD Documentation](https://openusd.org/release/tut_usd_tutorials.html)
