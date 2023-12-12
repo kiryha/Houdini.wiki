@@ -16,12 +16,12 @@ This PROMO can be a middle layer in the **text-to-3d** Large Language Model.
 
 # USD Python API
 ## Prerequisites
-You will need Python37 and USD Python API. Install Python from the internet. Fortunately, the compiled USD Python API already exists and can be installed with `pip install usd-core`.
+You will need Python 3 (I have Python 3.10) and USD Python API. Install Python from the internet. Fortunately, the compiled USD Python API already exists and can be installed with `pip install usd-core`.
 
 ## Hello USD World!
 Pixar [USD Hello World tutorial](https://openusd.org/release/tut_helloworld.html) is amazing. Once you have USD Python API installed it is easy to build your first USD scene.
 
-We go a bit further and export scene geometry from Maya 2023. Create any polygons in current scene and run this script:
+We go a bit further and export scene geometry from Maya 2023. Create any polygons in the current scene and run this script:
 
 ### Export geometry to USD from Maya
 ```Python
@@ -200,6 +200,81 @@ We have one face, the **faceVertexCounts** array holds the list of faces represe
 We have four points, the **faceVertexIndices** array contains the list of point numbers. The order of points is important: as you can see in Houdini starting from 0 and going clockwise the face is defined by 0, 1, 3, 2 points. 
 
 The last thing we need is the coordinates of each point, that are stored in the **points** array. The order of point coordinates is relevant to the faceVertexIndices array, e.g. point 1 has (1, 0, -1) position.
+
+We also have "orientation" and "subdivisionScheme" attributes required to display geometry correctly. We can set them with Python for generated mesh easily. 
+
+Here we create a USDA file, add a mesh object to the Root of USD stage, and define mesh parameters by calling the ``plane()`` function from the ``procedurals`` module:
+
+```Python
+from pxr import Usd, UsdGeom, Sdf
+import procedurals
+
+stage = Usd.Stage.CreateNew('D:/super_plane.usda')
+
+# Build mesh object
+root_xform = UsdGeom.Xform.Define(stage, '/Root')
+mesh_path = Sdf.Path(root_xform.GetPath()).AppendChild('super_plane')
+mesh = UsdGeom.Mesh.Define(stage, mesh_path)
+
+# Build mesh geometry
+plane_data = procedurals.plane(2, 2)
+mesh.GetPointsAttr().Set(plane_data['points'])
+mesh.GetFaceVertexCountsAttr().Set(plane_data['face_vertex_counts'])
+mesh.GetFaceVertexIndicesAttr().Set(plane_data['face_vertex_indices'])
+
+
+# Set orientation and subdivisionScheme
+mesh.CreateOrientationAttr().Set(UsdGeom.Tokens.leftHanded)
+mesh.CreateSubdivisionSchemeAttr().Set("none")
+
+stage.GetRootLayer().Save()
+``` 
+
+All mesh generation magic happens in the ``procedurals.plane()`` function. It returns a dictionary of mesh parameters, that we sat in the same way we did when we read those parameters from existing mesh in exporter.
+
+Here is the plane() function:
+```Python
+def plane(row_points, col_points):
+    """
+    Create a procedural plane with a custom number of rows and columns and a size of 2.
+    """
+
+    points = []  # List of point positions
+    face_vertex_counts = []  # List of vertex count per face
+    face_vertex_indices = []  # List of vertex indices
+
+    # Spacing between points
+    width = 2
+    height = 2
+    row_spacing = height / (row_points - 1)
+    col_spacing = width / (col_points - 1)
+
+    # Generate points for the grid
+    for row_point in range(row_points):
+        for column_point in range(col_points):
+            x = column_point * col_spacing - width / 2
+            z = row_point * row_spacing - height / 2
+            points.append((x, 0, z))
+
+    # Define faces using the indices of the grid points
+    for row_point in range(row_points - 1):
+        for column_point in range(col_points - 1):
+            # Calculate the indices of the corners of the cell
+            top_left = row_point * col_points + column_point
+            top_right = top_left + 1
+            bottom_left = top_left + col_points
+            bottom_right = bottom_left + 1
+
+            # Define the face using the indices of the 4 corners
+            face_vertex_indices.extend([top_left, top_right, bottom_right, bottom_left])
+            face_vertex_counts.append(4)
+
+    plane_data = {'points': points,
+                  'face_vertex_counts': face_vertex_counts,
+                  'face_vertex_indices': face_vertex_indices}
+
+    return plane_data
+```
 
 # Links
 [Pixar USD Documentation](https://openusd.org/release/tut_usd_tutorials.html)
