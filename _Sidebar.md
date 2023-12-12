@@ -11,7 +11,7 @@
   - [Python snippets](python-snippets)
   - [VEX for artists](vex-for-artists)
   - [VEX snippets](vex-snippets)
-  - [USD for artists](pixar-usd-for-artists)
+  - [USD for artists](pixar-usd-python-api)
   - [HIP Examples](examples)
   - [Tutorials](tutorials)
 * [Glossary](Glossary)
