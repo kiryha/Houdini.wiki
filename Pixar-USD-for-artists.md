@@ -7,6 +7,7 @@ The ultimate goal is to create a "Procedural Modeling Language" (let's call it P
 ```C
 include PROMO
 
+parameters = {'name': "Barcelona", 'size': [2, 3], 'style': "post-apocalypses"}
 city = PROMO.createCity(parameters)
 PROMO.saveToUSD(city)
 ```
@@ -100,6 +101,8 @@ def export_geometry():
 export_geometry()
 ```
 
+We add a random suffix to the file name because if you try to export USD a second time with the same file path, it will throw an error, even if you delete the file. It can be fixed by cleaning the USD cache... later.
+
 If we need to export geometry from the Houdini geometry context it would be even simpler. The snippet below is a basic solution, you can examine a more detailed [USD exporter](../blob/master/Eve/tools/usd/houdini_export_geometry.py) which includes normals, materials, and potentially other stuff.
 
 ### Export geometry to USD from Houdini
@@ -163,7 +166,6 @@ def export_geometry():
 
     # Save the stage
     stage.GetRootLayer().Save()
-    print(f'>> {usd_file_path}')
 
 
 export_geometry()
@@ -277,6 +279,10 @@ def plane(row_points, col_points):
 
     return plane_data
 ```
+
+Here we define a polygonal plane by providing "points", "face_vertex_counts", and "face_vertex_indices" attributes data. We do it in two stages (same as we retrieved this data from existing mesh for the exporter): create points and create faces.
+
+The function takes a number of horizontal and vertical points as input, e.g. single quad will be created with a ``plane(2, 2)`` call.
 
 # Links
 [Pixar USD Documentation](https://openusd.org/release/tut_usd_tutorials.html)
