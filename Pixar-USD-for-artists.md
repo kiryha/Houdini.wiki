@@ -172,7 +172,12 @@ export_geometry()
 ### Procedurally generate geometry
 Ok, we now can export existing geometry from Maya or Houdini. But what about creating a geometry? How we can manage to build meshes with Python and save them to a USD file?
 
-We already have the exporting part done, we retrieve "points", "face_vertex_counts", and "face_vertex_indices" attributes from mesh and feed them to our USD file to store geometry. Those are the key attributes we need to manipulate to define geometry. The USD file of a single quad looks like this:
+We already have the exporting part done, we retrieve "points", "face_vertex_counts", and "face_vertex_indices" attributes from mesh and feed them to our USD file to store geometry. Those are the key attributes we need to manipulate to define geometry. 
+
+If you create a plane in Houdini and export it to the USDA with a native **USD Export** node:
+[![](https://live.staticflickr.com/65535/53392059323_d5eca42e77_o.png)](https://live.staticflickr.com/65535/53392059323_d5eca42e77_o.png)
+
+The USDA file of a single quad looks like this:
 
 ```c
 #usda 1.0
@@ -189,12 +194,12 @@ def Xform "Root"
     }
 }
 ```
-If you bring it you Houdini:
-[![](https://live.staticflickr.com/65535/53392059323_d5eca42e77_o.png)](https://live.staticflickr.com/65535/53392059323_d5eca42e77_o.png)
 
-The **faceVertexIndices** array contains
+We have one face, the **faceVertexCounts** array holds the list of faces represented as an integer number, the number of vertices in each face.  
 
+We have four points, the **faceVertexIndices** array contains the list of point numbers. The order of points is important: as you can see in Houdini starting from 0 and going clockwise the face is defined by 0, 1, 3, 2 points. 
 
+The last thing we need is the coordinates of each point, that are stored in the **points** array. The order of point coordinates is relevant to the faceVertexIndices array, e.g. point 1 has (1, 0, -1) position.
 
 # Links
 [Pixar USD Documentation](https://openusd.org/release/tut_usd_tutorials.html)
