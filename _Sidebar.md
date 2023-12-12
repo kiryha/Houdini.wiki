@@ -4,7 +4,6 @@
   - [Tools](tools)
   - [Tutorials](pipeline-tutorials)
 * Learn
-  - [USD](pixar-usd-for-artists)
   - [Houdini basics](houdini-basics)
   - [Programming basics](Programming-basics)
   - [Math basics](Math-basics)
@@ -12,6 +11,7 @@
   - [Python snippets](python-snippets)
   - [VEX for artists](vex-for-artists)
   - [VEX snippets](vex-snippets)
+  - [USD for artists](pixar-usd-for-artists)
   - [HIP Examples](examples)
   - [Tutorials](tutorials)
 * [Glossary](Glossary)
