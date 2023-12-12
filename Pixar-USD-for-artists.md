@@ -280,9 +280,19 @@ def plane(row_points, col_points):
     return plane_data
 ```
 
-Here we define a polygonal plane by providing "points", "face_vertex_counts", and "face_vertex_indices" attributes data. We do it in two stages (same as we retrieved this data from existing mesh for the exporter): create points and create faces.
+Here we define a polygonal plane by generating "points", "face_vertex_counts", and "face_vertex_indices" attributes data. We do it in two stages (same as we retrieved this data from existing mesh for the exporter): create points and create faces.
 
 The function takes a number of horizontal and vertical points as input, e.g. single quad will be created with a ``plane(2, 2)`` call.
+
+We are building a **points** array with cartesian coordinates of each point. Within a nested loop iterating over rows and columns, we create a grid: first (in the "col_points" loop) one row of columns is created (points 0 and 1), then the "row_points" loop multiplies columns to get a proper number of rows (points 2 and 3). That is why we have this weird point order: 0, 1, 3, 2.
+
+We calculate X and Z coordinates (Y will be always 0):
+```Python
+x = column_point * col_spacing - width / 2
+z = row_point * row_spacing - height / 2
+```
+
+Row and column spacing are the sizes of each edge. For the horizontal (X) coordinate of each point, it will be the point number multiplied by edge length. Subtracting ``width / 2`` from each horizontal point coordinate moves the resulting grid to the origin. 
 
 # Links
 [Pixar USD Documentation](https://openusd.org/release/tut_usd_tutorials.html)
