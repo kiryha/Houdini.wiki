@@ -207,7 +207,7 @@ The last thing we need is the coordinates of each point, that are stored in the 
 
 We also have "orientation" and "subdivisionScheme" attributes required to display geometry correctly. We can set them with Python for generated mesh easily. 
 
-Here we create a USDA file, add a mesh object to the Root of USD stage, and define mesh parameters by calling the ``plane()`` function from the ``procedurals`` module:
+Here we create a USDA file, add a mesh object to the Root of USD stage, and define mesh parameters by calling the ``plane()`` function from the ``procedurals`` module. To run this script in standalone Python Editor (like PyCharm) you need to install USD Python API, or you can run the code from Houdini "Python Source Editor", it has USD library installed.
 
 ```Python
 from pxr import Usd, UsdGeom, Sdf
