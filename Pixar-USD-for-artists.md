@@ -13,7 +13,7 @@ PROMO.saveToUSD(city)
 ```
 
 This PROMO can be a middle layer in the **text-to-3d** Large Language Model. 
-[![](https://live.staticflickr.com/65535/53386795738_f6949cf951_b.jpg)](https://live.staticflickr.com/65535/53386795738_f6949cf951_b.jpg)
+[![](https://live.staticflickr.com/65535/53392830367_d8ffa94dae_o.png)](https://live.staticflickr.com/65535/53392830367_d8ffa94dae_o.png)
 
 # USD Python API
 ## Prerequisites
