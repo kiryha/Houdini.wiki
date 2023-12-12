@@ -2,7 +2,7 @@
 
 Here we will collect knowledge related to the Pixar USD file format.
 
-The ultimate goal is to create a "Procedural Modeling Language" (let's call it PROMO for now) similar to Houdini VEX, but much more high-level and powerful and output scene data to the USD. For example, we should easily create a procedural city with PROMO:
+The ultimate goal is to create a "Procedural Modeling Language" (let's call it PROMO) similar to Houdini VEX, but much more high-level and powerful and output scene data to the USD. For example, we should easily create a procedural city with PROMO:
 
 ```C
 include PROMO
