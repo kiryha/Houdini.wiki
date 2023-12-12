@@ -189,8 +189,11 @@ def Xform "Root"
     }
 }
 ```
+If you bring it you Houdini:
+[![](https://live.staticflickr.com/65535/53392059323_d5eca42e77_o.png)](https://live.staticflickr.com/65535/53392059323_d5eca42e77_o.png)
 
 The **faceVertexIndices** array contains
+
 
 
 # Links
