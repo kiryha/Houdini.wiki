@@ -195,6 +195,8 @@ def Xform "Root"
 }
 ```
 
+By examining this simple case, we can understand how geometry is represented in USDA format.
+
 We have one face, the **faceVertexCounts** array holds the list of faces represented as an integer number, the number of vertices in each face.  
 
 We have four points, the **faceVertexIndices** array contains the list of point numbers. The order of points is important: as you can see in Houdini starting from 0 and going clockwise the face is defined by 0, 1, 3, 2 points. 
@@ -230,9 +232,9 @@ mesh.CreateSubdivisionSchemeAttr().Set("none")
 stage.GetRootLayer().Save()
 ``` 
 
-All mesh generation magic happens in the ``procedurals.plane()`` function. It returns a dictionary of mesh parameters, that we sat in the same way we did when we read those parameters from existing mesh in exporter.
+All mesh generation magic happens in the ``procedurals.plane()`` function. It returns a dictionary of mesh parameters, that we sat in the same way we did when we read those parameters from existing mesh in exporter. You can find [USD scripts here](https://github.com/kiryha/Houdini/blob/master/Eve/tools/usd/USD.py)
 
-Here is the plane() function:
+Here is the ``plane()`` function in ``procedurals`` file:
 ```Python
 def plane(row_points, col_points):
     """
