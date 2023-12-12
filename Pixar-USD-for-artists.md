@@ -294,5 +294,24 @@ z = row_point * row_spacing - height / 2
 
 Row and column spacing are the sizes of each edge. For the horizontal (X) coordinate of each point, it will be the point number multiplied by edge length. Subtracting ``width / 2`` from each horizontal point coordinate moves the resulting grid to the origin. 
 
+In the second part, we are getting the **face_vertex_indices** array that represents point order for our mesh as well as **face_vertex_counts**, the number of points for each face, which will be an array 4 (because each face will always have 4 points). We are using the same nested loop over rows and columns, calculate the point number for each point, and record those numbers into the face_vertex_indices array:
+
+```Python
+top_left = row_point * col_points + column_point
+top_right = top_left + 1
+bottom_left = top_left + col_points
+bottom_right = bottom_left + 1
+```
+
+Each face in the grid is defined by four points: top-left, top-right, bottom-left, and bottom-right.
+
+``top_left = row * col_points + col`` This calculates the index of the top-left vertex of the cell. The index is determined based on the position in the grid. For example, in a 3x3 grid, the top-left point of the second cell (first row, second column) would be at index 1.
+
+``top_right = top_left + 1`` The top-right vertex is simply the next one in the same row, so it's the index of the top-left vertex plus 1.
+
+``bottom_left = top_left + col_points`` The bottom-left vertex is directly below the top-left vertex, which means it's col_points indices away.
+
+``bottom_right = bottom_left + 1`` Similarly, the bottom-right vertex is next to the bottom-left, so its index is bottom_left + 1.
+
 # Links
 [Pixar USD Documentation](https://openusd.org/release/tut_usd_tutorials.html)
