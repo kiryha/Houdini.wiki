@@ -507,5 +507,7 @@ def sphere(h_points, v_points):
 
 Now in the ``crate_geometry()`` function change geometry_data creation to ``geometry_data = procedurals.sphere(8, 6)``, USD file name and generate a sphere.
 
+[![](https://live.staticflickr.com/65535/53396322205_76f4b4b144_o.png)](https://live.staticflickr.com/65535/53396322205_76f4b4b144_o.png)
+
 # Links
 [Pixar USD Documentation](https://openusd.org/release/tut_usd_tutorials.html)
