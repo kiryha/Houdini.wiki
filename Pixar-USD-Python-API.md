@@ -393,7 +393,7 @@ def get_cartesian_position(h_angle, v_angle):
     
 # Top pole
 top_pole = geo.createPoint()
-top_pole.setPosition(hou.Vector3(0, 0, 1)) 
+top_pole.setPosition((0, 0, 1)) 
 
     
 for v_point in range(1, v_points - 1):  # Range excludes poles
@@ -404,11 +404,11 @@ for v_point in range(1, v_points - 1):  # Range excludes poles
         
         position = get_cartesian_position(h_angle, v_angle)
         point = geo.createPoint()
-        point.setPosition(hou.Vector3(position[0], position[1], position[2]))
+        point.setPosition(position)
 
 # Bottom Pole
 top_pole = geo.createPoint()
-top_pole.setPosition(hou.Vector3(0, 0, -1)) 
+top_pole.setPosition((0, 0, -1)) 
 ```
 
 [![](https://live.staticflickr.com/65535/53396089349_17aa0fdfdb_o.png)](https://live.staticflickr.com/65535/53396089349_17aa0fdfdb_o.png)
