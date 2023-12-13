@@ -315,7 +315,15 @@ Each face in the grid is defined by four points: top-left, top-right, bottom-lef
 ``bottom_right = bottom_left + 1`` Similarly, the bottom-right vertex is next to the bottom-left, so its index is bottom_left + 1.
 
 #### Procedural sphere
-Here we will involve a bit of trigonometry and utilize polar coordinates for sphere creation. You can examine [detailed description of a circle creation](https://github.com/kiryha/Houdini/wiki/vex-for-artists#create-a-circle) to get a better understanding of the math behind the code. In the case of a sphere, the difference will be in polar to cartesian coordinates conversion (we will use two angles to calculate X, Y, and Z world coordinates) and we will use 2 nested loops for point definition.
+Here we will involve a bit of trigonometry and utilize polar coordinates for sphere creation. You can examine [detailed description of a circle creation](https://github.com/kiryha/Houdini/wiki/vex-for-artists#create-a-circle) to get a better understanding of the math behind the code. In the case of a sphere, the difference will be in polar to cartesian coordinates conversion (we will use two angles to calculate X, Y, and Z world coordinates) and we will use 2 nested loops for point definition. Let's dive in!
+
+Creating a procedural sphere is also a two-stage process: generating the points and then defining the faces.
+
+Understanding Spherical Coordinates:
+
+- Spherical coordinates are typically defined by two angles: the azimuth (θ, theta, horizontal angle) and the inclination (φ, phi, vertical angle), along with a radius (r). In our case, we disregard the radius for simplicity (assuming it is equal to 1 unit).  
+- The azimuth angle (θ) sweeps around the equator of the sphere, usually from 0 to 360 degrees (or 0 to 2π radians).  
+- The inclination angle (φ) sweeps from the top (north pole) to the bottom (south pole) of the sphere, typically from 0 to 180 degrees (or 0 to π radians).
 
 # Links
 [Pixar USD Documentation](https://openusd.org/release/tut_usd_tutorials.html)
