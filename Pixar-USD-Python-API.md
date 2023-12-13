@@ -208,31 +208,40 @@ The last thing we need is the coordinates of each point, that are stored in the 
 
 We also have "orientation" and "subdivisionScheme" attributes required to display geometry correctly. We can set them with Python for generated mesh easily. 
 
-Here we create a USDA file, add a mesh object to the Root of USD stage, and define mesh parameters by calling the ``plane()`` function from the ``procedurals`` module. To run this script in standalone Python Editor (like PyCharm) you need to install USD Python API, or you can run the code from Houdini "Python Source Editor", it has USD library installed.
+Here we create a USDA file, add a mesh object to the Root of the USD stage, and define mesh parameters by calling the ``plane()`` function from the ``procedurals`` module. To run this script in a standalone Python Editor (like PyCharm) you need to install USD Python API, or you can run the code from Houdini "Python Source Editor", which has the USD library installed.
 
+#### Create a USDA file with a procedural geometry
 ```Python
 from pxr import Usd, UsdGeom, Sdf
 import procedurals
 
-stage = Usd.Stage.CreateNew('D:/super_plane.usda')
+def crate_geometry():
+    """
+    Procedurally create geometry and save it to the USDA file
+    """
 
-# Build mesh object
-root_xform = UsdGeom.Xform.Define(stage, '/Root')
-mesh_path = Sdf.Path(root_xform.GetPath()).AppendChild('super_plane')
-mesh = UsdGeom.Mesh.Define(stage, mesh_path)
+    root_for_export = 'C:/Users/kko8/OneDrive/projects/houdini_snippets/PROD/3D/caches/ASSETS'
+    stage = Usd.Stage.CreateNew(f'{root_for_export}/super_sphere.usda')
 
-# Build mesh geometry
-plane_data = procedurals.plane(2, 2)
-mesh.GetPointsAttr().Set(plane_data['points'])
-mesh.GetFaceVertexCountsAttr().Set(plane_data['face_vertex_counts'])
-mesh.GetFaceVertexIndicesAttr().Set(plane_data['face_vertex_indices'])
+    # Build mesh object
+    root_xform = UsdGeom.Xform.Define(stage, '/Root')
+    mesh_path = Sdf.Path(root_xform.GetPath()).AppendChild('super_plane')
+    mesh = UsdGeom.Mesh.Define(stage, mesh_path)
+
+    # Build mesh geometry
+    geometry_data = procedurals.plane(6, 6)
+    mesh.GetPointsAttr().Set(geometry_data['points'])
+    mesh.GetFaceVertexCountsAttr().Set(geometry_data['face_vertex_counts'])
+    mesh.GetFaceVertexIndicesAttr().Set(geometry_data['face_vertex_indices'])
+
+    # Set orientation and subdivisionScheme
+    mesh.CreateOrientationAttr().Set(UsdGeom.Tokens.leftHanded)
+    mesh.CreateSubdivisionSchemeAttr().Set("none")
+
+    stage.GetRootLayer().Save()
 
 
-# Set orientation and subdivisionScheme
-mesh.CreateOrientationAttr().Set(UsdGeom.Tokens.leftHanded)
-mesh.CreateSubdivisionSchemeAttr().Set("none")
-
-stage.GetRootLayer().Save()
+crate_geometry()
 ``` 
 
 All mesh generation magic happens in the ``procedurals.plane()`` function. It returns a dictionary of mesh parameters, that we sat in the same way we did when we read those parameters from existing mesh in exporter. You can find [USD scripts here](https://github.com/kiryha/Houdini/blob/master/Eve/tools/usd/USD.py)
@@ -412,6 +421,91 @@ top_pole.setPosition((0, 0, -1))
 ```
 
 [![](https://live.staticflickr.com/65535/53396089349_17aa0fdfdb_o.png)](https://live.staticflickr.com/65535/53396089349_17aa0fdfdb_o.png)
+
+Creating faces for a sphere involves connecting the points generated on the sphere's surface. Since we're working with a grid of points (excluding the poles), each face on the sphere (except those near the poles) will be a quadrilateral (quad). Near the poles, the faces will be triangles. 
+
+**Understanding the Grid Structure**:
+
+- Visualize your sphere as a grid wrapped around it. Each quad in the grid is defined by four points: two on one latitude line and two on the adjacent latitude line.  
+- The grid starts from the north pole, extends down with horizontal circles (latitude lines), and ends at the south pole.
+
+**Creating Quad Faces**:
+
+- For the main part of the sphere (excluding the poles), we will create quad faces.  
+- We will iterate through each row (latitude) and column (longitude) to define the quads.  
+- Each quad is defined by four indices corresponding to its four corners: (top_left, top_right, bottom_right, bottom_left).
+
+**Handling the Poles**:
+
+- The top and bottom rows of the grid (near the poles) are special cases. Here, you'll create triangular faces instead of quads.  
+- Each triangle near the pole will be defined by three indices: one for the pole and two for the adjacent points on the nearest latitude line.
+
+**Implementing Face Creation**:
+
+- Start by defining the faces for the main part of the sphere.  
+- Then, handle the top and bottom poles separately, creating triangular faces.  
+
+```Python
+def sphere(h_points, v_points):
+    """
+    Create polygonal sphere
+    """
+
+    points = []  # List of point positions
+    face_vertex_counts = []  # List of vertex count per face
+    face_vertex_indices = []  # List of vertex indices
+
+    # Crate sphere points
+    points.append((0, 0, 1))  # Top pole
+
+    for v_point in range(1, v_points - 1):  # Range excludes poles
+        v_angle = v_point * 3.14 / (v_points - 1)
+
+        for h_point in range(h_points):
+            h_angle = 2 * h_point * 3.14 / h_points
+
+            position = get_cartesian_position(h_angle, v_angle)
+            points.append(position)
+
+    points.append((0, 0, -1))  # Bottom pole
+
+    # Create sphere faces
+    # Top pole faces
+    top_pole_index = 0
+    first_row_start = 1
+    for h_point in range(h_points):
+        next_point = (h_point + 1) % h_points
+        face_vertex_indices.extend([top_pole_index, first_row_start + next_point, first_row_start + h_point])
+        face_vertex_counts.append(3)
+
+    # Main body faces (quads)
+    for v_point in range(1, v_points - 2):
+        row_start = 1 + (v_point - 1) * h_points
+        next_row_start = row_start + h_points
+        for h_point in range(h_points):
+            next_point = (h_point + 1) % h_points
+            face_vertex_indices.extend([row_start + h_point,
+                                        row_start + next_point,
+                                        next_row_start + next_point,
+                                        next_row_start + h_point])
+            face_vertex_counts.append(4)
+
+    # Bottom pole faces
+    bottom_pole_index = len(points) - 1
+    last_row_start = 1 + (v_points - 3) * h_points
+    for h_point in range(h_points):
+        next_point = (h_point + 1) % h_points
+        face_vertex_indices.extend([bottom_pole_index, last_row_start + h_point, last_row_start + next_point])
+        face_vertex_counts.append(3)
+
+    geometry_data = {'points': points,
+                     'face_vertex_counts': face_vertex_counts,
+                     'face_vertex_indices': face_vertex_indices}
+
+    return geometry_data
+```
+
+Now in the ``crate_geometry()`` function change geometry_data creation to ``geometry_data = procedurals.sphere(8, 6)``, USD file name and generate a sphere.
 
 # Links
 [Pixar USD Documentation](https://openusd.org/release/tut_usd_tutorials.html)
