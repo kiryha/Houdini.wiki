@@ -338,6 +338,19 @@ First, we focus on point creation. We will involve a bit of trigonometry and uti
 - The range of φ should be from 0 to π and the range of θ should be from 0 to 2π.  
 - The step size for each angle can be calculated based on the number of points (h_points and v_points).  
 
+Implement polar to cartesian coordinates conversion is simple:
+```Python
+def get_cartesian_position(h_angle, v_angle):
+    """
+    Convert polar to cartesian coordinates
+    """
+
+    position = (math.sin(v_angle) * math.cos(h_angle), math.sin(v_angle) * math.sin(h_angle), math.cos(v_angle))
+
+    return position
+```
+
+Now let's build a sphere points:
 ```Python
 def sphere(h_points, v_points):
     """
