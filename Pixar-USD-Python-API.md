@@ -371,5 +371,45 @@ def sphere(h_points, v_points):
     points.append((0, 0, -1))  # Bottom pole
 ```
 
+Until we build the entire geometry (points, and faces), we will not be able to check the geometry of our USD file. So for intermediate steps, like point creation you can create a Python node in Geometry context and write the code there, so you will access all created points:
+
+```Python
+import hou
+import math
+
+geo = hou.pwd().geometry()
+
+h_points = 4
+v_points = 6
+
+def get_cartesian_position(h_angle, v_angle):
+
+    position = (math.sin(v_angle) * math.cos(h_angle), 
+                math.sin(v_angle) * math.sin(h_angle), 
+                math.cos(v_angle))
+    
+    return position
+    
+    
+# Top pole
+top_pole = geo.createPoint()
+top_pole.setPosition(hou.Vector3(0, 0, 1)) 
+
+    
+for v_point in range(1, v_points - 1):  # Range excludes poles
+    v_angle = v_point * 3.14 / (v_points -1)
+    
+    for h_point in range(h_points):
+        h_angle = 2 * h_point * 3.14 / h_points
+        
+        position = get_cartesian_position(h_angle, v_angle)
+        point = geo.createPoint()
+        point.setPosition(hou.Vector3(position[0], position[1], position[2]))
+
+# Bottom Pole
+top_pole = geo.createPoint()
+top_pole.setPosition(hou.Vector3(0, 0, -1)) 
+```
+
 # Links
 [Pixar USD Documentation](https://openusd.org/release/tut_usd_tutorials.html)
