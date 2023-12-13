@@ -315,15 +315,48 @@ Each face in the grid is defined by four points: top-left, top-right, bottom-lef
 ``bottom_right = bottom_left + 1`` Similarly, the bottom-right vertex is next to the bottom-left, so its index is bottom_left + 1.
 
 #### Procedural sphere
-Here we will involve a bit of trigonometry and utilize polar coordinates for sphere creation. You can examine [detailed description of a circle creation](https://github.com/kiryha/Houdini/wiki/vex-for-artists#create-a-circle) to get a better understanding of the math behind the code. In the case of a sphere, the difference will be in polar to cartesian coordinates conversion (we will use two angles to calculate X, Y, and Z world coordinates) and we will use 2 nested loops for point definition. Let's dive in!
-
 Creating a procedural sphere is also a two-stage process: generating the points and then defining the faces.
 
-Understanding Spherical Coordinates:
+First, we focus on point creation. We will involve a bit of trigonometry and utilize polar coordinates for sphere creation. You can examine [detailed description of a circle creation](https://github.com/kiryha/Houdini/wiki/vex-for-artists#create-a-circle) to get a better understanding of the math behind the code. In the case of a sphere, the difference will be in polar to cartesian coordinates conversion (we will use two angles to calculate X, Y, and Z world coordinates) and we will use 2 nested loops for point definition. Let's dive in!
+
+**Understanding Spherical Coordinates**:
 
 - Spherical coordinates are typically defined by two angles: the azimuth (θ, theta, horizontal angle) and the inclination (φ, phi, vertical angle), along with a radius (r). In our case, we disregard the radius for simplicity (assuming it is equal to 1 unit).  
 - The azimuth angle (θ) sweeps around the equator of the sphere, usually from 0 to 360 degrees (or 0 to 2π radians).  
 - The inclination angle (φ) sweeps from the top (north pole) to the bottom (south pole) of the sphere, typically from 0 to 180 degrees (or 0 to π radians).
+
+**Converting Spherical to Cartesian Coordinates**:
+
+- To place points on the sphere, you'll convert spherical coordinates to Cartesian coordinates (x, y, z) using the following formulas:  
+  - ``x = sin(φ) * cos(θ)``
+  - ``y = sin(φ) * sin(θ)``
+  - ``z = cos(φ)``  
+
+**Creating Points in Nested Loops**:
+
+- Use two nested loops: one for v_points (varying φ from top to bottom) and another for h_points (varying θ around the equator).  
+- The range of φ should be from 0 to π and the range of θ should be from 0 to 2π.  
+- The step size for each angle can be calculated based on the number of points (h_points and v_points).  
+
+```Python
+def sphere(h_points, v_points):
+    """
+    Create polygonal sphere
+    """
+    # Crate sphere points
+    points.append((0, 0, 1))  # Top pole
+
+    for v_point in range(1, v_points - 1):  # Range excludes poles
+        v_angle = v_point * 3.14 / (v_points - 1)
+
+        for h_point in range(h_points):
+            h_angle = 2 * h_point * 3.14 / h_points
+
+            position = get_cartesian_position(h_angle, v_angle)
+            points.append(position)
+
+    points.append((0, 0, -1))  # Bottom pole
+```
 
 # Links
 [Pixar USD Documentation](https://openusd.org/release/tut_usd_tutorials.html)
