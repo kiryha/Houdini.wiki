@@ -371,7 +371,7 @@ def sphere(h_points, v_points):
     points.append((0, 0, -1))  # Bottom pole
 ```
 
-Until we build the entire geometry (points, and faces), we will not be able to check the geometry of our USD file. So for intermediate steps, like point creation you can create a Python node in Geometry context and write the code there, so you will access all created points:
+Until we build the entire geometry (points, and faces), we will not be able to examine intermediate results because the USD file will be incorrect and loading it into Houdini will provide no information. So for the intermediate steps, like point creation you can create a Python node in the Geometry context and write the code there, so you will access all created points in Houdini viewport. Here is the same code adapted for Python Node in the Geometry context:
 
 ```Python
 import hou
@@ -410,6 +410,8 @@ for v_point in range(1, v_points - 1):  # Range excludes poles
 top_pole = geo.createPoint()
 top_pole.setPosition(hou.Vector3(0, 0, -1)) 
 ```
+
+[![](https://live.staticflickr.com/65535/53396089349_17aa0fdfdb_o.png)](https://live.staticflickr.com/65535/53396089349_17aa0fdfdb_o.png)
 
 # Links
 [Pixar USD Documentation](https://openusd.org/release/tut_usd_tutorials.html)
