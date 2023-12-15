@@ -4,5 +4,5 @@ Here I keep Solaris notes.
 # Unsorted
 Import into Solaris:
 
-- Sublayer
-- Reference Node
+- Sublayer Node (just bring all USD content)
+- Reference Node (more flexible)
