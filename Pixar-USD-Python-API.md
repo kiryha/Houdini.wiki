@@ -144,50 +144,14 @@ def crate_geometry():
 crate_geometry()
 ```
 
-The key part here is the **geometry_data** dictionary, which holds mesh information in our three key attributes. To create any geometry we would need to provide data for 3 key attributes:  ``points``, ``faceVertexCounts``, and ``faceVertexIndices``. In other words, we will develop an algorithm that injects proper data into those attributes. As you can see, it is empty now, and we will focus on the mesh creation part next.
+We create a USDA file, add a mesh object to the Root of the USD stage, and define mesh parameters. The key part here is the **geometry_data** dictionary, which holds mesh information in our three key attributes. To create any geometry we would need to provide data for 3 key attributes:  ``points``, ``faceVertexCounts``, and ``faceVertexIndices``. In other words, we will develop an algorithm that injects proper data into those attributes. As you can see, it is empty now, and we will focus on the mesh creation part next.
 
 ### Procedurally generate geometry
-We would create points and faces separately.
+When creating procedural geometry, building points and faces separately is typically the most efficient and clear approach, especially for complex shapes like spheres or toruses. 
 
-#### Create a USDA file with a procedural geometry
-Here we create a USDA file, add a mesh object to the Root of the USD stage, and define mesh parameters by calling the ``plane()`` function from the ``procedurals`` module. To run this script in a standalone Python Editor (like PyCharm) you need to install USD Python API, or you can run the code from Houdini "Python Source Editor", which has the USD library installed.
+We start from the most simple case, a cone. Despite it might seem that a polygonal plane would be easier to implement, the cone indeed is the most straightforward algorithm. Then we can move further and build other shapes.
 
-```Python
-from pxr import Usd, UsdGeom, Sdf
-import procedurals
-
-def crate_geometry():
-    """
-    Procedurally create geometry and save it to the USDA file
-    """
-
-    root_for_export = 'C:/Users/kko8/OneDrive/projects/houdini_snippets/PROD/3D/caches/ASSETS'
-    stage = Usd.Stage.CreateNew(f'{root_for_export}/super_sphere.usda')
-
-    # Build mesh object
-    root_xform = UsdGeom.Xform.Define(stage, '/Root')
-    mesh_path = Sdf.Path(root_xform.GetPath()).AppendChild('super_plane')
-    mesh = UsdGeom.Mesh.Define(stage, mesh_path)
-
-    # Build mesh geometry
-    geometry_data = procedurals.plane(6, 6)
-    mesh.GetPointsAttr().Set(geometry_data['points'])
-    mesh.GetFaceVertexCountsAttr().Set(geometry_data['face_vertex_counts'])
-    mesh.GetFaceVertexIndicesAttr().Set(geometry_data['face_vertex_indices'])
-
-    # Set orientation and subdivisionScheme
-    mesh.CreateOrientationAttr().Set(UsdGeom.Tokens.leftHanded)
-    mesh.CreateSubdivisionSchemeAttr().Set("none")
-
-    stage.GetRootLayer().Save()
-
-
-crate_geometry()
-``` 
-
-All mesh generation magic happens in the ``procedurals.plane()`` function. It returns a dictionary of mesh parameters, that we sat in the same way we did when we read those parameters from existing mesh in exporter. You can find [USD scripts here](https://github.com/kiryha/Houdini/blob/master/Eve/tools/usd/USD.py)
-
-Here is the ``plane()`` function in ``procedurals`` file:
+#### Procedural plane
 ```Python
 def plane(row_points, col_points):
     """
@@ -451,6 +415,8 @@ Now in the ``crate_geometry()`` function change geometry_data creation to ``geom
 [![](https://live.staticflickr.com/65535/53396322205_76f4b4b144_o.png)](https://live.staticflickr.com/65535/53396322205_76f4b4b144_o.png)
 
 ### Export geometry to USD from Maya
+In this part we will complete another exercise useful for understanding low-level geometry basics, we will export existing geometry to a USD file, but not directly. First, we will read mesh attribute values with application API and then we store those values in our three key attributes.
+
 ```Python
 """
 Export geometry from Maya scene to USD file
