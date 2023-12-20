@@ -19,8 +19,8 @@ This PROMO can be a middle layer in the **text-to-3d** Large Language Model.
 ## Prerequisites
 You will need Python 3 (I have Python 3.10) and USD Python API. Install Python from the internet. Fortunately, the compiled USD Python API already exists and can be installed with `pip install usd-core`.
 
-## Hello USD World!
-### Create a USD file with Python
+## Create a USD file with Python
+### Hello USD World!
 We will start with Pixar [USD Hello World tutorial](https://openusd.org/release/tut_helloworld.html). Once you have USD Python API installed it is easy to build your first USD scene. You can also utilize Maya or Houdini Python editors (if you are confused with Python and USD library installation), the latest versions of those applications come with a USD Python API.
 
 Let's save our first USD file. It would be an empty scene with one primitive named "Root":
@@ -65,7 +65,7 @@ def Xform "Root"
 
 If you bring this file to any application that can preview USD files (it can be "usdview", Maya, Houdini, or whatever), you will see a sphere in the viewport. I am using Houdini Solaris context for examining USD files because USD integration in Houdini is outstanding, you will get the best user experience there.
 
-### Procedurally generate geometry
+### Examine geometry representation in USD
 You can see/render the sphere in this file because "Sphere" is a built-in primitive defined in USD API. The actual sphere implementation, how you construct your points and polygons is hidden. Considering that our goal is to understand how to create basic polygon shapes, we can start with the reverse engineering of the simplest things.
 
 I created a four-point plane (10 units in size) in Houdini and saved it as a ``usd_plane.usda`` file:
@@ -97,7 +97,57 @@ The **faceVertexCounts** array holds the number of points in each face. For most
 
 The **faceVertexIndices** attribute is a list of indices that define which vertices make up each face of the mesh. The indices refer to the positions of vertices in the points list. By specifying the indices of vertices that form each face, you define the actual shape of the mesh. The way these indices are ordered is also important, as it determines the normals of the faces (which side is considered the 'outside' of the face).
 
+Look at the plane screenshot from Houdini, it is easy to understand the data in USD file: 
 
+- The **faceVertexCounts** array has one integer element 4, hence our mesh consists of one face with 4 points.  
+- The **faceVertexIndices** tells us the point order for our face: 0, 1, 3, 2.
+- The **points** provides cartesian coordinates for each point, e.g. point with index 1 has (5, 0, -5) coordinates.
+
+
+### Save mesh object to USD file
+Before we dive into the geometry creation magic, we need to extend our USD export function:
+
+```Python
+from pxr import Usd, UsdGeom, Sdf
+
+def crate_geometry():
+    """
+    Procedurally create geometry and save it to the USDA file
+    """
+
+    # Create USD
+    stage = Usd.Stage.CreateNew('E:/primitive.usda')
+
+    # Build mesh object
+    root_xform = UsdGeom.Xform.Define(stage, '/Root')
+    mesh_path = Sdf.Path(root_xform.GetPath()).AppendChild('primitive')
+    mesh = UsdGeom.Mesh.Define(stage, mesh_path)
+
+    # Build mesh geometry. Here polygon creation magic should happen
+    geometry_data = {'points': [],
+                     'face_vertex_counts': [],
+                     'face_vertex_indices': []}
+
+    # Set mesh attributes
+    mesh.GetPointsAttr().Set(geometry_data['points'])
+    mesh.GetFaceVertexCountsAttr().Set(geometry_data['face_vertex_counts'])
+    mesh.GetFaceVertexIndicesAttr().Set(geometry_data['face_vertex_indices'])
+
+    # Set orientation and subdivisionScheme
+    mesh.CreateOrientationAttr().Set(UsdGeom.Tokens.leftHanded)
+    mesh.CreateSubdivisionSchemeAttr().Set("none")
+
+    # Save USD
+    stage.GetRootLayer().Save()
+
+
+crate_geometry()
+```
+
+The key part here is the **geometry_data** dictionary, which holds mesh information in our three key attributes. To create any geometry we would need to provide data for 3 key attributes:  ``points``, ``faceVertexCounts``, and ``faceVertexIndices``. In other words, we will develop an algorithm that injects proper data into those attributes. As you can see, it is empty now, and we will focus on the mesh creation part next.
+
+### Procedurally generate geometry
+We would create points and faces separately.
 
 #### Create a USDA file with a procedural geometry
 Here we create a USDA file, add a mesh object to the Root of the USD stage, and define mesh parameters by calling the ``plane()`` function from the ``procedurals`` module. To run this script in a standalone Python Editor (like PyCharm) you need to install USD Python API, or you can run the code from Houdini "Python Source Editor", which has the USD library installed.
