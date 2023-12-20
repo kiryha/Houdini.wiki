@@ -38,9 +38,7 @@ The hellow_world.usda content is pretty basic:
 ```c++
 #usda 1.0
 
-def Xform "Root"
-{
-}
+def Xform "Root" {}
 ```
 
 Now we can add a sphere under the Root primitive:
@@ -61,44 +59,38 @@ The resulting USD file would not be more sophisticated:
 
 def Xform "Root"
 {
-    def Sphere "pixar_sphere"
-    {
-    }
+    def Sphere "pixar_sphere" {}
 }
 ```
 
 If you bring this file to any application that can preview USD files (it can be "usdview", Maya, Houdini, or whatever), you will see a sphere in the viewport. I am using Houdini Solaris context for examining USD files because USD integration in Houdini is outstanding, you will get the best user experience there.
 
-You can see/render the sphere in this file because "Sphere" is a built-in primitive defined in USD API. The actual sphere implementation, how you construct your points and polygons is hidden.
-
 ### Procedurally generate geometry
-If we add 
+You can see/render the sphere in this file because "Sphere" is a built-in primitive defined in USD API. The actual sphere implementation, how you construct your points and polygons is hidden. Considering that our goal is to understand how to create basic polygon shapes, we can start with the reverse engineering of the simplest things.
 
-We already have the exporting part done, we retrieve "points", "face_vertex_counts", and "face_vertex_indices" attributes from mesh and feed them to our USD file to store geometry. Those are the key attributes we need to manipulate to define geometry. 
-
-#### Procedural plane
-Let's start with the very basic shape, a 4-point polygon. If you create a plane in Houdini and export it to the USDA with a native **USD Export** node:
+I created a four-point plane (10 units in size) in Houdini and saved it as a USD file:
 [![](https://live.staticflickr.com/65535/53392059323_d5eca42e77_o.png)](https://live.staticflickr.com/65535/53392059323_d5eca42e77_o.png)
 
-The USDA file of a single quad looks like this:
-
-```c
+```c++
 #usda 1.0
 
 def Xform "Root"
 {
-    def Mesh "super_plane"
+    def Mesh "plane"
     {
         int[] faceVertexCounts = [4]
         int[] faceVertexIndices = [0, 1, 3, 2]
         uniform token orientation = "leftHanded"
-        point3f[] points = [(-1, 0, -1), (1, 0, -1), (-1, 0, 1), (1, 0, 1)]
-        uniform token subdivisionScheme = "none"
+        point3f[] points = [(-5, 0, -5), (5, 0, -5), (-5, 0, 5), (5, 0, 5)] 
     }
 }
 ```
 
 By examining this simple case, we can understand how geometry is represented in USDA format.
+
+It contains more information than in the Sphere" example, but now we can see the actual data related to points and faces. We can see that geometry is defined with  "points", "face_vertex_counts", and "face_vertex_indices" attributes. We also have "orientation" attribute that defines the winding order of the faces, but it is not our main focus, just leave it as is. 
+
+
 
 We have one face, the **faceVertexCounts** array holds the list of faces represented as an integer number, the number of vertices in each face.  
 
