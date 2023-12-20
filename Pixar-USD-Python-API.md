@@ -20,11 +20,59 @@ This PROMO can be a middle layer in the **text-to-3d** Large Language Model.
 You will need Python 3 (I have Python 3.10) and USD Python API. Install Python from the internet. Fortunately, the compiled USD Python API already exists and can be installed with `pip install usd-core`.
 
 ## Hello USD World!
-Pixar [USD Hello World tutorial](https://openusd.org/release/tut_helloworld.html) is amazing. Once you have USD Python API installed it is easy to build your first USD scene.
+### Create a USD file with Python
+We will start with Pixar [USD Hello World tutorial](https://openusd.org/release/tut_helloworld.html). Once you have USD Python API installed it is easy to build your first USD scene. You can also utilize Maya or Houdini Python editors (if you are confused with Python and USD library installation), the latest versions of those applications come with a USD Python API.
 
+Let's save our first USD file. It would be an empty scene with one primitive named "Root":
+
+```Python
+from pxr import Usd, UsdGeom
+
+stage = Usd.Stage.CreateNew('E:/hello_world.usda')
+UsdGeom.Xform.Define(stage, '/Root')
+stage.GetRootLayer().Save()
+```
+
+The hellow_world.usda content is pretty basic:
+
+```c++
+#usda 1.0
+
+def Xform "Root"
+{
+}
+```
+
+Now we can add a sphere under the Root primitive:
+
+```Python
+from pxr import Usd, UsdGeom
+
+stage = Usd.Stage.CreateNew('E:/hello_world.usda')
+UsdGeom.Xform.Define(stage, '/Root')
+UsdGeom.Sphere.Define(stage, '/Root/pixar_sphere')
+stage.GetRootLayer().Save()
+```
+
+The resulting USD file would not be more sophisticated:
+
+```c++
+#usda 1.0
+
+def Xform "Root"
+{
+    def Sphere "pixar_sphere"
+    {
+    }
+}
+```
+
+If you bring this file to any application that can preview USD files (it can be "usdview", Maya, Houdini, or whatever), you will see a sphere in the viewport. I am using Houdini Solaris context for examining USD files because USD integration in Houdini is outstanding, you will get the best user experience there.
+
+You can see/render the sphere in this file because "Sphere" is a built-in primitive defined in USD API. The actual sphere implementation, how you construct your points and polygons is hidden.
 
 ### Procedurally generate geometry
-Ok, we now can export existing geometry from Maya or Houdini. But what about creating a geometry? How we can manage to build meshes with Python and save them to a USD file?
+If we add 
 
 We already have the exporting part done, we retrieve "points", "face_vertex_counts", and "face_vertex_indices" attributes from mesh and feed them to our USD file to store geometry. Those are the key attributes we need to manipulate to define geometry. 
 
