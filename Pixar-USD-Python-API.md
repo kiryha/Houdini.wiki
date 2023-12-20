@@ -87,13 +87,15 @@ def Xform "Root"
 }
 ```
 
-By examining this simple case, we can understand how geometry is represented in USDA format. We can see that geometry is defined with  "points", "face_vertex_counts", and "face_vertex_indices" attributes. 
+By examining this simple case, we can understand how geometry is represented in USDA format. We can see that geometry is defined with ``points``, ``faceVertexCounts``, and ``faceVertexIndices`` attributes. 
 
-We have one face, the **faceVertexCounts** array holds the list of faces represented as an integer number, the number of vertices in each face.  
+When creating a 3D mesh, you first define the set of points in space. Then, using faceVertexCountsand and faceVertexIndices, you define how these points are connected to form the faces of the mesh
 
-We have four points, the **faceVertexIndices** array contains the list of point numbers. The order of points is important: as you can see in Houdini starting from 0 and going clockwise the face is defined by 0, 1, 3, 2 points. 
+Points are the fundamental building blocks of any 3D mesh. The **points** attribute represents a list of points (or vertices) in 3D space. Each point is defined by its Cartesian coordinates (x, y, z).
 
-The last thing we need is the coordinates of each point, that are stored in the **points** array. The order of point coordinates is relevant to the faceVertexIndices array, e.g. point 1 has (1, 0, -1) position.
+The **faceVertexCounts** array holds the number of points in each face. For most standard meshes, faces are often triangles (3 vertices) or quadrilaterals (4 vertices). This attribute helps in determining how to group the vertices into faces. It tells the rendering system how to read the faceVertexIndices list.
+
+The **faceVertexIndices** attribute is a list of indices that define which vertices make up each face of the mesh. The indices refer to the positions of vertices in the points list. By specifying the indices of vertices that form each face, you define the actual shape of the mesh. The way these indices are ordered is also important, as it determines the normals of the faces (which side is considered the 'outside' of the face).
 
 
 
