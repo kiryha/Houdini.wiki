@@ -22,154 +22,6 @@ You will need Python 3 (I have Python 3.10) and USD Python API. Install Python f
 ## Hello USD World!
 Pixar [USD Hello World tutorial](https://openusd.org/release/tut_helloworld.html) is amazing. Once you have USD Python API installed it is easy to build your first USD scene.
 
-We go a bit further and export scene geometry from Maya 2023. Create any polygons in the current scene and run this script:
-
-### Export geometry to USD from Maya
-```Python
-"""
-Export geometry from Maya scene to USD file
-"""
-
-import random
-from pxr import Usd, UsdGeom
-import pymel.core as pm
-
-
-def get_geometry_data(mesh):
-    """
-    Get points data for each face for USD file record
-    """
-
-    points = []  # World position coordinates (tuples) for each geometry point (point3f[] points)
-    face_vertex_counts = []  # Number of vertices in each geometry face (int[] faceVertexCounts)
-    face_vertex_indices = []  # List of geometry vertex indexes (int[] faceVertexIndices)
-
-    # Get vertex data for each face
-    vertex_index = 0
-    for face in mesh.faces:
-        vertex_indexes = []
-        for vertex in face.getVertices():
-            position = tuple(mesh.vtx[vertex].getPosition(space='world'))
-            points.append(position)
-            vertex_indexes.append(vertex_index)
-            vertex_index += 1
-
-        face_vertex_counts.append(len(vertex_indexes))
-        face_vertex_indices.extend(vertex_indexes)
-
-    return points, face_vertex_counts, face_vertex_indices
-
-
-def process_geometry(stage, root_xform):
-    """
-    Iterate over all scene meshes and record them to the USD stage
-    """
-
-    for mesh in pm.ls(type='mesh'):
-
-        # Create a USD Mesh primitive for the mesh object
-        usd_mesh = UsdGeom.Mesh.Define(stage, root_xform.GetPath().AppendChild(mesh.getParent().name()))
-
-        # Get geometry data
-        points, face_vertex_counts, face_vertex_indices = get_geometry_data(mesh)
-
-        # Set the collected attributes for the USD Mesh
-        usd_mesh.GetPointsAttr().Set(points)
-        usd_mesh.GetFaceVertexCountsAttr().Set(face_vertex_counts)
-        usd_mesh.GetFaceVertexIndicesAttr().Set(face_vertex_indices)
-
-
-def export_geometry():
-    """
-    Create USD file and record geometry data
-    """
-
-    # Create USD stage
-    usd_file_path = f'D:/maya_geometry_{random.randint(1, 1000)}.usda'
-
-    # Create USD stage and root object
-    stage = Usd.Stage.CreateNew(usd_file_path)
-    root_xform = UsdGeom.Xform.Define(stage, '/')
-
-    process_geometry(stage, root_xform)
-
-    # Save the USD stage to the file
-    stage.GetRootLayer().Save()
-    print(f'>> {usd_file_path}')
-
-
-export_geometry()
-```
-
-We add a random suffix to the file name because if you try to export USD a second time with the same file path, it will throw an error, even if you delete the file. It can be fixed by cleaning the USD cache... later.
-
-If we need to export geometry from the Houdini geometry context it would be even simpler. The snippet below is a basic solution, you can examine a more detailed [USD exporter](../blob/master/Eve/tools/usd/houdini_export_geometry.py) which includes normals, materials, and potentially other stuff.
-
-### Export geometry to USD from Houdini
-```Python
-"""
-Export geometry from the Houdini geometry context.
-
-Create a Python node in a Geometry context and connect your geometry to the first input.
-"""
-
-import random
-from pxr import Usd, UsdGeom, Gf
-import hou
-
-
-def get_geometry_data(geometry):
-    """
-    Get mesh geometry data
-    """
-
-    points = []  # List of point positions (point3f[] points)
-    face_vertex_counts = []  # List of vertex count per face (int[] faceVertexCounts)
-    face_vertex_indices = []  # List of vertex indices (int[] faceVertexIndices)
-
-    # Collect points
-    for point in geometry.points():
-        position = point.position()
-        points.append(Gf.Vec3f(position[0], position[1], position[2]))
-
-    # Collect face data
-    for primitive in geometry.prims():
-        vertices = primitive.vertices()
-        face_vertex_counts.append(len(vertices))
-        face_vertex_indices.extend([vertex.point().number() for vertex in vertices])
-
-    return points, face_vertex_counts, face_vertex_indices
-
-
-def export_geometry():
-    """
-    Create and save a USD file with geometry from the first input.
-    """
-
-    # Create a new USD stage
-    usd_file_path = f'E:/houdini_export_{random.randint(1, 100)}.usda'
-    stage = Usd.Stage.CreateNew(usd_file_path)
-
-    # Access the input geometry
-    node = hou.pwd()
-    geometry = node.geometry()
-    input_node = node.inputs()[0]
-    input_node_name = input_node.name()
-
-    points, face_vertex_counts, face_vertex_indices = get_geometry_data(geometry)
-
-    # Create a USD Mesh primitive
-    mesh = UsdGeom.Mesh.Define(stage, f'/Root/{input_node_name}')
-    mesh.GetPointsAttr().Set(points)
-    mesh.GetFaceVertexCountsAttr().Set(face_vertex_counts)
-    mesh.GetFaceVertexIndicesAttr().Set(face_vertex_indices)
-
-    # Save the stage
-    stage.GetRootLayer().Save()
-
-
-export_geometry()
-```
 
 ### Procedurally generate geometry
 Ok, we now can export existing geometry from Maya or Houdini. But what about creating a geometry? How we can manage to build meshes with Python and save them to a USD file?
@@ -508,6 +360,154 @@ def sphere(h_points, v_points):
 Now in the ``crate_geometry()`` function change geometry_data creation to ``geometry_data = procedurals.sphere(8, 6)``, USD file name and generate a sphere.
 
 [![](https://live.staticflickr.com/65535/53396322205_76f4b4b144_o.png)](https://live.staticflickr.com/65535/53396322205_76f4b4b144_o.png)
+
+### Export geometry to USD from Maya
+```Python
+"""
+Export geometry from Maya scene to USD file
+"""
+
+import random
+from pxr import Usd, UsdGeom
+import pymel.core as pm
+
+
+def get_geometry_data(mesh):
+    """
+    Get points data for each face for USD file record
+    """
+
+    points = []  # World position coordinates (tuples) for each geometry point (point3f[] points)
+    face_vertex_counts = []  # Number of vertices in each geometry face (int[] faceVertexCounts)
+    face_vertex_indices = []  # List of geometry vertex indexes (int[] faceVertexIndices)
+
+    # Get vertex data for each face
+    vertex_index = 0
+    for face in mesh.faces:
+        vertex_indexes = []
+        for vertex in face.getVertices():
+            position = tuple(mesh.vtx[vertex].getPosition(space='world'))
+            points.append(position)
+            vertex_indexes.append(vertex_index)
+            vertex_index += 1
+
+        face_vertex_counts.append(len(vertex_indexes))
+        face_vertex_indices.extend(vertex_indexes)
+
+    return points, face_vertex_counts, face_vertex_indices
+
+
+def process_geometry(stage, root_xform):
+    """
+    Iterate over all scene meshes and record them to the USD stage
+    """
+
+    for mesh in pm.ls(type='mesh'):
+
+        # Create a USD Mesh primitive for the mesh object
+        usd_mesh = UsdGeom.Mesh.Define(stage, root_xform.GetPath().AppendChild(mesh.getParent().name()))
+
+        # Get geometry data
+        points, face_vertex_counts, face_vertex_indices = get_geometry_data(mesh)
+
+        # Set the collected attributes for the USD Mesh
+        usd_mesh.GetPointsAttr().Set(points)
+        usd_mesh.GetFaceVertexCountsAttr().Set(face_vertex_counts)
+        usd_mesh.GetFaceVertexIndicesAttr().Set(face_vertex_indices)
+
+
+def export_geometry():
+    """
+    Create USD file and record geometry data
+    """
+
+    # Create USD stage
+    usd_file_path = f'D:/maya_geometry_{random.randint(1, 1000)}.usda'
+
+    # Create USD stage and root object
+    stage = Usd.Stage.CreateNew(usd_file_path)
+    root_xform = UsdGeom.Xform.Define(stage, '/')
+
+    process_geometry(stage, root_xform)
+
+    # Save the USD stage to the file
+    stage.GetRootLayer().Save()
+    print(f'>> {usd_file_path}')
+
+
+export_geometry()
+```
+
+We add a random suffix to the file name because if you try to export USD a second time with the same file path, it will throw an error, even if you delete the file. It can be fixed by cleaning the USD cache... later.
+
+If we need to export geometry from the Houdini geometry context it would be even simpler. The snippet below is a basic solution, you can examine a more detailed [USD exporter](../blob/master/Eve/tools/usd/houdini_export_geometry.py) which includes normals, materials, and potentially other stuff.
+
+### Export geometry to USD from Houdini
+```Python
+"""
+Export geometry from the Houdini geometry context.
+
+Create a Python node in a Geometry context and connect your geometry to the first input.
+"""
+
+import random
+from pxr import Usd, UsdGeom, Gf
+import hou
+
+
+def get_geometry_data(geometry):
+    """
+    Get mesh geometry data
+    """
+
+    points = []  # List of point positions (point3f[] points)
+    face_vertex_counts = []  # List of vertex count per face (int[] faceVertexCounts)
+    face_vertex_indices = []  # List of vertex indices (int[] faceVertexIndices)
+
+    # Collect points
+    for point in geometry.points():
+        position = point.position()
+        points.append(Gf.Vec3f(position[0], position[1], position[2]))
+
+    # Collect face data
+    for primitive in geometry.prims():
+        vertices = primitive.vertices()
+        face_vertex_counts.append(len(vertices))
+        face_vertex_indices.extend([vertex.point().number() for vertex in vertices])
+
+    return points, face_vertex_counts, face_vertex_indices
+
+
+def export_geometry():
+    """
+    Create and save a USD file with geometry from the first input.
+    """
+
+    # Create a new USD stage
+    usd_file_path = f'E:/houdini_export_{random.randint(1, 100)}.usda'
+    stage = Usd.Stage.CreateNew(usd_file_path)
+
+    # Access the input geometry
+    node = hou.pwd()
+    geometry = node.geometry()
+    input_node = node.inputs()[0]
+    input_node_name = input_node.name()
+
+    points, face_vertex_counts, face_vertex_indices = get_geometry_data(geometry)
+
+    # Create a USD Mesh primitive
+    mesh = UsdGeom.Mesh.Define(stage, f'/Root/{input_node_name}')
+    mesh.GetPointsAttr().Set(points)
+    mesh.GetFaceVertexCountsAttr().Set(face_vertex_counts)
+    mesh.GetFaceVertexIndicesAttr().Set(face_vertex_indices)
+
+    # Save the stage
+    stage.GetRootLayer().Save()
+
+
+export_geometry()
+```
+
 
 # Links
 [Pixar USD Documentation](https://openusd.org/release/tut_usd_tutorials.html)
