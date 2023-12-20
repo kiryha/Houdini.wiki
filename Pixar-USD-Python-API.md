@@ -68,8 +68,10 @@ If you bring this file to any application that can preview USD files (it can be 
 ### Procedurally generate geometry
 You can see/render the sphere in this file because "Sphere" is a built-in primitive defined in USD API. The actual sphere implementation, how you construct your points and polygons is hidden. Considering that our goal is to understand how to create basic polygon shapes, we can start with the reverse engineering of the simplest things.
 
-I created a four-point plane (10 units in size) in Houdini and saved it as a USD file:
+I created a four-point plane (10 units in size) in Houdini and saved it as a ``usd_plane.usda`` file:
 [![](https://live.staticflickr.com/65535/53392059323_d5eca42e77_o.png)](https://live.staticflickr.com/65535/53392059323_d5eca42e77_o.png)
+
+Then I opened this file in the text editor and removed all information (attributes with values) that was not necessary for this plane to show up in the Houdini viewport. I removed the "orientation" and "subdivisionScheme" attributes required to display geometry correctly in all applications, but for our current task, it is fine, we get them back later. Here is what is left:
 
 ```c++
 #usda 1.0
@@ -80,17 +82,12 @@ def Xform "Root"
     {
         int[] faceVertexCounts = [4]
         int[] faceVertexIndices = [0, 1, 3, 2]
-        uniform token orientation = "leftHanded"
         point3f[] points = [(-5, 0, -5), (5, 0, -5), (-5, 0, 5), (5, 0, 5)] 
     }
 }
 ```
 
-By examining this simple case, we can understand how geometry is represented in USDA format.
-
-It contains more information than in the Sphere" example, but now we can see the actual data related to points and faces. We can see that geometry is defined with  "points", "face_vertex_counts", and "face_vertex_indices" attributes. We also have "orientation" attribute that defines the winding order of the faces, but it is not our main focus, just leave it as is. 
-
-
+By examining this simple case, we can understand how geometry is represented in USDA format. We can see that geometry is defined with  "points", "face_vertex_counts", and "face_vertex_indices" attributes. 
 
 We have one face, the **faceVertexCounts** array holds the list of faces represented as an integer number, the number of vertices in each face.  
 
@@ -98,7 +95,7 @@ We have four points, the **faceVertexIndices** array contains the list of point 
 
 The last thing we need is the coordinates of each point, that are stored in the **points** array. The order of point coordinates is relevant to the faceVertexIndices array, e.g. point 1 has (1, 0, -1) position.
 
-We also have "orientation" and "subdivisionScheme" attributes required to display geometry correctly. We can set them with Python for generated mesh easily. 
+
 
 #### Create a USDA file with a procedural geometry
 Here we create a USDA file, add a mesh object to the Root of the USD stage, and define mesh parameters by calling the ``plane()`` function from the ``procedurals`` module. To run this script in a standalone Python Editor (like PyCharm) you need to install USD Python API, or you can run the code from Houdini "Python Source Editor", which has the USD library installed.
