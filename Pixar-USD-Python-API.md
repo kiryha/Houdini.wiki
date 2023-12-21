@@ -234,7 +234,7 @@ Now in our ``crate_geometry()`` function we can call the ``cone()`` function to 
 
 ```Python
 ...
-# Build mesh geometry. Here polygon creation magic should happen
+# Build cone geometry.
 geometry_data = cone(12)
 ...
 ```
@@ -376,7 +376,7 @@ def crate_geometry():
     mesh_path = Sdf.Path(root_xform.GetPath()).AppendChild('primitive')
     mesh = UsdGeom.Mesh.Define(stage, mesh_path)
 
-    # Build mesh geometry. Here polygon creation magic should happens
+    # Build cone geometry.
     geometry_data = cone(12)
 
     # Set mesh attributes
