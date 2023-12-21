@@ -273,7 +273,7 @@ Unfortunately, if we export the USD file now, we will not see any points in Houd
 (0, 1, 12)  
 (1, 2, 12)  
 (2, 3, 12)  
-...
+...  
 (10, 11, 12)  
 (11, 0, 12)  
 
