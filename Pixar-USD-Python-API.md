@@ -252,7 +252,7 @@ def cone(resolution):
 
     # Create cone points
     for point in range(resolution):
-        angle = 2.0 * 3.14 * (point / resolution)
+        angle = 2.0 * 3.14 * point / resolution
 
         x = math.cos(angle)
         z = math.sin(angle)
@@ -286,7 +286,7 @@ for point in range(resolution):
     face_vertex_indices.extend(triangle)
 ```
 
-The only thing that needs to be fixed here is that on the last iteration, we will get the wrong triangle (11, 12, 12) instead of (11, 0, 12). We need to "wrap" the numbers sequence and the [modulus](https://github.com/kiryha/Houdini/wiki/vex-for-artists#repetitive-patterns) operation will do it. 
+The only thing that needs to be fixed here is that on the last iteration, we will get the wrong triangle (11, 12, 12) instead of (11, 0, 12). We need to "wrap" the numbers sequence and the modulus operation will do the trick. [Here you can find a modulus explanation](https://github.com/kiryha/Houdini/wiki/vex-for-artists#repetitive-patterns). 
 
 Finally, we need to fill the face_vertex_counts array, and it is easy cos we will always have a triangle, so we add 3 for each iteration. Here is the final cone procedure:
 
@@ -313,7 +313,7 @@ def cone(resolution):
 
     # Crete cone faces
     for point in range(resolution):
-        triangle = [point, point + 1, resolution]
+        triangle = [point, (point + 1) % resolution, resolution]
         face_vertex_indices.extend(triangle)
         face_vertex_counts.append(3)
 
@@ -324,7 +324,7 @@ def cone(resolution):
     return geometry_data
 ```
 
-And if we put it all together:
+And if we put it all together in one file:
 ```Python
 from pxr import Usd, UsdGeom, Sdf
 import math
@@ -352,14 +352,9 @@ def cone(resolution):
 
     # Crete cone faces
     for point in range(resolution):
-        triangle = [point, point + 1, resolution]
+        triangle = [point, (point + 1) % resolution, resolution]
         face_vertex_indices.extend(triangle)
         face_vertex_counts.append(3)
-
-    # Bottom face
-    for point in range(resolution):
-        face_vertex_indices.append(point)
-    face_vertex_counts.append(resolution)
 
     geometry_data = {'points': points,
                      'face_vertex_counts': face_vertex_counts,
