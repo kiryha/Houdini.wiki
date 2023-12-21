@@ -268,6 +268,139 @@ def cone(resolution):
     return geometry_data
 ```
 
+Unfortunately, if we export the USD file now, we will not see any points in Houdini. We need to implement face creation. Take a look on our cone points screenshot with numbers. To build faces we need to create triangles with one tip point and two bottom points. Having 12 points as resolution, the tip point index will be 12 (we can add it last for each triangle), so we need to add such points sets to our face_vertex_indices array:
+
+(0, 1, 12)  
+(1, 2, 12)  
+(2, 3, 12)  
+...
+(10, 11, 12)  
+(11, 0, 12)  
+
+It is a simple pattern to implement:
+
+```Python
+# Crete cone faces
+for point in range(resolution):
+    triangle = [point, point + 1, resolution]
+    face_vertex_indices.extend(triangle)
+```
+
+The only thing that needs to be fixed here is that on the last iteration, we will get the wrong triangle (11, 12, 12) instead of (11, 0, 12). We need to "wrap" the numbers sequence and the [modulus](https://github.com/kiryha/Houdini/wiki/vex-for-artists#repetitive-patterns) operation will do it. 
+
+Finally, we need to fill the face_vertex_counts array, and it is easy cos we will always have a triangle, so we add 3 for each iteration. Here is the final cone procedure:
+
+```Python
+def cone(resolution):
+    """
+    Create poly cone
+    """
+
+    points = []  # List of point positions
+    face_vertex_counts = []  # List of vertex count per face
+    face_vertex_indices = []  # List of vertex indices
+
+    # Create cone points
+    for point in range(resolution):
+        angle = 2.0 * 3.14 * point / resolution
+
+        x = math.cos(angle)
+        z = math.sin(angle)
+        points.append((x, 0, z))
+
+    # Add tip
+    points.append((0, 2, 0))
+
+    # Crete cone faces
+    for point in range(resolution):
+        triangle = [point, point + 1, resolution]
+        face_vertex_indices.extend(triangle)
+        face_vertex_counts.append(3)
+
+    geometry_data = {'points': points,
+                     'face_vertex_counts': face_vertex_counts,
+                     'face_vertex_indices': face_vertex_indices}
+
+    return geometry_data
+```
+
+And if we put it all together:
+```Python
+from pxr import Usd, UsdGeom, Sdf
+import math
+
+
+def cone(resolution):
+    """
+    Create poly cone
+    """
+
+    points = []  # List of point positions
+    face_vertex_counts = []  # List of vertex count per face
+    face_vertex_indices = []  # List of vertex indices
+
+    # Create cone points
+    for point in range(resolution):
+        angle = 2.0 * 3.14 * point / resolution
+
+        x = math.cos(angle)
+        z = math.sin(angle)
+        points.append((x, 0, z))
+
+    # Add tip
+    points.append((0, 2, 0))
+
+    # Crete cone faces
+    for point in range(resolution):
+        triangle = [point, point + 1, resolution]
+        face_vertex_indices.extend(triangle)
+        face_vertex_counts.append(3)
+
+    # Bottom face
+    for point in range(resolution):
+        face_vertex_indices.append(point)
+    face_vertex_counts.append(resolution)
+
+    geometry_data = {'points': points,
+                     'face_vertex_counts': face_vertex_counts,
+                     'face_vertex_indices': face_vertex_indices}
+
+    return geometry_data
+
+
+def crate_geometry():
+    """
+    Procedurally create geometry and save it to the USDA file
+    """
+
+    # Create USD
+    stage = Usd.Stage.CreateNew('E:/primitive.usda')
+
+    # Build mesh object
+    root_xform = UsdGeom.Xform.Define(stage, '/Root')
+    mesh_path = Sdf.Path(root_xform.GetPath()).AppendChild('primitive')
+    mesh = UsdGeom.Mesh.Define(stage, mesh_path)
+
+    # Build mesh geometry. Here polygon creation magic should happens
+    geometry_data = cone(12)
+
+    # Set mesh attributes
+    mesh.GetPointsAttr().Set(geometry_data['points'])
+    mesh.GetFaceVertexCountsAttr().Set(geometry_data['face_vertex_counts'])
+    mesh.GetFaceVertexIndicesAttr().Set(geometry_data['face_vertex_indices'])
+
+    # Set orientation and subdivisionScheme
+    mesh.CreateOrientationAttr().Set(UsdGeom.Tokens.leftHanded)
+    mesh.CreateSubdivisionSchemeAttr().Set("none")
+
+    # Save USD
+    stage.GetRootLayer().Save()
+
+
+crate_geometry()
+```
+
+
 #### Procedural plane
 ```Python
 def plane(row_points, col_points):
