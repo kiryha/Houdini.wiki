@@ -154,6 +154,119 @@ We start from the most simple case, a cone. Despite it might seem that a polygon
 #### Procedural cone
 We keep in mind, that first, we need to create points of a desired shape and then we need to "cover" those points with polys. The cone is easy because in points representation it is a circle plus one top pole point:
 
+[![](https://live.staticflickr.com/65535/53411489375_d1c8994cca_o.png)](https://live.staticflickr.com/65535/53411489375_d1c8994cca_o.png)
+
+We already discussed [how to create a circle in VEX](https://github.com/kiryha/Houdini/wiki/vex-for-artists#create-a-circle). Try to implement it by yourself with a Python node in the Houdini SOP context, it is an interesting exercise. The key here is to define the position of each point in Polar coordinates using angle and radius (we can define radius as 1 and eliminate it from the formula for simplicity) and then convert polar coordinates to cartesian using this formula:
+
+- position X = cos(angle)
+- position Y = sin(angle)
+
+Once we have cartesian coordinates, we can create a point and set its position.
+
+```Python
+import hou
+import math
+
+geo = hou.pwd().geometry()
+
+# Create a circle
+points = 12
+for point in range(points):
+
+    angle = 2.0*3.14*point/points
+    x = math.cos(angle)
+    z = math.sin(angle)
+    
+    pt = geo.createPoint()
+    pt.setPosition((x, 0, z))
+```
+
+Having a circle we just need to add one more pole point outside the loop:
+
+```Python
+import hou
+import math
+
+geo = hou.pwd().geometry()
+
+# Create a circle
+points = 12
+for point in range(points):
+
+    angle = 2.0*3.14*point/points
+    x = math.cos(angle)
+    z = math.sin(angle)
+    
+    pt = geo.createPoint()
+    pt.setPosition((x, 0, z))
+
+pt = geo.createPoint()
+pt.setPosition((0, 1, 0))
+```
+
+I recommend doing it in the Houdini SOP Python node because you will see the results of your experiments right away, which is much more convenient for troubleshooting: 
+[![](https://live.staticflickr.com/65535/53410159142_108ddc9f6e_o.png)](https://live.staticflickr.com/65535/53410159142_108ddc9f6e_o.png)
+
+Once we get our cone points working, we can move to standalone Python, finish cone creation (we need to add polygons on top of the points) and save it to a USD file.
+
+Let's create a ``cone`` function that will output mesh data as a dictionary of three mesh attributes:
+
+```Python
+def cone(resolution):
+    """
+    Create poly cone
+    """
+
+    points = []  # List of point positions
+    face_vertex_counts = []  # List of vertex count per face
+    face_vertex_indices = []  # List of vertex indices
+
+    # Create geometry (points and faces) here.
+    
+    geometry_data = {'points': points,
+                     'face_vertex_counts': face_vertex_counts,
+                     'face_vertex_indices': face_vertex_indices}
+
+    return geometry_data
+```
+
+Now in our ``crate_geometry()`` function we can call the ``cone()`` function to retrieve geometry data:
+
+```Python
+...
+# Build mesh geometry. Here polygon creation magic should happen
+geometry_data = cone(12)
+...
+```
+
+Let's finally implement point creation. We already did it with a SOP Python node, we just need to adjust the code a bit:
+```Python
+def cone(resolution):
+    """
+    Create poly cone
+    """
+
+    points = []  # List of point positions
+    face_vertex_counts = []  # List of vertex count per face
+    face_vertex_indices = []  # List of vertex indices
+
+    # Create cone points
+    for point in range(resolution):
+        angle = 2.0 * 3.14 * (point / resolution)
+
+        x = math.cos(angle)
+        z = math.sin(angle)
+        points.append((x, 0, z))
+
+    # Add tip
+    points.append((0, 2, 0))
+
+    geometry_data = {'points': points,
+                     'face_vertex_counts': face_vertex_counts,
+                     'face_vertex_indices': face_vertex_indices}
+
+    return geometry_data
+```
 
 #### Procedural plane
 ```Python
