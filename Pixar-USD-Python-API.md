@@ -395,6 +395,10 @@ def crate_geometry():
 crate_geometry()
 ```
 
+Run the code and load USD file into Houdini to check if it is working:
+[![](https://live.staticflickr.com/65535/53411582505_81730e38f9_o.png)](https://live.staticflickr.com/65535/53411582505_81730e38f9_o.png)
+
+Hooray, we created the polygon shape with the help of math and programming! Now we understand better what is going under the hood in any 3D application. Now we can move to more complex shapes!
 
 #### Procedural plane
 ```Python
