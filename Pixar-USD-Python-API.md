@@ -68,7 +68,7 @@ If you bring this file to any application that can preview USD files (it can be 
 ### Examine geometry representation in USD
 You can see/render the sphere in this file because "Sphere" is a built-in primitive defined in USD API. The actual sphere implementation, how you construct your points and polygons is hidden. Considering that our goal is to understand how to create basic polygon shapes, we can start with the reverse engineering of the simplest things.
 
-I created a four-point plane (10 units in size) in Houdini and saved it as a ``usd_plane.usda`` file:
+I created a four-point plane in Houdini and saved it as a ``usd_plane.usda`` file:
 [![](https://live.staticflickr.com/65535/53392059323_d5eca42e77_o.png)](https://live.staticflickr.com/65535/53392059323_d5eca42e77_o.png)
 
 Then I opened this file in the text editor and removed all information (attributes with values) that was not necessary for this plane to show up in the Houdini viewport. I removed the "orientation" and "subdivisionScheme" attributes required to display geometry correctly in all applications, but for our current task, it is fine, we get them back later. Here is what is left:
@@ -82,7 +82,7 @@ def Xform "Root"
     {
         int[] faceVertexCounts = [4]
         int[] faceVertexIndices = [0, 1, 3, 2]
-        point3f[] points = [(-5, 0, -5), (5, 0, -5), (-5, 0, 5), (5, 0, 5)] 
+        point3f[] points = [(-1, 0, -1), (1, 0, -1), (-1, 0, 1), (1, 0, 1)] 
     }
 }
 ```
@@ -97,11 +97,11 @@ The **faceVertexCounts** array holds the number of points in each face. For most
 
 The **faceVertexIndices** attribute is a list of indices that define which vertices make up each face of the mesh. The indices refer to the positions of vertices in the points list. By specifying the indices of vertices that form each face, you define the actual shape of the mesh. The way these indices are ordered is also important, as it determines the normals of the faces (which side is considered the 'outside' of the face).
 
-Look at the plane screenshot from Houdini, it is easy to understand the data in USD file: 
+Look at the plane screenshot from Houdini, it is easy to understand the data in the USD file: 
 
 - The **faceVertexCounts** array has one integer element 4, hence our mesh consists of one face with 4 points.  
 - The **faceVertexIndices** tells us the point order for our face: 0, 1, 3, 2.
-- The **points** provides cartesian coordinates for each point, e.g. point with index 1 has (5, 0, -5) coordinates.
+- The **points** provides cartesian coordinates for each point, e.g. point with index 1 has (1, 0, -1) coordinates.
 
 
 ### Save mesh object to USD file
