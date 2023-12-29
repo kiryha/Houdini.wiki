@@ -17,7 +17,7 @@ This PROMO can be a middle layer in the **text-to-3d** Large Language Model.
 
 # USD Python API
 ## Prerequisites
-You will need Python 3 (I have Python 3.10) and USD Python API. Install Python from the internet. Fortunately, the compiled USD Python API already exists and can be installed with `pip install usd-core`.
+You will need Python 3 (I have Python 3.10) and USD Python API. Install Python from the internet. Fortunately, the [compiled USD Python API](https://pypi.org/project/usd-core/) already exists and can be installed with `pip install usd-core`.
 
 ## Create a USD file with Python
 ### Hello USD World!
