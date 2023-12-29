@@ -97,6 +97,21 @@ The **faceVertexCounts** array holds the number of points in each face. For most
 
 The **faceVertexIndices** attribute is a list of indices that define which vertices make up each face of the mesh. The indices refer to the positions of vertices in the points list. By specifying the indices of vertices that form each face, you define the actual shape of the mesh. The way these indices are ordered is also important, as it determines the normals of the faces (which side is considered the 'outside' of the face).
 
+It is possible to define faces with just one attribute if we use a nested array (assume we need to store 2 faces):
+
+```c++
+int[] faceVertexIndices = [[0, 1, 3, 2], [4, 5, 7]]
+```
+
+In such a case it is clear that every face is represented by a sub-array in the geometry array and we can easily determine which point belongs to which face). But this nested array structure is slow to read, so we have to "flatten" nested arrays into one, and store missing information in another attribute: 
+
+```c++
+int[] faceVertexIndices = [0, 1, 3, 2, 4, 5, 7]
+int[] faceVertexCounts = [4, 3]
+```
+
+Now we have the same data as in the nested array (e.g. we can understand how a nested array will looks like) but it is much faster to read and write.
+
 Look at the plane screenshot from Houdini, it is easy to understand the data in the USD file: 
 
 - The **faceVertexCounts** array has one integer element 4, hence our mesh consists of one face with 4 points.  
