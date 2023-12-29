@@ -100,13 +100,13 @@ The **faceVertexIndices** attribute is a list of indices that define which verti
 It is possible to define faces with just one attribute if we use a nested array (assume we need to store 2 faces):
 
 ```c++
-int[] faceVertexIndices = [[0, 1, 3, 2], [4, 5, 7]]
+int[] faceVertexIndices = [[0, 1, 3, 2], [4, 6, 5]]
 ```
 
-In such a case it is clear that every face is represented by a sub-array in the geometry array and we can easily determine which point belongs to which face). But this nested array structure is slow to read, so we have to "flatten" nested arrays into one, and store missing information in another attribute: 
+In such a case it is clear that every face is represented by a sub-array in the geometry array and we can easily determine which point belongs to which face. But this nested array structure is slow to read, so we have to "flatten" nested arrays into one, and store missing information in another attribute: 
 
 ```c++
-int[] faceVertexIndices = [0, 1, 3, 2, 4, 5, 7]
+int[] faceVertexIndices = [0, 1, 3, 2, 4, 6, 5]
 int[] faceVertexCounts = [4, 3]
 ```
 
