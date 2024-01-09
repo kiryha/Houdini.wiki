@@ -14,6 +14,8 @@ PROMO.saveToUSD(city)
 This PROMO can be a middle layer in the **text-to-3d** Large Language Model. 
 [![](https://live.staticflickr.com/65535/53392830367_d8ffa94dae_o.png)](https://live.staticflickr.com/65535/53392830367_d8ffa94dae_o.png)
 
+But we start with baby steps first!
+
 # USD Python API
 ## Prerequisites
 You will need Python 3 (I have Python 3.10) and USD Python API. Install Python from the internet. Fortunately, the [compiled USD Python API](https://pypi.org/project/usd-core/) already exists and can be installed with `pip install usd-core`.
