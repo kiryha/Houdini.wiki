@@ -677,6 +677,22 @@ def sphere(h_points, v_points):
 
 Now in the ``crate_geometry()`` function change geometry_data creation to ``geometry_data = procedurals.sphere(8, 6)``, USD file name and generate a sphere.
 
+### Geometry manipulations
+Now when we can create geometry from scratch, let's see how we can do something with existing geometry and implement a simplest extrusion.
+
+#### Extrude Face
+Assume we have a 4 point plane located on XZ grid:
+
+```Python
+points = [(-1, 0, 1), (1, 0, 1), (1, 0, -1), (-1, 0, -1)]
+face_vertex_counts = [4]
+face_vertex_indices = [0, 1, 2, 3]
+
+geometry_data = {'points': points,
+                 'face_vertex_counts': face_vertex_counts,
+                 'face_vertex_indices': face_vertex_indices}
+```
+
 ### Export geometry to USD from Maya
 In this part we will complete another exercise useful for understanding low-level geometry basics, we will export existing geometry to a USD file, but not directly. First, we will read mesh attribute values with application API and then we store those values in our three key attributes.
 
