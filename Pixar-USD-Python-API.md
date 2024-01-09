@@ -1,5 +1,4 @@
 # Introduction
-
 Here we will collect knowledge related to the Pixar USD file format.
 
 The ultimate goal is to create a "Procedural Modeling Language" (let's call it PROMO) similar to Houdini VEX, but much more high-level and powerful and output scene data to the USD. For example, we should easily create a procedural city with PROMO:
@@ -680,8 +679,8 @@ Now in the ``crate_geometry()`` function change geometry_data creation to ``geom
 ### Geometry manipulations
 Now when we can create geometry from scratch, let's see how we can do something with existing geometry and implement a simplest extrusion.
 
-#### Extrude Face
-Assume we have a 4 point plane located on XZ grid:
+#### Extrude a face
+Assume we have a 4-point plane located on the XZ grid. We need to extrude it along the Y-axis at a certain distance.
 
 ```Python
 points = [(-1, 0, 1), (1, 0, 1), (1, 0, -1), (-1, 0, -1)]
@@ -692,6 +691,21 @@ geometry_data = {'points': points,
                  'face_vertex_counts': face_vertex_counts,
                  'face_vertex_indices': face_vertex_indices}
 ```
+
+We modify the mesh in the same way as we create it: we deal with points and then we handle faces. The extrusion algorithm would look like:
+
+- For each point P of the original polygon:
+
+  - Calculate new point P* = P + extrusion length 
+
+- For each edge of the polygon:
+
+  - Consider an edge formed by points P1 and P2.
+  - Find the corresponding new points P1* and P2*.
+  - Create a new face (quad) using vertices [P1, P2, P2*, P1*].
+
+- Create the top face (cap):
+  - Use all the new points P* to create a face that is parallel to the original face.
 
 ### Export geometry to USD from Maya
 In this part we will complete another exercise useful for understanding low-level geometry basics, we will export existing geometry to a USD file, but not directly. First, we will read mesh attribute values with application API and then we store those values in our three key attributes.
