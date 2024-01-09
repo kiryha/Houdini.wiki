@@ -708,11 +708,13 @@ We modify the mesh in the same way as we create it: we deal with points and then
   - Use all the new points P* to create a face that is parallel to the original face.
 
 Implementing algorithm of our hardcoded polygon in extrude_poygon function:
-```Pyhon
+```Python
 import copy
 
-
 def extrude_polygon():
+    """
+    Define source poly plane with hardcoded values and perform extrusion operation on it returning new data
+    """
 
     # Define source polygon
     points = [(-1, 0, 1), (1, 0, 1), (1, 0, -1), (-1, 0, -1)]
@@ -754,16 +756,14 @@ def extrude_polygon():
     return extruded_polygon
 ```
 
-Now we can utilise our create geometry function to save geometry modification to the USD file:
+Now we can utilize our create geometry function to save geometry modification to the USD file:
 ```Python
 def crate_geometry():
     """
     Procedurally create geometry and save it to the USDA file
     """
 
-    shape = 'super_extrude'
-    root_for_export = 'C:/Users/kko8/OneDrive/projects/houdini_snippets/PROD/3D/caches/ASSETS'
-    stage = Usd.Stage.CreateNew(f'{root_for_export}/{shape}.usda')
+    stage = Usd.Stage.CreateNew('E:/super_extrude.usda')
 
     # Build mesh object
     UsdGeom.Xform.Define(stage, '/Root')
@@ -780,6 +780,8 @@ def crate_geometry():
     mesh.CreateSubdivisionSchemeAttr().Set("none")
 
     stage.GetRootLayer().Save()
+
+crate_geometry()
 ```
 
 ### Export geometry to USD from Maya
