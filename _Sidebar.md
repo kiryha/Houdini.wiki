@@ -12,6 +12,7 @@
   - [VEX for artists](vex-for-artists)
   - [VEX snippets](vex-snippets)
   - [USD for artists](pixar-usd-python-api)
+  - [Procedural City R&D](procedural-city)
   - [Solaris](solaris)
   - [HIP Examples](examples)
   - [Tutorials](tutorials)
