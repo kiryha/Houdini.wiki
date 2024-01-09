@@ -492,6 +492,8 @@ Each face in the grid is defined by four points: top-left, top-right, bottom-lef
 ``bottom_right = bottom_left + 1`` Similarly, the bottom-right vertex is next to the bottom-left, so its index is bottom_left + 1.
 
 #### Procedural sphere
+[![](https://live.staticflickr.com/65535/53396322205_76f4b4b144_o.png)](https://live.staticflickr.com/65535/53396322205_76f4b4b144_o.png)
+
 Creating a procedural sphere is also a two-stage process: generating the points and then defining the faces.
 
 First, we focus on point creation. We will involve a bit of trigonometry and utilize polar coordinates for sphere creation. You can examine [detailed description of a circle creation](https://github.com/kiryha/Houdini/wiki/vex-for-artists#create-a-circle) to get a better understanding of the math behind the code. In the case of a sphere, the difference will be in polar to cartesian coordinates conversion (we will use two angles to calculate X, Y, and Z world coordinates) and we will use 2 nested loops for point definition. Let's dive in!
@@ -674,8 +676,6 @@ def sphere(h_points, v_points):
 ```
 
 Now in the ``crate_geometry()`` function change geometry_data creation to ``geometry_data = procedurals.sphere(8, 6)``, USD file name and generate a sphere.
-
-[![](https://live.staticflickr.com/65535/53396322205_76f4b4b144_o.png)](https://live.staticflickr.com/65535/53396322205_76f4b4b144_o.png)
 
 ### Export geometry to USD from Maya
 In this part we will complete another exercise useful for understanding low-level geometry basics, we will export existing geometry to a USD file, but not directly. First, we will read mesh attribute values with application API and then we store those values in our three key attributes.
