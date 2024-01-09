@@ -707,6 +707,81 @@ We modify the mesh in the same way as we create it: we deal with points and then
 - Create the top face (cap):
   - Use all the new points P* to create a face that is parallel to the original face.
 
+Implementing algorithm of our hardcoded polygon in extrude_poygon function:
+```Pyhon
+import copy
+
+
+def extrude_polygon():
+
+    # Define source polygon
+    points = [(-1, 0, 1), (1, 0, 1), (1, 0, -1), (-1, 0, -1)]
+    face_vertex_counts = [4]
+    face_vertex_indices = [0, 1, 2, 3]
+
+    source_polygon = {'points': points,
+                      'face_vertex_counts': face_vertex_counts,
+                      'face_vertex_indices': face_vertex_indices}
+
+    # Copy source polygon data to a new variable
+    extruded_polygon = copy.deepcopy(source_polygon)
+
+    # Define extrusion distance
+    extrude_distance = 2
+
+    # Loop source face points and create new points with shifted positions
+    for point in source_polygon['points']:
+        extruded_point = (point[0], point[1] + extrude_distance, point[2])
+        extruded_polygon['points'].append(extruded_point)
+
+    # Add face for each pair of old/new points (edges)
+    source_points = len(source_polygon['points'])
+    for index in range(source_points):
+        lower_left = index
+        lower_right = (index + 1) % source_points
+        upper_right = ((index + 1) % source_points) + source_points
+        upper_left = index + source_points
+
+        quad = [upper_left, upper_right, lower_right, lower_left]
+
+        extruded_polygon['face_vertex_indices'].extend(quad)
+        extruded_polygon['face_vertex_counts'].append(4)
+
+    # Add top face
+    extruded_polygon['face_vertex_indices'].extend([7, 6, 5, 4])
+    extruded_polygon['face_vertex_counts'].append(4)
+
+    return extruded_polygon
+```
+
+Now we can utilise our create geometry function to save geometry modification to the USD file:
+```Python
+def crate_geometry():
+    """
+    Procedurally create geometry and save it to the USDA file
+    """
+
+    shape = 'super_extrude'
+    root_for_export = 'C:/Users/kko8/OneDrive/projects/houdini_snippets/PROD/3D/caches/ASSETS'
+    stage = Usd.Stage.CreateNew(f'{root_for_export}/{shape}.usda')
+
+    # Build mesh object
+    UsdGeom.Xform.Define(stage, '/Root')
+    mesh = UsdGeom.Mesh.Define(stage, f'/Root/{shape}')
+
+    geometry_data = extrude_polygon()
+
+    mesh.GetPointsAttr().Set(geometry_data['points'])
+    mesh.GetFaceVertexCountsAttr().Set(geometry_data['face_vertex_counts'])
+    mesh.GetFaceVertexIndicesAttr().Set(geometry_data['face_vertex_indices'])
+
+    # Set orientation and subdivisionScheme
+    mesh.CreateOrientationAttr().Set(UsdGeom.Tokens.leftHanded)
+    mesh.CreateSubdivisionSchemeAttr().Set("none")
+
+    stage.GetRootLayer().Save()
+```
+
 ### Export geometry to USD from Maya
 In this part we will complete another exercise useful for understanding low-level geometry basics, we will export existing geometry to a USD file, but not directly. First, we will read mesh attribute values with application API and then we store those values in our three key attributes.
 
