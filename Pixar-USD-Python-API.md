@@ -677,6 +677,7 @@ def sphere(h_points, v_points):
 Now in the ``crate_geometry()`` function change geometry_data creation to ``geometry_data = procedurals.sphere(8, 6)``, USD file name and generate a sphere.
 
 ### Geometry manipulations
+[![](https://live.staticflickr.com/65535/53455510570_8226af9aaa_o.png)](https://live.staticflickr.com/65535/53455510570_8226af9aaa_o.png)
 Now when we can create geometry from scratch, let's see how we can do something with existing geometry and implement a simplest extrusion.
 
 #### Extrude a face
@@ -778,6 +779,19 @@ def crate_geometry():
     stage.GetRootLayer().Save()
 
 crate_geometry()
+```
+
+Check the [geometry creation file](https://github.com/kiryha/Houdini/blob/master/Eve/tools/usd/geo.py) to see how you can implement class **MeshData** for holding geometry information and **EditMesh** for manipulating geometry. In the crate_geometry() function you can run such code to extrude every third polygon of a torus.
+
+```Python
+mesh_data = torus(8, 12, 1, 0.5)
+edit_mesh = EditMesh(mesh_data)
+
+for i in range(8*12):
+    if not i % 3:
+        edit_mesh.extrude_face(i, 0.3)
+
+mesh_data = edit_mesh.modified_mesh
 ```
 
 ### Export geometry to USD from Maya
