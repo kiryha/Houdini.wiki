@@ -135,8 +135,7 @@ def crate_geometry():
 
     # Build mesh object
     root_xform = UsdGeom.Xform.Define(stage, '/Root')
-    mesh_path = Sdf.Path(root_xform.GetPath()).AppendChild('primitive')
-    mesh = UsdGeom.Mesh.Define(stage, mesh_path)
+    mesh = UsdGeom.Mesh.Define(stage, '/Root/Mesh')
 
     # Build mesh geometry. Here polygon creation magic should happen
     geometry_data = {'points': [],
