@@ -781,7 +781,7 @@ def crate_geometry():
 crate_geometry()
 ```
 
-Check the [geometry creation file](https://github.com/kiryha/Houdini/blob/master/Eve/tools/usd/geo.py) to see how you can implement class **MeshData** for holding geometry information and **EditMesh** for manipulating geometry. In the crate_geometry() function you can run such code to extrude every third polygon of a torus.
+Check the [geometry creation file](https://github.com/kiryha/Houdini/blob/master/Eve/tools/usd/geo.py) to see how you can implement class **MeshData** for holding geometry information and **EditMesh** for manipulating geometry. In [the crate_geometry()](https://github.com/kiryha/Houdini/blob/master/Eve/tools/usd/USD.py) function you can run such code to extrude every third polygon of a torus.
 
 ```Python
 mesh_data = torus(8, 12, 1, 0.5)
