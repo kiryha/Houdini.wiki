@@ -767,7 +767,7 @@ def crate_geometry():
 
     # Build mesh object
     UsdGeom.Xform.Define(stage, '/Root')
-    mesh = UsdGeom.Mesh.Define(stage, f'/Root/{shape}')
+    mesh = UsdGeom.Mesh.Define(stage, '/Root/ExtrudedPlane')
 
     geometry_data = extrude_polygon()
 
