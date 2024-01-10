@@ -787,9 +787,9 @@ Check the [geometry creation file](https://github.com/kiryha/Houdini/blob/master
 mesh_data = torus(8, 12, 1, 0.5)
 edit_mesh = EditMesh(mesh_data)
 
-for i in range(8*12):
-    if not i % 3:
-        edit_mesh.extrude_face(i, 0.3)
+for face in range(8*12):
+    if not face % 3:
+        edit_mesh.extrude_face(face, 0.3)
 
 mesh_data = edit_mesh.modified_mesh
 ```
