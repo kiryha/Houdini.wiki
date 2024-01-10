@@ -686,10 +686,6 @@ Assume we have a 4-point plane located on the XZ grid. We need to extrude it alo
 points = [(-1, 0, 1), (1, 0, 1), (1, 0, -1), (-1, 0, -1)]
 face_vertex_counts = [4]
 face_vertex_indices = [0, 1, 2, 3]
-
-geometry_data = {'points': points,
-                 'face_vertex_counts': face_vertex_counts,
-                 'face_vertex_indices': face_vertex_indices}
 ```
 
 We modify the mesh in the same way as we create it: we deal with points and then we handle faces. The extrusion algorithm would look like:
