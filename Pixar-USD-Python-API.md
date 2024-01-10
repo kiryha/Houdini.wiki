@@ -383,12 +383,11 @@ def crate_geometry():
     """
 
     # Create USD
-    stage = Usd.Stage.CreateNew('E:/primitive.usda')
+    stage = Usd.Stage.CreateNew('E:/cone.usda')
 
     # Build mesh object
     root_xform = UsdGeom.Xform.Define(stage, '/Root')
-    mesh_path = Sdf.Path(root_xform.GetPath()).AppendChild('primitive')
-    mesh = UsdGeom.Mesh.Define(stage, mesh_path)
+    mesh = UsdGeom.Mesh.Define(stage, '/Root/Cone')
 
     # Build cone geometry.
     geometry_data = cone(12)
