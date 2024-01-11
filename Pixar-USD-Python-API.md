@@ -244,6 +244,7 @@ When creating procedural geometry, building points and faces separately is typic
 We start from the most simple case, a cone. Despite it might seem that a polygonal plane would be easier to implement, the cone indeed is the most straightforward algorithm. Then we can move further and build other shapes.
 
 #### Procedural cone
+[![](https://live.staticflickr.com/65535/53457988154_5bfc5d23ab_o.jpg)](https://live.staticflickr.com/65535/53457988154_5bfc5d23ab_o.jpg)
 We keep in mind, that first, we need to create points of a desired shape and then we need to "cover" those points with polys. The cone is easy because in points representation it is a circle plus one top pole point:
 
 [![](https://live.staticflickr.com/65535/53411489375_d1c8994cca_o.png)](https://live.staticflickr.com/65535/53411489375_d1c8994cca_o.png)
