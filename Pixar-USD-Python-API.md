@@ -38,7 +38,13 @@ Content:
   - [Export geometry to USD from Houdini](#export-geometry-to-usd-from-houdini)
 
 ## Prerequisites
-You will need Python 3 (I have Python 3.10) and USD Python API. Install Python from the internet. Fortunately, the [compiled USD Python API](https://pypi.org/project/usd-core/) already exists and can be installed with `pip install usd-core`. You will need Houdini, it has a fully functional free version called **Apprentice**.
+You will need Python 3 (I have Python 3.10) and USD Python API. Download and install [Python](https://www.python.org/downloads/). 
+
+Fortunately, the [compiled USD Python API](https://pypi.org/project/usd-core/) already exists and can be installed with `pip install usd-core`. 
+
+You will need Houdini, it has a fully functional free version called **Apprentice**.
+
+You might want to use a Python IDE, that's very convenient, I am using [Pycharm](https://www.jetbrains.com/pycharm/) 
 
 If you are confused with Python and USD API installation, you can utilize Maya or Houdini Python editors, the latest versions of those applications comes with a USD Python API.
 
