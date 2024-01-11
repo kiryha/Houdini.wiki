@@ -56,7 +56,7 @@ If you are confused with Python and USD API installation, you can utilize Maya o
 ## Definitions
 **The Essence of 3D Models**
 
-At its core, a **3D model** is a mathematical representation of objects from the real world, or even beyond the bounds of our imagination. In its simplest form, a 3D model consists of two fundamental components: geometry and materials. Our initial focus will be on the former - geometry, the very structure that shapes our models.
+At its core, a **3D model** is a mathematical representation of objects from the real world, or even beyond the bounds of our imagination. In its simplest form, a 3D model consists of two fundamental components: **geometry** and **materials**. Our initial focus will be on the former - geometry, the very structure that shapes our models.
 
 ## Create Geometry with Python
 In 3D modeling, every creation, no matter how complex, begins with a **file**. This journey starts with learning how to create and **save an empty USD file on the disk**.
