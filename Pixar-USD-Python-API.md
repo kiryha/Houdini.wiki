@@ -20,11 +20,14 @@ Any ambitious plan starts with the first steps. I'd like to learn the basics fir
 Content:
 - []()
 
-# Geometry Basics
-Here we discover the universe of 3D model representation. How do we define, store, and manipulate 3D models?
+# 3D Modeling Basics
+Here we discover the basics of 3D modeling: how do we define, store, and manipulate 3D models from a Computer Science point of view without using any 3D application. We create models with Python, and we utilize Pixar USD file format to store and load these models. We utilize the **Solaris** context of [SideFX Houdini](https://www.sidefx.com/products/houdini/) application to examine the data we produce.
 
 ## Prerequisites
-You will need Python 3 (I have Python 3.10) and USD Python API. Install Python from the internet. Fortunately, the [compiled USD Python API](https://pypi.org/project/usd-core/) already exists and can be installed with `pip install usd-core`.
+You will need Python 3 (I have Python 3.10) and USD Python API. Install Python from the internet. Fortunately, the [compiled USD Python API](https://pypi.org/project/usd-core/) already exists and can be installed with `pip install usd-core`. You will need Houdini, it has a fully functional free version called **Apprentice**.
+
+## Definitions
+A 3D model is a mathematical representation of real-world objects. The 3D model might include a lot of different aspects but keeping things simple we consider it contain two entities: **geometry** and **materials**. We focus on geometry here.
 
 ## Create a USD file with Python
 ### Hello USD World!
