@@ -196,7 +196,7 @@ crate_geometry()
 
 We create a USDA file, add a mesh object to the Root of the USD stage, and define mesh parameters (Set mesh attributes section). The key part here is the **geometry_data** dictionary, which holds mesh information in our three key attributes. To create any geometry we would need to provide data for 3 key attributes:  ``points``, ``faceVertexCounts``, and ``faceVertexIndices``. In other words, we will develop an algorithm that injects proper data into those attributes. 
 
-As you can see, the attributes are empty, and if we run the script, the USD file will be created with 2 primitives Root and Mesh but you will not see any geometry in the viewport (you can bring the USD file from disk to a Stage context with **Sublayer** node:
+As you can see, the attributes are empty, and if we run the script, the USD file will be created with 2 primitives Root and Mesh but you will not see any geometry in the viewport (you can bring the USD file from disk to a Stage context with **Sublayer** node):
 
 [![](https://live.staticflickr.com/65535/53458010180_c1df8de70a_o.jpg)](https://live.staticflickr.com/65535/53458010180_c1df8de70a_o.jpg)
 
