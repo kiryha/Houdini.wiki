@@ -26,12 +26,16 @@ Here we discover the basics of 3D modeling: how do we define, store, and manipul
 ## Prerequisites
 You will need Python 3 (I have Python 3.10) and USD Python API. Install Python from the internet. Fortunately, the [compiled USD Python API](https://pypi.org/project/usd-core/) already exists and can be installed with `pip install usd-core`. You will need Houdini, it has a fully functional free version called **Apprentice**.
 
+If you are confused with Python and USD API installation, you can utilize Maya or Houdini Python editors, the latest versions of those applications comes with a USD Python API.
+
 ## Definitions
-A 3D model is a mathematical representation of real-world objects. The 3D model might include a lot of different aspects but keeping things simple we consider it contain two entities: **geometry** and **materials**. We focus on geometry here.
+A 3D model is a mathematical representation of real-world objects. The 3D model might include a lot of different aspects but keeping things simple we consider it contains two entities: **geometry** and **materials**. The **geometry** is our main focus for now.
 
 ## Create a USD file with Python
+In the context of 3D modeling, whatever we produce we need to store the results in a file, and the first thing to learn is how to create an empty file on disk.
+
 ### Hello USD World!
-We will start with Pixar [USD Hello World tutorial](https://openusd.org/release/tut_helloworld.html). Once you have USD Python API installed it is easy to build your first USD scene. You can also utilize Maya or Houdini Python editors (if you are confused with Python and USD library installation), the latest versions of those applications come with a USD Python API.
+We will start with Pixar [USD Hello World tutorial](https://openusd.org/release/tut_helloworld.html). Once you have USD Python API installed it is easy to build your first USD scene. 
 
 Let's save our first USD file. It would be an empty scene with one primitive named "Root":
 
