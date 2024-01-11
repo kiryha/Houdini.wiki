@@ -1,5 +1,7 @@
 # Introduction
-In this guide, we embark on a journey to explore the world of 3D geometry manipulation using the power of Python. Our focus is on mastering the art of crafting and editing points and faces in 3D space, with a special emphasis on utilizing the Pixar Universal Scene Description (USD) file format as our primary medium for storing and handling geometric data.
+In this guide, we embark on a journey to explore the world of 3D geometry manipulation using the power of Python. 
+
+Our focus is on mastering the art of **crafting and editing points and faces in 3D space**, with a special emphasis on utilizing the Pixar Universal Scene Description (USD) file format as our primary medium for storing and handling geometric data.
 
 Our ultimate ambition is to pioneer "Procedural Modeling Language" (PROMO) - a concept inspired by Houdini's VEX, yet envisioned to be more high-level and robust. PROMO aims to be a versatile tool, enabling users to effortlessly create complex procedural structures, such as entire cities, with ease and precision. Imagine designing sprawling urban landscapes or intricate architectural marvels, all through the sophistication of a text-based language:
 
@@ -52,10 +54,12 @@ You might want to use a Python IDE, that's very convenient, I am using [Pycharm]
 If you are confused with Python and USD API installation, you can utilize Maya or Houdini Python editors, the latest versions of those applications comes with a USD Python API.
 
 ## Definitions
-A 3D model is a mathematical representation of real-world objects. The 3D model might include a lot of different aspects but keeping things simple we consider it contains two entities: **geometry** and **materials**. The **geometry** is our main focus for now.
+**The Essence of 3D Models**
+
+At its core, a **3D model** is a mathematical representation of objects from the real world, or even beyond the bounds of our imagination. In its simplest form, a 3D model consists of two fundamental components: geometry and materials. Our initial focus will be on the former - geometry, the very structure that shapes our models.
 
 ## Create Geometry with Python
-In the context of 3D modeling, whatever we produce we need to store the results in a file, and the first thing to learn is how to create an empty file on disk.
+In 3D modeling, every creation, no matter how complex, begins with a **file**. This journey starts with learning how to create and **save an empty USD file on the disk**.
 
 ### Save Empty USDA scene
 We will start with Pixar [USD Hello World tutorial](https://openusd.org/release/tut_helloworld.html). Once you have USD Python API installed it is easy to build your first USD scene. 
