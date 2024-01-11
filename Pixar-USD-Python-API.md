@@ -1,6 +1,5 @@
 # Introduction
-Here we will collect knowledge related to procedural geometry manipulations: how to create and edit points and faces in 3D space using only Python programming language.  
-The Pixar USD file format will be our container for storing geometry data.
+Here we will collect knowledge related to procedural geometry manipulations: how to create and edit points and faces in 3D space using only Python programming language. The Pixar USD file format will be our container for storing geometry data.
 
 The ultimate goal is to create a "Procedural Modeling Language" (let's call it PROMO) similar to Houdini VEX, but more high-level and powerful and output scene data to the USD. For example, we should easily create a procedural city with PROMO:
 
@@ -20,8 +19,8 @@ Any ambitious plan starts with the first steps. I'd like to learn the basics fir
 Content:
 - []()
 
-# 3D Modeling Basics
-Here we discover the basics of 3D modeling: how do we define, store, and manipulate 3D models from a Computer Science point of view without using any 3D application. We create models with Python, and we utilize Pixar USD file format to store and load these models. We utilize the **Solaris** context of [SideFX Houdini](https://www.sidefx.com/products/houdini/) application to examine the data we produce.
+# Mathematical 3D Modeling Basics
+Here we discover the basics of 3D modeling: how do we define, store, and manipulate 3D models from a Computer Science point of view without using any of the 3D applications. We create models with Python and mathematical algorithms, and we utilize Pixar USD file format to store and load these models. We utilize the **Solaris** context of [SideFX Houdini](https://www.sidefx.com/products/houdini/) application to examine the data we produce.
 
 ## Prerequisites
 You will need Python 3 (I have Python 3.10) and USD Python API. Install Python from the internet. Fortunately, the [compiled USD Python API](https://pypi.org/project/usd-core/) already exists and can be installed with `pip install usd-core`. You will need Houdini, it has a fully functional free version called **Apprentice**.
