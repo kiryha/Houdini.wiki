@@ -751,7 +751,8 @@ def sphere(h_points, v_points):
 Now in the ``crate_geometry()`` function change geometry_data creation to ``geometry_data = procedurals.sphere(8, 6)``, USD file name and generate a sphere.
 
 ### Modify Geometry with Python
-[![](https://live.staticflickr.com/65535/53455510570_8226af9aaa_o.png)](https://live.staticflickr.com/65535/53455510570_8226af9aaa_o.png)
+[![](https://live.staticflickr.com/65535/53457653986_1cc95fcbc7_o.jpg)](https://live.staticflickr.com/65535/53457653986_1cc95fcbc7_o.jpg)
+
 Now when we can create geometry from scratch, let's see how we can do something with existing geometry and implement a simplest extrusion.
 
 #### Extrude a Face
@@ -856,8 +857,6 @@ crate_geometry()
 ```
 
 ### Next Steps Geometry Creation
-[![](https://live.staticflickr.com/65535/53457653986_1cc95fcbc7_o.jpg)](https://live.staticflickr.com/65535/53457653986_1cc95fcbc7_o.jpg)
-
 Check the [geometry creation file](https://github.com/kiryha/Houdini/blob/master/Eve/tools/usd/geo.py) to see how you can implement class **MeshData** for holding geometry information and **EditMesh** for manipulating geometry. In [the crate_geometry()](https://github.com/kiryha/Houdini/blob/master/Eve/tools/usd/USD.py) function you can run such code to extrude every third polygon of a torus.
 
 ```Python
