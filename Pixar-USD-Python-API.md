@@ -171,7 +171,7 @@ def crate_geometry():
     """
 
     # Create USD
-    stage = Usd.Stage.CreateNew('E:/primitive.usda')
+    stage = Usd.Stage.CreateNew('E:/hello_world.usda')
 
     # Build mesh object
     root_xform = UsdGeom.Xform.Define(stage, '/Root')
@@ -187,9 +187,42 @@ def crate_geometry():
     mesh.GetFaceVertexCountsAttr().Set(geometry_data['face_vertex_counts'])
     mesh.GetFaceVertexIndicesAttr().Set(geometry_data['face_vertex_indices'])
 
-    # Set orientation and subdivisionScheme
-    mesh.CreateOrientationAttr().Set(UsdGeom.Tokens.leftHanded)
-    mesh.CreateSubdivisionSchemeAttr().Set("none")
+    # Save USD
+    stage.GetRootLayer().Save()
+
+
+crate_geometry()
+```
+
+We create a USDA file, add a mesh object to the Root of the USD stage, and define mesh parameters (Set mesh attributes section). The key part here is the **geometry_data** dictionary, which holds mesh information in our three key attributes. To create any geometry we would need to provide data for 3 key attributes:  ``points``, ``faceVertexCounts``, and ``faceVertexIndices``. In other words, we will develop an algorithm that injects proper data into those attributes. 
+
+As you can see, the attributes are empty, and if we run the script, the USD file will be created with 2 primitives Root and Mesh but you will not see any geometry in the viewport (you can bring the USD file from disk to a Stage context with **Sublayer** node:
+
+[![](https://live.staticflickr.com/65535/53458010180_c1df8de70a_o.jpg)](https://live.staticflickr.com/65535/53458010180_c1df8de70a_o.jpg)
+
+We will focus on the mesh creation part next but for now, you can manually type attribute values to create your first Hello World hardcoded polygon!
+```Python
+def crate_geometry():
+    """
+    Procedurally create geometry and save it to the USDA file
+    """
+
+    # Create USD
+    stage = Usd.Stage.CreateNew('E:/hello_world.usda')
+
+    # Build mesh object
+    root_xform = UsdGeom.Xform.Define(stage, '/Root')
+    mesh = UsdGeom.Mesh.Define(stage, '/Root/Mesh')
+
+    # Build mesh geometry. Here polygon creation magic should happen
+    geometry_data = {'points': [(-1, 0, 1), (1, 0, 1), (1, 0, -1), (-1, 0, -1)],
+                     'face_vertex_counts': [4],
+                     'face_vertex_indices': [0, 1, 2, 3]}
+
+    # Set mesh attributes
+    mesh.GetPointsAttr().Set(geometry_data['points'])
+    mesh.GetFaceVertexCountsAttr().Set(geometry_data['face_vertex_counts'])
+    mesh.GetFaceVertexIndicesAttr().Set(geometry_data['face_vertex_indices'])
 
     # Save USD
     stage.GetRootLayer().Save()
@@ -198,7 +231,8 @@ def crate_geometry():
 crate_geometry()
 ```
 
-We create a USDA file, add a mesh object to the Root of the USD stage, and define mesh parameters. The key part here is the **geometry_data** dictionary, which holds mesh information in our three key attributes. To create any geometry we would need to provide data for 3 key attributes:  ``points``, ``faceVertexCounts``, and ``faceVertexIndices``. In other words, we will develop an algorithm that injects proper data into those attributes. As you can see, it is empty now, and we will focus on the mesh creation part next.
+I could never imagine that I will perform modeling by typing numbers in the text editor...
+[![](https://live.staticflickr.com/65535/53457605371_c82c461893_o.jpg)](https://live.staticflickr.com/65535/53457605371_c82c461893_o.jpg) 
 
 ### Procedurally generate geometry
 When creating procedural geometry, building points and faces separately is typically the most efficient and clear approach, especially for complex shapes like spheres or toruses. 
