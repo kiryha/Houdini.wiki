@@ -16,9 +16,6 @@ This PROMO can be a middle layer in the **text-to-3d** Large Language Model.
 
 Any ambitious plan starts with the first steps. I'd like to learn the basics first.
 
-Content:
-- []()
-
 # Mathematical 3D Modeling Basics
 Here we discover the basics of 3D modeling: how do we define, store, and manipulate 3D models from a Computer Science point of view without using any of the 3D applications. We create models with Python and mathematical algorithms, and we utilize Pixar USD file format to store and load these models. We utilize the **Solaris** context of [SideFX Houdini](https://www.sidefx.com/products/houdini/) application to examine the data we produce.
 
