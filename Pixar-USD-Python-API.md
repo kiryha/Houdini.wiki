@@ -24,15 +24,18 @@ Content:
 - [Definitions](#definitions) 
 - [Create Geometry with Python](#create-geometry-with-python)
   - [Save Empty USDA scene](#save-empty-usda-scene)
-- [Examine geometry representation in USD](#examine-geometry-representation-in-usd)
-- [Save mesh object to USD file](#save-mesh-object-to-usd-file)
-- [Procedurally generate geometry](#procedurally-generate-geometry)
-  - [Cone](#procedural-cone)
-  - [Plane](#procedural-plane)
-  - [Sphere](#procedural-sphere)
-- [Geometry manipulations](#geometry-manipulations)
-- []
-
+  - [Examine geometry representation in USD](#examine-geometry-representation-in-usd)
+  - [Save mesh object to USD file](#save-mesh-object-to-usd-file)
+  - [Procedurally generate geometry](#procedurally-generate-geometry)
+    - [Cone](#procedural-cone)
+    - [Plane](#procedural-plane)
+    - [Sphere](#procedural-sphere)
+- [Modify Geometry with Python](#modify-geometry-with-python)
+  - [Extrude a Face](#extrude-a-face)
+  - [Next Steps Geometry Creation](#next-steps-geometry-creation)
+- [Geometry Exporters](#geometry-exporters)
+  - [Export geometry to USD from Maya](#export-geometry-to-usd-from-maya)
+  - [Export geometry to USD from Houdini](#export-geometry-to-usd-from-houdini)
 
 ## Prerequisites
 You will need Python 3 (I have Python 3.10) and USD Python API. Install Python from the internet. Fortunately, the [compiled USD Python API](https://pypi.org/project/usd-core/) already exists and can be installed with `pip install usd-core`. You will need Houdini, it has a fully functional free version called **Apprentice**.
@@ -90,7 +93,7 @@ def Xform "Root"
 
 If you bring this file to any application that can preview USD files (it can be "usdview", Maya, Houdini, or whatever), you will see a sphere in the viewport. I am using Houdini Solaris context for examining USD files because USD integration in Houdini is outstanding, you will get the best user experience there.
 
-## Examine geometry representation in USD
+### Examine geometry representation in USD
 You can see/render the sphere in this file because "Sphere" is a built-in primitive defined in USD API. The actual sphere implementation, how you construct your points and polygons is hidden. Considering that our goal is to understand how to create basic polygon shapes, we can start with the reverse engineering of the simplest things.
 
 I created a four-point plane in Houdini and saved it as a ``usd_plane.usda`` file:
@@ -700,11 +703,11 @@ def sphere(h_points, v_points):
 
 Now in the ``crate_geometry()`` function change geometry_data creation to ``geometry_data = procedurals.sphere(8, 6)``, USD file name and generate a sphere.
 
-### Geometry manipulations
+### Modify Geometry with Python
 [![](https://live.staticflickr.com/65535/53455510570_8226af9aaa_o.png)](https://live.staticflickr.com/65535/53455510570_8226af9aaa_o.png)
 Now when we can create geometry from scratch, let's see how we can do something with existing geometry and implement a simplest extrusion.
 
-#### Extrude a face
+#### Extrude a Face
 Assume we have a 4-point plane located on the XZ grid. We need to extrude it along the Y-axis at a certain distance.
 
 ```Python
@@ -805,6 +808,7 @@ def crate_geometry():
 crate_geometry()
 ```
 
+### Next Steps Geometry Creation
 Check the [geometry creation file](https://github.com/kiryha/Houdini/blob/master/Eve/tools/usd/geo.py) to see how you can implement class **MeshData** for holding geometry information and **EditMesh** for manipulating geometry. In [the crate_geometry()](https://github.com/kiryha/Houdini/blob/master/Eve/tools/usd/USD.py) function you can run such code to extrude every third polygon of a torus.
 
 ```Python
@@ -817,6 +821,9 @@ for face in range(8*12):
 
 mesh_data = edit_mesh.modified_mesh
 ```
+
+## Geometry Exporters
+It is useful to have a grasp of applications API to handle geometry. Next, we will create a super basic USD file exporters, that will be able to save only polygon data to a file.
 
 ### Export geometry to USD from Maya
 In this part we will complete another exercise useful for understanding low-level geometry basics, we will export existing geometry to a USD file, but not directly. First, we will read mesh attribute values with application API and then we store those values in our three key attributes.
