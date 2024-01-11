@@ -35,8 +35,8 @@ Content:
   - [Save mesh object to USD file](#save-mesh-object-to-usd-file)
   - [Procedurally generate geometry](#procedurally-generate-geometry)
     - [Cone](#procedural-cone)
-    - [Plane](#procedural-plane)
     - [Sphere](#procedural-sphere)
+    - [Plane](#procedural-plane)
 - [Modify Geometry with Python](#modify-geometry-with-python)
   - [Extrude a Face](#extrude-a-face)
   - [Next Steps Geometry Creation](#next-steps-geometry-creation)
@@ -492,85 +492,9 @@ Run the code and load USD file into Houdini to check if it is working:
 
 Hooray, we created the polygon shape with the help of math and programming! Now we understand better what is going under the hood in any 3D application. Now we can move to more complex shapes!
 
-#### Procedural plane
-```Python
-def plane(row_points, col_points):
-    """
-    Create a procedural plane with a custom number of rows and columns and a size of 2.
-    """
-
-    points = []  # List of point positions
-    face_vertex_counts = []  # List of vertex count per face
-    face_vertex_indices = []  # List of vertex indices
-
-    # Spacing between points
-    width = 2
-    height = 2
-    row_spacing = height / (row_points - 1)
-    col_spacing = width / (col_points - 1)
-
-    # Generate points for the grid
-    for row_point in range(row_points):
-        for column_point in range(col_points):
-            x = column_point * col_spacing - width / 2
-            z = row_point * row_spacing - height / 2
-            points.append((x, 0, z))
-
-    # Define faces using the indices of the grid points
-    for row_point in range(row_points - 1):
-        for column_point in range(col_points - 1):
-            # Calculate the indices of the corners of the cell
-            top_left = row_point * col_points + column_point
-            top_right = top_left + 1
-            bottom_left = top_left + col_points
-            bottom_right = bottom_left + 1
-
-            # Define the face using the indices of the 4 corners
-            face_vertex_indices.extend([top_left, top_right, bottom_right, bottom_left])
-            face_vertex_counts.append(4)
-
-    plane_data = {'points': points,
-                  'face_vertex_counts': face_vertex_counts,
-                  'face_vertex_indices': face_vertex_indices}
-
-    return plane_data
-```
-
-Here we define a polygonal plane by generating "points", "face_vertex_counts", and "face_vertex_indices" attributes data. We do it in two stages (same as we retrieved this data from existing mesh for the exporter): create points and create faces.
-
-The function takes a number of horizontal and vertical points as input, e.g. single quad will be created with a ``plane(2, 2)`` call.
-
-We are building a **points** array with cartesian coordinates of each point. Within a nested loop iterating over rows and columns, we create a grid: first (in the "col_points" loop) one row of columns is created (points 0 and 1), then the "row_points" loop multiplies columns to get a proper number of rows (points 2 and 3). That is why we have this weird point order: 0, 1, 3, 2.
-
-We calculate X and Z coordinates (Y will be always 0):
-```Python
-x = column_point * col_spacing - width / 2
-z = row_point * row_spacing - height / 2
-```
-
-Row and column spacing are the sizes of each edge. For the horizontal (X) coordinate of each point, it will be the point number multiplied by edge length. Subtracting ``width / 2`` from each horizontal point coordinate moves the resulting grid to the origin. 
-
-In the second part, we are getting the **face_vertex_indices** array that represents point order for our mesh as well as **face_vertex_counts**, the number of points for each face, which will be an array 4 (because each face will always have 4 points). We are using the same nested loop over rows and columns, calculate the point number for each point, and record those numbers into the face_vertex_indices array:
-
-```Python
-top_left = row_point * col_points + column_point
-top_right = top_left + 1
-bottom_left = top_left + col_points
-bottom_right = bottom_left + 1
-```
-
-Each face in the grid is defined by four points: top-left, top-right, bottom-left, and bottom-right.
-
-``top_left = row * col_points + col`` This calculates the index of the top-left vertex of the cell. The index is determined based on the position in the grid. For example, in a 3x3 grid, the top-left point of the second cell (first row, second column) would be at index 1.
-
-``top_right = top_left + 1`` The top-right vertex is simply the next one in the same row, so it's the index of the top-left vertex plus 1.
-
-``bottom_left = top_left + col_points`` The bottom-left vertex is directly below the top-left vertex, which means it's col_points indices away.
-
-``bottom_right = bottom_left + 1`` Similarly, the bottom-right vertex is next to the bottom-left, so its index is bottom_left + 1.
 
 #### Procedural sphere
-[![](https://live.staticflickr.com/65535/53396322205_76f4b4b144_o.png)](https://live.staticflickr.com/65535/53396322205_76f4b4b144_o.png)
+[![](https://live.staticflickr.com/65535/53458136525_fbc24815ed_o.jpg)](https://live.staticflickr.com/65535/53458136525_fbc24815ed_o.jpg)
 
 Creating a procedural sphere is also a two-stage process: generating the points and then defining the faces.
 
@@ -754,6 +678,86 @@ def sphere(h_points, v_points):
 ```
 
 Now in the ``crate_geometry()`` function change geometry_data creation to ``geometry_data = procedurals.sphere(8, 6)``, USD file name and generate a sphere.
+
+[![](https://live.staticflickr.com/65535/53396322205_76f4b4b144_o.png)](https://live.staticflickr.com/65535/53396322205_76f4b4b144_o.png)
+
+#### Procedural plane
+```Python
+def plane(row_points, col_points):
+    """
+    Create a procedural plane with a custom number of rows and columns and a size of 2.
+    """
+
+    points = []  # List of point positions
+    face_vertex_counts = []  # List of vertex count per face
+    face_vertex_indices = []  # List of vertex indices
+
+    # Spacing between points
+    width = 2
+    height = 2
+    row_spacing = height / (row_points - 1)
+    col_spacing = width / (col_points - 1)
+
+    # Generate points for the grid
+    for row_point in range(row_points):
+        for column_point in range(col_points):
+            x = column_point * col_spacing - width / 2
+            z = row_point * row_spacing - height / 2
+            points.append((x, 0, z))
+
+    # Define faces using the indices of the grid points
+    for row_point in range(row_points - 1):
+        for column_point in range(col_points - 1):
+            # Calculate the indices of the corners of the cell
+            top_left = row_point * col_points + column_point
+            top_right = top_left + 1
+            bottom_left = top_left + col_points
+            bottom_right = bottom_left + 1
+
+            # Define the face using the indices of the 4 corners
+            face_vertex_indices.extend([top_left, top_right, bottom_right, bottom_left])
+            face_vertex_counts.append(4)
+
+    plane_data = {'points': points,
+                  'face_vertex_counts': face_vertex_counts,
+                  'face_vertex_indices': face_vertex_indices}
+
+    return plane_data
+```
+
+Here we define a polygonal plane by generating "points", "face_vertex_counts", and "face_vertex_indices" attributes data. We do it in two stages (same as we retrieved this data from existing mesh for the exporter): create points and create faces.
+
+The function takes a number of horizontal and vertical points as input, e.g. single quad will be created with a ``plane(2, 2)`` call.
+
+We are building a **points** array with cartesian coordinates of each point. Within a nested loop iterating over rows and columns, we create a grid: first (in the "col_points" loop) one row of columns is created (points 0 and 1), then the "row_points" loop multiplies columns to get a proper number of rows (points 2 and 3). That is why we have this weird point order: 0, 1, 3, 2.
+
+We calculate X and Z coordinates (Y will be always 0):
+```Python
+x = column_point * col_spacing - width / 2
+z = row_point * row_spacing - height / 2
+```
+
+Row and column spacing are the sizes of each edge. For the horizontal (X) coordinate of each point, it will be the point number multiplied by edge length. Subtracting ``width / 2`` from each horizontal point coordinate moves the resulting grid to the origin. 
+
+In the second part, we are getting the **face_vertex_indices** array that represents point order for our mesh as well as **face_vertex_counts**, the number of points for each face, which will be an array 4 (because each face will always have 4 points). We are using the same nested loop over rows and columns, calculate the point number for each point, and record those numbers into the face_vertex_indices array:
+
+```Python
+top_left = row_point * col_points + column_point
+top_right = top_left + 1
+bottom_left = top_left + col_points
+bottom_right = bottom_left + 1
+```
+
+Each face in the grid is defined by four points: top-left, top-right, bottom-left, and bottom-right.
+
+``top_left = row * col_points + col`` This calculates the index of the top-left vertex of the cell. The index is determined based on the position in the grid. For example, in a 3x3 grid, the top-left point of the second cell (first row, second column) would be at index 1.
+
+``top_right = top_left + 1`` The top-right vertex is simply the next one in the same row, so it's the index of the top-left vertex plus 1.
+
+``bottom_left = top_left + col_points`` The bottom-left vertex is directly below the top-left vertex, which means it's col_points indices away.
+
+``bottom_right = bottom_left + 1`` Similarly, the bottom-right vertex is next to the bottom-left, so its index is bottom_left + 1.
+
 
 ### Modify Geometry with Python
 [![](https://live.staticflickr.com/65535/53457653986_1cc95fcbc7_o.jpg)](https://live.staticflickr.com/65535/53457653986_1cc95fcbc7_o.jpg)
