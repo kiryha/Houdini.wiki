@@ -61,6 +61,8 @@ If you are confused with Python and USD API installation, you can utilize Maya o
 At its core, a **3D model** is a mathematical representation of objects from the real world, or even beyond the bounds of our imagination. In its simplest form, a 3D model consists of two fundamental components: **geometry** and **materials**. Our initial focus will be on the former - geometry, the very structure that shapes our models.
 
 ## Create Geometry with Python
+[![](https://live.staticflickr.com/65535/53457796378_2e8f1bd14d_o.jpg)](https://live.staticflickr.com/65535/53457796378_2e8f1bd14d_o.jpg)
+
 In 3D modeling, every creation, no matter how complex, begins with a **file**. This journey starts with learning how to create and **save an empty USD file on the disk**.
 
 ### Save Empty USDA scene
