@@ -97,7 +97,7 @@ def Xform "Root"
 }
 ```
 
-By examining this simple case, we can understand how geometry is represented in USDA format. We can see that geometry is defined with ``points``, ``faceVertexCounts``, and ``faceVertexIndices`` attributes. 
+By examining this simple case, we can understand how geometry is represented in USDA format. We know that geometry is represented with **points** and **faces** connecting these points. Now we can see that points and faces in the USD file are defined with ``points``, ``faceVertexCounts``, and ``faceVertexIndices`` attributes. 
 
 When creating a 3D mesh, you first define the set of points in space. Then, using faceVertexCountsand and faceVertexIndices, you define how these points are connected to form the faces of the mesh
 
