@@ -16,7 +16,7 @@ This PROMO can be a middle layer in the **text-to-3d** Large Language Model.
 
 But we start with baby steps first!
 
-# USD Python API
+# Geometry Manipulations
 ## Prerequisites
 You will need Python 3 (I have Python 3.10) and USD Python API. Install Python from the internet. Fortunately, the [compiled USD Python API](https://pypi.org/project/usd-core/) already exists and can be installed with `pip install usd-core`.
 
