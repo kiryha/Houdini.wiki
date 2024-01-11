@@ -19,6 +19,21 @@ Any ambitious plan starts with the first steps. I'd like to learn the basics fir
 # Mathematical 3D Modeling Basics
 Here we discover the basics of 3D modeling: how do we define, store, and manipulate 3D models from a Computer Science point of view without using any of the 3D applications. We create models with Python and mathematical algorithms, and we utilize Pixar USD file format to store and load these models. We utilize the **Solaris** context of [SideFX Houdini](https://www.sidefx.com/products/houdini/) application to examine the data we produce.
 
+Content:
+- [Prerequisites](#prerequisites)
+- [Definitions](#definitions) 
+- [Create Geometry with Python](#create-geometry-with-python)
+  - [Save Empty USDA scene](#save-empty-usda-scene)
+- [Examine geometry representation in USD](#examine-geometry-representation-in-usd)
+- [Save mesh object to USD file](#save-mesh-object-to-usd-file)
+- [Procedurally generate geometry](#procedurally-generate-geometry)
+  - [Cone](#procedural-cone)
+  - [Plane](#procedural-plane)
+  - [Sphere](#procedural-sphere)
+- [Geometry manipulations](#geometry-manipulations)
+- []
+
+
 ## Prerequisites
 You will need Python 3 (I have Python 3.10) and USD Python API. Install Python from the internet. Fortunately, the [compiled USD Python API](https://pypi.org/project/usd-core/) already exists and can be installed with `pip install usd-core`. You will need Houdini, it has a fully functional free version called **Apprentice**.
 
@@ -27,10 +42,10 @@ If you are confused with Python and USD API installation, you can utilize Maya o
 ## Definitions
 A 3D model is a mathematical representation of real-world objects. The 3D model might include a lot of different aspects but keeping things simple we consider it contains two entities: **geometry** and **materials**. The **geometry** is our main focus for now.
 
-## Create a USD file with Python
+## Create Geometry with Python
 In the context of 3D modeling, whatever we produce we need to store the results in a file, and the first thing to learn is how to create an empty file on disk.
 
-### Hello USD World!
+### Save Empty USDA scene
 We will start with Pixar [USD Hello World tutorial](https://openusd.org/release/tut_helloworld.html). Once you have USD Python API installed it is easy to build your first USD scene. 
 
 Let's save our first USD file. It would be an empty scene with one primitive named "Root":
@@ -75,7 +90,7 @@ def Xform "Root"
 
 If you bring this file to any application that can preview USD files (it can be "usdview", Maya, Houdini, or whatever), you will see a sphere in the viewport. I am using Houdini Solaris context for examining USD files because USD integration in Houdini is outstanding, you will get the best user experience there.
 
-### Examine geometry representation in USD
+## Examine geometry representation in USD
 You can see/render the sphere in this file because "Sphere" is a built-in primitive defined in USD API. The actual sphere implementation, how you construct your points and polygons is hidden. Considering that our goal is to understand how to create basic polygon shapes, we can start with the reverse engineering of the simplest things.
 
 I created a four-point plane in Houdini and saved it as a ``usd_plane.usda`` file:
