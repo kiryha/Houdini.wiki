@@ -1,7 +1,7 @@
 # Introduction
 In this guide, we embark on a journey to explore the world of 3D geometry manipulation using the power of Python. 
 
-Our focus is on mastering the art of **crafting and editing points and faces in 3D space**, with a special emphasis on utilizing the Pixar Universal Scene Description (USD) file format as our primary medium for storing and handling geometric data.
+Our focus is on mastering the **creation and editing points and faces in 3D space**, with a special emphasis on utilizing the Pixar Universal Scene Description (USD) file format as our primary medium for storing and handling geometric data.
 
 Our ultimate ambition is to pioneer "Procedural Modeling Language" (PROMO) - a concept inspired by Houdini's VEX, yet envisioned to be more high-level and robust. PROMO aims to be a versatile tool, enabling users to effortlessly create complex procedural structures, such as entire cities, with ease and precision. Imagine designing sprawling urban landscapes or intricate architectural marvels, all through the sophistication of a text-based language:
 
