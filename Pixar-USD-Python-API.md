@@ -1,7 +1,8 @@
 # Introduction
-Here we will collect knowledge related to the Pixar USD file format.
+Here we will collect knowledge related to procedural geometry manipulations: how to create and edit points and faces in 3D space.  
+The Pixar USD file format will be our container for storing geometry data.
 
-The ultimate goal is to create a "Procedural Modeling Language" (let's call it PROMO) similar to Houdini VEX, but much more high-level and powerful and output scene data to the USD. For example, we should easily create a procedural city with PROMO:
+The ultimate goal is to create a "Procedural Modeling Language" (let's call it PROMO) similar to Houdini VEX, but more high-level and powerful and output scene data to the USD. For example, we should easily create a procedural city with PROMO:
 
 ```C
 include PROMO
@@ -14,7 +15,10 @@ PROMO.saveToUSD(city)
 This PROMO can be a middle layer in the **text-to-3d** Large Language Model. 
 [![](https://live.staticflickr.com/65535/53392830367_d8ffa94dae_o.png)](https://live.staticflickr.com/65535/53392830367_d8ffa94dae_o.png)
 
-But we start with baby steps first!
+Any ambitious plan starts with the first steps. Let's learn the basics first.
+
+Content:
+- []()
 
 # Geometry Manipulations
 ## Prerequisites
