@@ -1,7 +1,7 @@
 # Introduction
-Here we will collect knowledge related to procedural geometry manipulations: how to create and edit points and faces in 3D space using only Python programming language. The Pixar USD file format will be our container for storing geometry data.
+In this guide, we embark on a journey to explore the world of 3D geometry manipulation using the power of Python. Our focus is on mastering the art of crafting and editing points and faces in 3D space, with a special emphasis on utilizing the Pixar Universal Scene Description (USD) file format as our primary medium for storing and handling geometric data.
 
-The ultimate goal is to create a "Procedural Modeling Language" (let's call it PROMO) similar to Houdini VEX, but more high-level and powerful and output scene data to the USD. For example, we should easily create a procedural city with PROMO:
+Our ultimate ambition is to pioneer "Procedural Modeling Language" (PROMO) - a concept inspired by Houdini's VEX, yet envisioned to be more high-level and robust. PROMO aims to be a versatile tool, enabling users to effortlessly create complex procedural structures, such as entire cities, with ease and precision. Imagine designing sprawling urban landscapes or intricate architectural marvels, all through the sophistication of a text-based language:
 
 ```C
 include PROMO
@@ -11,7 +11,7 @@ city = PROMO.createCity(parameters)
 PROMO.saveToUSD(city)
 ```
 
-This PROMO can be a middle layer in the **text-to-3d** Large Language Model. 
+But PROMO's vision extends beyond mere geometry creation. It's poised to become a pivotal middle layer in the evolving landscape of text-to-3D Large Language Models. By bridging the gap between linguistic expression and three-dimensional representation, PROMO sets the stage for a new era in digital content creation, where the boundaries of imagination are the only limits.
 [![](https://live.staticflickr.com/65535/53392830367_d8ffa94dae_o.png)](https://live.staticflickr.com/65535/53392830367_d8ffa94dae_o.png)
 
 Any ambitious plan starts with the first steps. I'd like to learn the basics first.
