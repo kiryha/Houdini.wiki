@@ -12,6 +12,7 @@ PROMO.saveToUSD(city)
 ```
 
 But PROMO's vision extends beyond mere geometry creation. It's poised to become a pivotal middle layer in the evolving landscape of text-to-3D Large Language Models. By bridging the gap between linguistic expression and three-dimensional representation, PROMO sets the stage for a new era in digital content creation, where the boundaries of imagination are the only limits.
+
 [![](https://live.staticflickr.com/65535/53392830367_d8ffa94dae_o.png)](https://live.staticflickr.com/65535/53392830367_d8ffa94dae_o.png)
 
 Any ambitious plan starts with the first steps. I'd like to learn the basics first.
