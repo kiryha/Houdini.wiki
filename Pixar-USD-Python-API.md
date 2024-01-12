@@ -22,7 +22,7 @@ Any ambitious plan starts with the first steps. I'd like to learn the basics fir
 # Mathematical 3D Modeling Basics
 [![](https://live.staticflickr.com/65535/53457968924_70aaf28ba1_o.jpg)](https://live.staticflickr.com/65535/53457968924_70aaf28ba1_o.jpg)
 
-Embark on a journey into the foundational aspects of 3D modeling, stripped away from the graphical interfaces of mainstream 3D applications. In this chapter, we delve deep into the core principles that underpin the world of three-dimensional modeling, all from a Computer Science perspective. Our tool is Python, coupled with the Pixar USD file format for data storage and retrieval.
+We will dig into the foundational aspects of 3D modeling, stripped away from the graphical interfaces of mainstream 3D applications. In this chapter, we delve deep into the core principles that underpin the world of three-dimensional modeling, all from a Computer Science perspective. Our tool is Python, coupled with the Pixar USD file format for data storage and retrieval.
 
 I encourage you to utilize the **Solaris** context of [SideFX Houdini](https://www.sidefx.com/products/houdini/) application to examine the data we produce.
 
