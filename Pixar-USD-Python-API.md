@@ -682,6 +682,8 @@ Now in the ``crate_geometry()`` function change geometry_data creation to ``geom
 [![](https://live.staticflickr.com/65535/53396322205_76f4b4b144_o.png)](https://live.staticflickr.com/65535/53396322205_76f4b4b144_o.png)
 
 #### Procedural plane
+[![](https://live.staticflickr.com/65535/53459667105_e4418dd86e_o.jpg)](https://live.staticflickr.com/65535/53459667105_e4418dd86e_o.jpg)
+
 ```Python
 def plane(row_points, col_points):
     """
