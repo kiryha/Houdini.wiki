@@ -22,7 +22,7 @@ Any ambitious plan starts with the first steps. I'd like to learn the basics fir
 # Mathematical 3D Modeling Basics
 [![](https://live.staticflickr.com/65535/53457968924_70aaf28ba1_o.jpg)](https://live.staticflickr.com/65535/53457968924_70aaf28ba1_o.jpg)
 
-We will dig into the foundational aspects of 3D modeling, stripped away from the graphical interfaces of mainstream 3D applications. In this chapter, we delve deep into the core principles that underpin the world of three-dimensional modeling, all from a Computer Science perspective. Our tool is Python, coupled with the Pixar USD file format for data storage and retrieval.
+In this chapter, we delve deep into the foundational aspects of 3D modeling, stripped away from the graphical interfaces of 3D applications. We learn the core principles that underpin the world of three-dimensional modeling, all from a Computer Science perspective. Our tool is Python, coupled with the Pixar USD file format for data storage and retrieval.
 
 I encourage you to utilize the **Solaris** context of [SideFX Houdini](https://www.sidefx.com/products/houdini/) application to examine the data we produce.
 
@@ -108,7 +108,7 @@ def Xform "Root"
 }
 ```
 
-If you bring this file to any application that can preview USD files (it can be "usdview", Maya, Houdini, or whatever), you will see a sphere in the viewport. I am using Houdini Solaris context for examining USD files because USD integration in Houdini is outstanding, you will get the best user experience there.
+If you bring this file to any application that can preview USD files (it can be **Usdview**, **Maya**, **Houdini**, or whatever), you will see a sphere in the viewport.
 
 ### Examine geometry representation in USD
 You can see/render the sphere in this file because "Sphere" is a built-in primitive defined in USD API. The actual sphere implementation, how you construct your points and polygons is hidden. Considering that our goal is to understand how to create basic polygon shapes, we can start with the reverse engineering of the simplest things.
