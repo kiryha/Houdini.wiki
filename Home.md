@@ -1,5 +1,5 @@
 ## What is EVE?
-[![](https://live.staticflickr.com/65535/53471434705_8421d9b898_o.jpg)](https://live.staticflickr.com/65535/53471434705_8421d9b898_o.jpg)
+[![](https://live.staticflickr.com/65535/53477390209_8d45807b30_o.jpg)](https://live.staticflickr.com/65535/53477390209_8d45807b30_o.jpg)
 
 "Eve" is an **out of the box VFX pipeline** for Houdini application. It is a full CG oriented pipeline which can handle small tasks with just a few shots as well as huge projects like animation feature or TV series. 
 
