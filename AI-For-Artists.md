@@ -10,8 +10,9 @@ Data is a core of ML, the more data you have, the better models you can create. 
 Let's consider an example: you want to understand what would be your salary based on years of experience you have. So you need a program that takes years of experience as input and provides prediction: corresponding salary. To solve this problem with ML algorithms you need to have a [record of tons of real cases](https://www.kaggle.com/datasets/rsadiq/salary), ``experience: salary``. This is just an Excel file with two columns, "years of experience" and "salary". You feed this data to a proper algorithm, train the model, and save the model on disk. Then you can "send" a number to a model and get another number back: input=10, output=235K, which means that with 10 years of experience, you can get $235K.
 
 # Logistic Regression: a Sphere or Cube?
-Let's try something simple, yet fun and intelligent. 
 [![](https://live.staticflickr.com/65535/53813864728_d418450cc7_o.jpg)](https://live.staticflickr.com/65535/53813864728_d418450cc7_o.jpg)
+
+Let's try something simple, yet fun and intelligent. 
 
 Imagine, you have 3D models of a sphere and cube. How can we determine programmatically if this object is a sphere or cube? Right, we need to teach a computer what is a sphere and what is cube, so it can understand the difference!
 
