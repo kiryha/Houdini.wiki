@@ -1,16 +1,18 @@
 # Introduction 
 Artificial Intelligence? Let's dive in, dummies! 
 
-Artificial Intelligence is a huge and sophisticated topic... so huge and sophisticated that at this point I don't even dream of designing my own solutions. I am learning Machine Learning, and my focus is the implementation of AI algorithms in Houdini to solve particular problems. At a high level, the pipeline includes three steps: get or generate the data, teach the model with this data, and utilize the model to make predictions. 
+Artificial Intelligence is a huge and sophisticated topic... so huge and sophisticated that at this point I don't even dream of designing my own solutions, just trying to replicate anything. 
+
+I am learning Machine Learning (a subset of AI), and my focus is the implementation of AI algorithms in Houdini to solve particular problems. At a high level, the pipeline includes three steps: get or generate the data, teach the model with this data, and utilize the model to make predictions. Here I am sharing my exercises and findings with a bit of theory and explanation. 
 
 Data is a core of ML, the more data you have, the better models you can create. You can get existing datasets on Kaggle, or you can create your own data sets and Houdini is an amazing tool for this task. Creating your data is exciting because you have full control over it, you can make changes anywhere and see how it affects the models. 
 
-Let's consider an example: you want to understand what would be your salary based on years of experience you have. So you need a program that takes years of experience as input and provides prediction: corresponding salary. To solve this problem with ML algorithms you need to have a [record of tons of real cases](https://www.kaggle.com/datasets/rsadiq/salary), ``experience: salary``. This is just an Excel file with two columns, "years of experience" and "salary". You feed this data to a proper algorithm, train the model, and save the model on disk.
-
-Here I am sharing my exercises and findings with a bit of theory and explanation. 
+Let's consider an example: you want to understand what would be your salary based on years of experience you have. So you need a program that takes years of experience as input and provides prediction: corresponding salary. To solve this problem with ML algorithms you need to have a [record of tons of real cases](https://www.kaggle.com/datasets/rsadiq/salary), ``experience: salary``. This is just an Excel file with two columns, "years of experience" and "salary". You feed this data to a proper algorithm, train the model, and save the model on disk. Then you can "send" a number to a model and get another number back: input=10, output=235K, which means that with 10 years of experience, you can get $235K.
 
 # Logistic Regression: a Sphere or Cube?
 Let's try something simple, yet fun and intelligent. 
+
+Imagine, you have 3D models of a sphere and cube. How can we determine programmatically if this node is a sphere or cube? Right, we need to teach a computer what is a sphere and what is cube, so it can understand the difference!
 
 ## Environment Setup
 ### Google Collab
