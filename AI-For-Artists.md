@@ -11,7 +11,7 @@ Let's consider an example: you want to understand what would be your salary base
 
 # Logistic Regression: a Sphere or Cube?
 Let's try something simple, yet fun and intelligent. 
-[![](https://live.staticflickr.com/65535/53813605636_8bb49b58f7_o.jpg)](https://live.staticflickr.com/65535/53813605636_8bb49b58f7_o.jpg)
+[![](https://live.staticflickr.com/65535/53813864728_d418450cc7_o.jpg)](https://live.staticflickr.com/65535/53813864728_d418450cc7_o.jpg)
 
 Imagine, you have 3D models of a sphere and cube. How can we determine programmatically if this object is a sphere or cube? Right, we need to teach a computer what is a sphere and what is cube, so it can understand the difference!
 
