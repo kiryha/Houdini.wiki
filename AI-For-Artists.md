@@ -5,7 +5,7 @@ Artificial Intelligence is a huge and sophisticated topic... so huge and sophist
 
 Data is a core of ML, the more data you have, the better models you can create. You can get existing datasets on Kaggle, or you can create your own data sets and Houdini is an amazing tool for this task. Creating your data is exciting because you have full control over it, you can make changes anywhere and see how it affects the models. 
 
-Let's consider an example: you want to understand what would be your salary based on years of experience you have. So you need a program that takes years of experience as input and provides prediction: corresponding salary. To solve this problem with ML algorithms you need to have a [record of tons of real cases, ``experience: salary``](https://www.kaggle.com/datasets/rsadiq/salary). You feed this 
+Let's consider an example: you want to understand what would be your salary based on years of experience you have. So you need a program that takes years of experience as input and provides prediction: corresponding salary. To solve this problem with ML algorithms you need to have a [record of tons of real cases](https://www.kaggle.com/datasets/rsadiq/salary), ``experience: salary``. You feed this 
 
 Here I am sharing my exercises and findings with a bit of theory and explanation. 
 
