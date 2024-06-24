@@ -12,7 +12,7 @@ Let's consider an example: you want to understand what would be your salary base
 # Logistic Regression: a Sphere or Cube?
 Let's try something simple, yet fun and intelligent. 
 
-Imagine, you have 3D models of a sphere and cube. How can we determine programmatically if this node is a sphere or cube? Right, we need to teach a computer what is a sphere and what is cube, so it can understand the difference!
+Imagine, you have 3D models of a sphere and cube. How can we determine programmatically if this object is a sphere or cube? Right, we need to teach a computer what is a sphere and what is cube, so it can understand the difference!
 
 ## Environment Setup
 ### Google Collab
