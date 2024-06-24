@@ -1,4 +1,6 @@
 # Introduction 
+[![](https://live.staticflickr.com/65535/53813864728_d418450cc7_o.jpg)](https://live.staticflickr.com/65535/53813864728_d418450cc7_o.jpg)
+
 Artificial Intelligence? Let's dive in, dummies! 
 
 Artificial Intelligence is a huge and sophisticated topic... so huge and sophisticated that at this point I don't even dream of designing my own solutions, just trying to replicate anything. 
@@ -38,8 +40,6 @@ print(f'I will have ${int(predicted_salary[0][0])} income after {experience} yea
 ```
 
 # Logistic Regression: a Sphere or Cube?
-[![](https://live.staticflickr.com/65535/53813864728_d418450cc7_o.jpg)](https://live.staticflickr.com/65535/53813864728_d418450cc7_o.jpg)
-
 Let's try something simple, yet fun and intelligent. 
 
 Imagine, you have 3D models of a sphere and cube. How can we determine programmatically if this object is a sphere or cube? Right, we need to teach a computer what is a sphere and what is cube, so it can understand the difference! But how do you describe an object?
