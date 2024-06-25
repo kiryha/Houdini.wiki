@@ -10,13 +10,13 @@ No matter how you would create your assets and renders, `Eve` will provide tools
 ## What can you learn here
 Attempt to make first steps with Houdini, Programming or Math? In addition to `Eve` specific materials, we have plenty of Houdini tutorials! 
 
-The best places to start with VEX and Python:
+The best places to start with VEX and Python in Houdini:
 - [VEX for artists](vex-for-artists) 
 - [Python for artists](python-for-artists)
 - [Geometry and USD](pixar-usd-python-api)
 
-Don't miss [Programming basics](programming-basics) if you don't have programming experience!
 
+There are some more fun stuff: 
 [Python for artists](python-for-artists) | [Python snippets](python-snippets) — Applyed Python in Houdini  
 [VEX for artists](vex-for-artists) | [VEX snippets](vex-snippets) — Applyed VEX  
 [HIP Examples](examples) — Small solutions as a HIP files  
