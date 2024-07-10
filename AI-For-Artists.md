@@ -44,10 +44,14 @@ print(f'I will have ${int(predicted_salary[0][0])} income after {experience} yea
 The snippet is manageable, however, the prediction is not promising:  
 ``I will have $118618 income after 10 years!``
 
+We used a **Linear Regression** model to predict a value (salary, dependent variable) based on another value (years of experience, independent variable).  
+
 # Logistic Regression: a Sphere or Cube?
 Let's try something easy, yet fun and intelligent. 
 
-Imagine, you have 3D models of a sphere and cube. How can we determine programmatically if this object is a sphere or cube? Right, we need to teach a computer what is a sphere and what is cube, so it can understand the difference! But how do you describe an object?
+Imagine, you have 3D models of a sphere and cube. How can we determine programmatically if this object is a sphere or cube? 
+
+Right, we need to teach a computer what is a sphere and what is cube, so it can understand the difference! But how do you describe an object?
 
 ## Environment Setup
 ### Google Collab
