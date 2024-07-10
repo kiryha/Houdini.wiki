@@ -3,19 +3,19 @@
 
 Artificial Intelligence? Let's dive in, dummies! 
 
-I am learning Machine Learning (a subset of AI), and my focus is the implementation of AI algorithms in Houdini to solve particular problems. The pipeline includes three steps at a high level: 
-- get or generate the data,  
-- teach the model with this data,  
-- and utilize the model to make predictions. 
+I am learning Machine Learning (a subset of AI), and my focus is the implementation of AI algorithms in Houdini to solve particular problems. Here I am sharing my exercises and findings with a bit of theory and explanation. 
 
-Here I am sharing my exercises and findings with a bit of theory and explanation. 
+The ML pipeline includes three steps at a high level: 
+- Get or generate the data,  
+- Teach the model with this data,  
+- Utilize the model to make predictions. 
 
 Data is a core of ML, the more data you have, the better models you can create. You can get existing datasets on Kaggle, or you can create your own data sets and Houdini is an amazing tool for this task. Creating your data is exciting because you have full control over it, you can make changes anywhere and see how it affects the models. 
 
 # Hello AI World!
 Let's consider an example: you want to understand what your salary would be based on years of experience you have. So you need a program that takes years of experience as input and provides prediction: corresponding salary. To solve this problem with ML algorithms you need [tons of records](https://www.kaggle.com/datasets/rsadiq/salary) from people with information about experience and salary. You feed this data to a proper algorithm, train the model, and save the model on disk. Then you can "send" a number to a model and get another number back: input=10, output=118618, which means that with 10 years of experience, you can get $118K.
 
-The code for this task does not looks very scary:
+Check the code for this task, you don't need to reproduce it, just notice how relatively simple it is:
 ```Python
 import pandas as pd
 from sklearn.model_selection import train_test_split
@@ -41,11 +41,11 @@ predicted_salary = linear_model.predict([[experience]])
 print(f'I will have ${int(predicted_salary[0][0])} income after {experience} years!')
 ```
 
-However the results are not promising:  
+The snippet is manageable, however, the prediction is not promising:  
 ``I will have $118618 income after 10 years!``
 
 # Logistic Regression: a Sphere or Cube?
-Let's try something simple, yet fun and intelligent. 
+Let's try something easy, yet fun and intelligent. 
 
 Imagine, you have 3D models of a sphere and cube. How can we determine programmatically if this object is a sphere or cube? Right, we need to teach a computer what is a sphere and what is cube, so it can understand the difference! But how do you describe an object?
 
