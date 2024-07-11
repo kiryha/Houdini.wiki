@@ -58,4 +58,4 @@ Right, we need to teach a computer what is a sphere and what is cube, so it can 
 ### Python Libraries for Houdini
 
 # References
-[Introduction to Machine Learning)[https://www.rebelway.net/introduction-to-machine-learning]
+[Introduction to Machine Learning](https://www.rebelway.net/introduction-to-machine-learning)
