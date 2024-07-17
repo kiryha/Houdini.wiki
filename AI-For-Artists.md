@@ -56,7 +56,7 @@ By programmatically I mean that the decision about the object classification sho
 To make this happen, we need to teach a computer what a sphere is and what a cube is, so it can understand the difference. But how do you describe an object?
 
 ## Environment Setup
-Before we can dive into the magic of teaching the computer, we need to install and utilize several extra things in addition to the Python you have in Houdini by default (I assume you already have Houdini).
+The boring part. Before we can dive into the magic of teaching the computer, we need to install and utilize several extra things in addition to the Python you have in Houdini by default (I assume you already have Houdini).
 
 I am using **Houdini 20.5** but it should work in other versions as well. I have **Windows**, so the instructions provided for this OS. You will have to figure out how to deal with other systems by yourself, but it should not be that difficult. 
 
@@ -89,6 +89,9 @@ PYTHONPATH = "C:/Users/kko8/AppData/Local/Programs/Python/Python310/Lib/site-pac
 You can run Python programs on your local computer however with a huge amount of data you will want to speed up things a bit. It is a common workflow to perform Machine learning computations on the cloud and here we will do the same. 
 
 The [Google Colab](https://colab.research.google.com/) offers computational resources for free (to some extent). Another good thing is that in Colab environment you have all the necessary libraries installed.
+
+## Describe
+The fun part!
 
 # References
 [Introduction to Machine Learning](https://www.rebelway.net/introduction-to-machine-learning)
