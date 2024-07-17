@@ -70,7 +70,8 @@ Once installed, Python will be here:
 ### Pandas
 For this tutorial, we will utilize [Pandas](https://pandas.pydata.org/docs/getting_started/index.html), a common ML library that is very efficient with analyzing, cleaning, exploring, and manipulating data.
 
-Run Command Prompt and type `pip install pandas`, if you have Python installed properly you should get Pandas in your system
+Run Command Prompt and type `pip install pandas`, if you have Python installed properly you should get Pandas in your system here:  
+`C:/Users/kko8/AppData/Local/Programs/Python/Python310/Lib/site-packages/pandas`
  
 ### Google Collab
 
