@@ -49,7 +49,9 @@ We used a **Linear Regression** model to predict a value (salary, dependent vari
 # Logistic Regression: a Sphere or Cube?
 Let's try something easy, yet fun and intelligent. 
 
-Imagine, you have 3D models of a sphere and cube. How can we determine programmatically if this object is a sphere or cube? By programmatically I mean that the decision about the object should be made by the code, not by humans. 
+Imagine, you have 3D models of a sphere and cube. How can we determine **programmatically** if this object is a sphere or cube? 
+
+By programmatically I mean that the decision about the object classification should be made by the computer (in other words, by running some code), not by humans. For humans, it is an easy task, you just show the Houdini viewport with an object to someone, ask what shape they see and you will get an answer. With a computer, it's a bit more tricky, and the first thing you need to solve is how would you even "show" an object to a code.
 
 To make this happen, we need to teach a computer what a sphere is and what a cube is, so it can understand the difference. But how do you describe an object?
 
