@@ -56,23 +56,35 @@ By programmatically I mean that the decision about the object classification sho
 To make this happen, we need to teach a computer what a sphere is and what a cube is, so it can understand the difference. But how do you describe an object?
 
 ## Environment Setup
-Before we can dive into the magic of teaching the computer, we need to install and utilize several extra things in addition to the Python you have in Houdini by default (I assume you already have Houdini). 
+Before we can dive into the magic of teaching the computer, we need to install and utilize several extra things in addition to the Python you have in Houdini by default (I assume you already have Houdini).
 
 I am using **Houdini 20.5** but it should work in other versions as well. I have **Windows**, so the instructions provided for this OS. You will have to figure out how to deal with other systems by yourself, but it should not be that difficult. 
 
 ### Python 
-Download and install Python 3 on your OS. Ideally, your Python versions in Houdini and OS should match, though I have 3.10.10 vs 3.10.6 and it works.
-If you open the "Python Shell" tab in Houdini it will tell you the version of Python there.
+Download and install Python 3 on your OS. To avoid extra issues, your major and minor Python versions in Houdini and OS should match, I have 3.10.10 vs 3.10.6 and it works. If you open the "Python Shell" tab in Houdini it will tell you the version of Python there.
 
 Once installed, Python will be here:  
 `C:/Users/<user name>/AppData/Local/Programs/Python/Python310`
 
+Why do we need Python in the OS if we have Python in Houdini? Well, we will need some Python libraries, that are not included in the default Python shipped with Houdini, and getting those is much easier with OS Python.
+
 ### Pandas
-For this tutorial, we will utilize [Pandas](https://pandas.pydata.org/docs/getting_started/index.html), a common ML library that is very efficient with analyzing, cleaning, exploring, and manipulating data.
+This tutorial will utilize [Pandas](https://pandas.pydata.org/docs/getting_started/index.html), a very efficient library for analyzing, cleaning, exploring, and manipulating data.
 
 Run Command Prompt and type `pip install pandas`, if you have Python installed properly you should get Pandas in your system here:  
-`C:/Users/kko8/AppData/Local/Programs/Python/Python310/Lib/site-packages/pandas`
- 
+`C:/Users/<user name>/AppData/Local/Programs/Python/Python310/Lib/site-packages/pandas`
+
+Now you need to tell Houdini Python where to search for Pandas. You can do it in two ways, set a path in each Python script:
+```Python
+import sys
+sys.path.append("C:/Users/<user name>/AppData/Local/Programs/Python/Python310/Lib/site-packages")
+```
+
+Or you can set this path globally in houdini.env file:
+```c++
+PYTHONPATH = "C:/Users/kko8/AppData/Local/Programs/Python/Python310/Lib/site-packages;$PYTHONPATH"
+```
+
 ### Google Collab
 
 
