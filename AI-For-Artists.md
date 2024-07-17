@@ -56,10 +56,18 @@ By programmatically I mean that the decision about the object classification sho
 To make this happen, we need to teach a computer what a sphere is and what a cube is, so it can understand the difference. But how do you describe an object?
 
 ## Environment Setup
-Before we can dive into the magic of teaching the computer we need to install and utilize several extra things in addition to the Python you have in Houdini by default.
+Before we can dive into the magic of teaching the computer, we need to install and utilize several extra things in addition to the Python you have in Houdini by default (I assume you already have Houdini). 
+
+I am using **Houdini 20.5** but it should work in other versions as well. I have **Windows**, so the instructions provided for this OS. You will have to figure out how to deal with other systems by yourself, but it should not be that difficult. 
+
+### Python 
+Download and install Python 3 on your OS. Ideally, your Python versions in Houdini and OS should match, though I have 3.10.10 vs 3.10.6 and it works.
+If you open the "Python Shell" tab in Houdini it will tell you the version of Python there.
+
+### Pandas
 
 ### Google Collab
-### Python Libraries for Houdini
+
 
 # References
 [Introduction to Machine Learning](https://www.rebelway.net/introduction-to-machine-learning)
