@@ -80,13 +80,15 @@ import sys
 sys.path.append("C:/Users/<user name>/AppData/Local/Programs/Python/Python310/Lib/site-packages")
 ```
 
-Or you can set this path globally in houdini.env file:
+Or you can set this path globally in the houdini.env file (which is better for our case):
 ```c++
 PYTHONPATH = "C:/Users/kko8/AppData/Local/Programs/Python/Python310/Lib/site-packages;$PYTHONPATH"
 ```
 
-### Google Collab
+### Google Colab
+You can run Python programs on your local computer however with a huge amount of data you will want to speed up things a bit. It is a common workflow to perform Machine learning computations on the cloud and here we will do the same. 
 
+The [Google Colab](https://colab.research.google.com/) offers computational resources for free (to some extent). Another good thing is that in Colab environment you have all the necessary libraries installed.
 
 # References
 [Introduction to Machine Learning](https://www.rebelway.net/introduction-to-machine-learning)
