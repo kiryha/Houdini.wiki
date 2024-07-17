@@ -51,9 +51,11 @@ Let's try something easy, yet fun and intelligent.
 
 Imagine, you have 3D models of a sphere and cube. How can we determine programmatically if this object is a sphere or cube? By programmatically I mean that the decision about the object should be made by the code, not by humans. 
 
-To make this happen, we need to teach a computer what a sphere is and what cube is, so it can understand the difference! But how do you describe an object?
+To make this happen, we need to teach a computer what a sphere is and what a cube is, so it can understand the difference. But how do you describe an object?
 
 ## Environment Setup
+Before we can dive into the magic of teaching the computer we need to install and utilize several extra things in addition to the Python you have in Houdini by default.
+
 ### Google Collab
 ### Python Libraries for Houdini
 
