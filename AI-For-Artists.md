@@ -47,7 +47,7 @@ The snippet is manageable, however, the prediction is not promising:
 We used a **Linear Regression** model to predict a value (salary, dependent variable) based on another value (years of experience, independent variable).  
 
 # Logistic Regression: a Sphere or Cube?
-Let's try something easy, yet fun and intelligent. 
+Let's try something fun and intelligent, yet easy to implement. 
 
 Imagine, you have 3D models of a sphere and cube. How can we determine **programmatically** if this object is a sphere or cube? 
 
