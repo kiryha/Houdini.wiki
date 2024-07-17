@@ -94,5 +94,5 @@ The [Google Colab](https://colab.research.google.com/) offers computational reso
 The fun part!
 
 # References
-[Introduction to Machine Learning](https://www.rebelway.net/introduction-to-machine-learning)
+[Introduction to Machine Learning](https://www.rebelway.net/introduction-to-machine-learning)  
 [Grokking Deep Learning](https://www.manning.com/books/grokking-deep-learning)
