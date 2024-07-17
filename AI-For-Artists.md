@@ -64,8 +64,14 @@ I am using **Houdini 20.5** but it should work in other versions as well. I have
 Download and install Python 3 on your OS. Ideally, your Python versions in Houdini and OS should match, though I have 3.10.10 vs 3.10.6 and it works.
 If you open the "Python Shell" tab in Houdini it will tell you the version of Python there.
 
-### Pandas
+Once installed, Python will be here:  
+`C:/Users/<user name>/AppData/Local/Programs/Python/Python310`
 
+### Pandas
+For this tutorial, we will utilize [Pandas](https://pandas.pydata.org/docs/getting_started/index.html), a common ML library that is very efficient with analyzing, cleaning, exploring, and manipulating data.
+
+Run Command Prompt and type `pip install pandas`, if you have Python installed properly you should get Pandas in your system
+ 
 ### Google Collab
 
 
