@@ -77,7 +77,7 @@ This is the boring part of the tutorial, you can skip this for now, dive into th
 I am using **Houdini 20.5**, but it should also work in other versions. I have **Windows**, so the instructions provided for this OS. You will have to figure out how to deal with other systems by yourself, but it should not be that difficult. 
 
 ### Python 
-Download and install Python 3 on your OS. To avoid extra issues, your major and minor Python versions in Houdini and OS should match, I have 3.10.10 vs 3.10.6 and it works. If you open the "Python Shell" tab in Houdini it will tell you the version of Python there.
+To avoid issues, your major and minor Python versions in Houdini and OS should match. If you open the "Python Shell" tab in Houdini it will tell you the version of Python there. Download and install the proper minor version of Python 3 on your OS.
 
 Once installed, Python will be here:  
 `C:/Users/<user name>/AppData/Local/Programs/Python/Python310`
