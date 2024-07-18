@@ -51,14 +51,14 @@ Let's try something fun and intelligent, yet easy to implement.
 
 Imagine, you have 3D models of a sphere and cube. How can we determine **programmatically** if this object is a sphere or cube? 
 
-By programmatically I mean that the decision about the object classification should be made by the computer (in other words, by running some code), not by humans. For humans, it is an easy task, you just show the Houdini viewport with an object to someone, ask what shape they see and you will get an answer. With a computer, it's a bit more tricky, and the first thing you need to solve is how would you even "show" an object to a code.
-
-To make this happen, we need to teach a computer what a sphere is and what a cube is, so it can understand the difference. But how do you describe an object?
+By programmatically I mean that the decision about the object classification should be made by the computer (in other words, by running some code), not by humans. For humans, it is an easy task, you just show the Houdini viewport with an object to someone, ask what shape they see and you will get an answer. With a computer, it's a bit more tricky...
 
 ## Environment Setup
-The boring part. Before we can dive into the magic of teaching the computer, we need to install and utilize several extra things in addition to the Python you have in Houdini by default (I assume you already have Houdini).
+Before we can dive into the magic of teaching the computer, we need to install and utilize several extra things in addition to the Python you have in Houdini by default (I assume you already have Houdini).
 
-I am using **Houdini 20.5** but it should work in other versions as well. I have **Windows**, so the instructions provided for this OS. You will have to figure out how to deal with other systems by yourself, but it should not be that difficult. 
+This is the boring part of the tutorial, you can skip this for now, dive into the fun part, and return here later if necessary.
+
+I am using **Houdini 20.5**, but it should also work in other versions. I have **Windows**, so the instructions provided for this OS. You will have to figure out how to deal with other systems by yourself, but it should not be that difficult. 
 
 ### Python 
 Download and install Python 3 on your OS. To avoid extra issues, your major and minor Python versions in Houdini and OS should match, I have 3.10.10 vs 3.10.6 and it works. If you open the "Python Shell" tab in Houdini it will tell you the version of Python there.
@@ -92,6 +92,11 @@ The [Google Colab](https://colab.research.google.com/) offers computational reso
 
 ## Describe
 The fun part!
+
+and the first thing you need to solve is how would you even "show" an object to a code.
+
+To make this happen, we need to teach a computer what a sphere is and what a cube is, so it can understand the difference. But how do you describe an object?
+
 
 # References
 [Introduction to Machine Learning](https://www.rebelway.net/introduction-to-machine-learning)  
