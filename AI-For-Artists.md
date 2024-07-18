@@ -3,9 +3,11 @@
 
 Artificial Intelligence? Let's dive in, dummies! 
 
-I am learning Machine Learning (a subset of AI), and my focus is the implementation of AI algorithms in Houdini to solve particular problems. Here I am sharing my exercises and findings with a bit of theory and explanation. 
+I am learning Machine Learning (a subset of AI), and my focus is the implementation of AI algorithms in Houdini to solve particular problems. Here I am sharing my exercises and findings with some theory and explanation. 
 
-I guess these days the majority of people have at least heard about AI. I assume, whoever might read this page, has some basic understanding of this topic from a Software Engineering point of view. When I learn new things, the most exciting and challenging part is finding a good application example to play with. Something simple enough to understand, replicate, and modify to get the first grasp, yet applicable and relevant to your area of interest. It is much more thrilling to affect your Houdini scenes when you learn Python, rather than building a shopping list application.
+These days the majority of people have at least heard about AI. Whoever might read this page, has some basic understanding of this topic from a Software Engineering point of view. 
+
+When I learn new things, the most exciting and challenging part is finding a good application example to play with. Something simple enough to understand, replicate, and modify to get the first grasp, yet applicable and relevant to your area of interest. When you learn Python, it is much more thrilling to affect your Houdini scenes, rather than building a shopping list application.
 
 So let's take our first steps in this field together.
 
