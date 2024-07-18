@@ -10,7 +10,7 @@ I guess these days the majority of people have at least heard about AI. I assume
 So let's take our first steps in this field together.
 
 # Hello AI World!
-The ML pipeline includes three steps at a high level: 
+The big picture... The ML pipeline includes three steps: 
 - Get or generate the data,  
 - Teach the model with this data,  
 - Utilize the model to make predictions. 
@@ -48,10 +48,18 @@ print(f'I will have ${int(predicted_salary[0][0])} income after {experience} yea
 The snippet is manageable, however, the prediction is not promising:  
 ``I will have $118618 income after 10 years!``
 
-We used a **Linear Regression** model to predict a value (salary, dependent variable) based on another value (years of experience, independent variable).  
+We used a **Linear Regression** model to predict a value (salary, dependent variable) based on another value (years of experience, independent variable).
+
+Could we write a typical program to predict the salary?  
+```Python
+if years_of_expirience > 10:
+    return 110
+else:
+    return 50
+```
 
 # Logistic Regression: a Sphere or Cube?
-Let's try something fun and intelligent, yet easy to implement. 
+Let's finally try something fun and intelligent, yet easy to implement. 
 
 Imagine, you have 3D models of a sphere and cube. How can we determine **programmatically** if this object is a sphere or cube? 
 
