@@ -17,7 +17,19 @@ The big picture... The ML pipeline includes three steps:
 
 Data is a core of ML, the more data you have, the better models you can create. You can get existing datasets on Kaggle, or you can create your own data sets and Houdini is an amazing tool for this task. Creating your data is exciting because you have full control over it, you can make changes anywhere and see how it affects the models. 
 
-Let's consider an example: you want to understand what your salary would be based on years of experience you have. So you need a program that takes years of experience as input and provides prediction: corresponding salary. To solve this problem with ML algorithms you need [tons of records](https://www.kaggle.com/datasets/rsadiq/salary) from people with information about experience and salary. You feed this data to a proper algorithm, train the model, and save the model on disk. Then you can "send" a number to a model and get another number back: input=10, output=118618, which means that with 10 years of experience, you can get $118K.
+Let's consider an example: you want to understand what your salary would be based on years of experience you have. 
+
+So you need a program that takes years of experience as input and provides _prediction_: corresponding salary. 
+
+Could we write a typical program to predict the salary?  
+```Python
+if years_of_expirience > 10:
+    return 110
+else:
+    return 50
+```
+
+To solve this problem with ML algorithms you need [tons of records](https://www.kaggle.com/datasets/rsadiq/salary) from people with information about experience and salary. You feed this data to a proper algorithm, train the model, and save the model on disk. Then you can "send" a number to a model and get another number back: input=10, output=118618, which means that with 10 years of experience, you can get $118K.
 
 Check the code for this task, you don't need to reproduce it, just notice how relatively simple it is:
 ```Python
@@ -49,14 +61,6 @@ The snippet is manageable, however, the prediction is not promising:
 ``I will have $118618 income after 10 years!``
 
 We used a **Linear Regression** model to predict a value (salary, dependent variable) based on another value (years of experience, independent variable).
-
-Could we write a typical program to predict the salary?  
-```Python
-if years_of_expirience > 10:
-    return 110
-else:
-    return 50
-```
 
 # Environment Setup
 Before diving into the magic of teaching the computer, we need to install and utilize several extra things in addition to the Python you have in Houdini.
@@ -98,7 +102,7 @@ Let's finally try something fun and intelligent, yet easy to implement.
 
 Imagine, you have 3D models of a sphere and cube. How can we determine **programmatically** if this object is a sphere or cube? 
 
-By programmatically I mean that the computer should be able to consistently solve the problem instead of a human. In other words, you should have a piece of code that will accept an object as input and produce an output, the object classification decision: "This object is a Shpere!"
+By programmatically I mean that the computer should be able to consistently solve the problem. In other words, you should have a piece of code that will accept an object as input and produce an output, the object classification decision: "This object is a Shpere!"
 
 For humans, it is an easy task, you just show the Houdini viewport with an object to someone, ask what shape they see and you will get an answer. With a computer, it's a bit more tricky...
 
