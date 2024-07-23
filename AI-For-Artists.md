@@ -106,12 +106,25 @@ By programmatically I mean that instead of a human the computer should be able t
 
 For humans, it is an easy task, you just show the Houdini viewport with an object to someone, ask what shape they see and you will get an answer. With a computer, it's a bit more tricky...
 
-## Describe Geometry
+## Describe Geometry Shape
 The first thing you need to solve is how would you even "show" an object to a computer, e.g. what will be the input for our program?
 
 My first obvious suggestion would be to provide an image of an object (a screenshot of a viewport, or a more fancy Karma visualization). We all know that it will work, we would need to train a model by showing it millions of variations of a sphere picture so it can learn to detect a sphere that it has never seen before. And Houdini is the ideal tool for that, we can procedurally generate any number of different spheres to feed the model. However, there is another way that is easier to implement.
 
-Having a sphere in Houdini means that in addition to the ability to render a sphere's image, we also have access to miscellaneous sphere parameters such as position, scale, number of points, etc. Those _features_ of an object can be good data for training the model.
+Having a sphere in Houdini means that in addition to the ability to render a sphere's image, we also have access to miscellaneous sphere parameters such as position, scale, number of points, world position of each point, etc. Those _features_ of an object can be good data for training the model.
+
+Now we need to figure out what are the good features to describe an object's shape so the computer can determine the differences and make a correct decision.
+
+Let's say we consider an object **scale** as a feature. We can create a million spheres and a million cubes with a random scale, and record this data in a table, so we will have 2 million rows (one for each sphere or cube instance) and one column "scale" with a float value of each object size. This table we can easily supply as input to a proper ML model. Is **scale** a good parameter that can characterize an object's shape? Is scale a descriptive property of topology? Can algorithms find some patterns in different object's scale values and link those values to shape? 
+
+Intuitively we can feel that the scale of an object does not tell us anything about its shape. So we need to come up with good features, relevant to the object's shape, generate many variations of shape, and record those variations to a table to feed the model.
+
+Let's create a Houdini scene to produce the data.
+
+## Generate Syntetic Data
+
+
+The next thing we need to understand is what model should we use.
 
 
 # References
