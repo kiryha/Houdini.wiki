@@ -58,23 +58,12 @@ else:
     return 50
 ```
 
-# Logistic Regression: a Sphere or Cube?
-Let's finally try something fun and intelligent, yet easy to implement. 
-
-Imagine, you have 3D models of a sphere and cube. How can we determine **programmatically** if this object is a sphere or cube? 
-
-By programmatically I mean that the computer should be able to consistently solve the problem instead of a human. In other words, you should have a piece of code that will accept an object as input and produce an output, the object classification decision: "This object is a Shpere!"
-
-For humans, it is an easy task, you just show the Houdini viewport with an object to someone, ask what shape they see and you will get an answer. With a computer, it's a bit more tricky...
-
-## Environment Setup
-Before diving into the magic of teaching the computer, we need to install and utilize several extra things in addition to the Python you have in Houdini by default (I assume you already have Houdini).
-
-This is the boring part of the tutorial, you can skip this for now, dive into the fun part, and return here later if necessary.
+# Environment Setup
+Before diving into the magic of teaching the computer, we need to install and utilize several extra things in addition to the Python you have in Houdini.
 
 I am using **Houdini 20.5**, but it should also work in other versions. I have **Windows**, so the instructions provided for this OS. You will have to figure out how to deal with other systems by yourself, but it should not be that difficult. 
 
-### Python 
+## Python 
 To avoid issues, your major and minor Python versions in Houdini and OS should match. If you open the "Python Shell" tab in Houdini it will tell you the version of Python there. Download and install the proper minor version of Python 3 on your OS.
 
 Once installed, Python will be here:  
@@ -82,7 +71,7 @@ Once installed, Python will be here:
 
 Why do we need Python in the OS if we have Python in Houdini? Well, we will need some Python libraries, that are not included in the default Python shipped with Houdini, and getting those is much easier with OS Python.
 
-### Pandas
+## Pandas
 This tutorial will utilize [Pandas](https://pandas.pydata.org/docs/getting_started/index.html), a very efficient library for analyzing, cleaning, exploring, and manipulating data.
 
 Run Command Prompt and type `pip install pandas`, if you have Python installed properly you should get Pandas in your system here:  
@@ -99,15 +88,22 @@ Or you can set this path globally in the houdini.env file (which is better for o
 PYTHONPATH = "C:/Users/kko8/AppData/Local/Programs/Python/Python310/Lib/site-packages;$PYTHONPATH"
 ```
 
-### Google Colab
-You can run Python programs on your local computer however with a huge amount of data you will want to speed up things a bit. It is a common workflow to perform Machine learning computations on the cloud and here we will do the same. 
+## Google Colab
+You can run Python programs on your local computer however with a huge amount of data you will want to speed up things a bit. It is a common workflow to perform Machine learning computations on the cloud, here we will do the same. 
 
-The [Google Colab](https://colab.research.google.com/) offers computational resources for free (to some extent). Another good thing is that in the Colab environment, you have all the necessary libraries installed.
+The [Google Colab](https://colab.research.google.com/) offers computational resources for free (to some extent). Another good thing is that you have all the necessary libraries installed in the Colab environment.
+
+# Logistic Regression: a Sphere or Cube?
+Let's finally try something fun and intelligent, yet easy to implement. 
+
+Imagine, you have 3D models of a sphere and cube. How can we determine **programmatically** if this object is a sphere or cube? 
+
+By programmatically I mean that the computer should be able to consistently solve the problem instead of a human. In other words, you should have a piece of code that will accept an object as input and produce an output, the object classification decision: "This object is a Shpere!"
+
+For humans, it is an easy task, you just show the Houdini viewport with an object to someone, ask what shape they see and you will get an answer. With a computer, it's a bit more tricky...
 
 ## Describe Geometry
-Now the fun part!
-
-and the first thing you need to solve is how would you even "show" an object to a code.
+The first thing you need to solve is how would you even "show" an object to a code.
 
 To make this happen, we need to teach a computer what a sphere is and what a cube is, so it can understand the difference. But how do you describe an object?
 
