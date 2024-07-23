@@ -102,14 +102,16 @@ Let's finally try something fun and intelligent, yet easy to implement.
 
 Imagine, you have 3D models of a sphere and cube. How can we determine **programmatically** if this object is a sphere or cube? 
 
-By programmatically I mean that the computer should be able to consistently solve the problem. In other words, you should have a piece of code that will accept an object as input and produce an output, the object classification decision: "This object is a Shpere!"
+By programmatically I mean that instead of a human the computer should be able to solve the problem consistently. In other words, you should have a piece of code that will accept information about the object as input and produce an output, the object _classification_ decision: "This object is a Shpere!"
 
 For humans, it is an easy task, you just show the Houdini viewport with an object to someone, ask what shape they see and you will get an answer. With a computer, it's a bit more tricky...
 
 ## Describe Geometry
-The first thing you need to solve is how would you even "show" an object to a code.
+The first thing you need to solve is how would you even "show" an object to a computer, e.g. what will be the input for our program?
 
-To make this happen, we need to teach a computer what a sphere is and what a cube is, so it can understand the difference. But how do you describe an object?
+My first obvious suggestion would be to provide an image of an object (a screenshot of a viewport, or a more fancy Karma visualization). We all know that it will work, we would need to train a model by showing it millions of variations of a sphere picture so it can learn to detect a sphere that it has never seen before. And Houdini is the ideal tool for that, we can procedurally generate any number of different spheres to feed the model. However, there is another way that is easier to implement.
+
+Having a sphere in Houdini means that in addition to the ability to render a sphere's image, we also have access to miscellaneous sphere parameters such as position, scale, number of points, etc. Those _features_ of an object can be good data for training the model.
 
 
 # References
