@@ -102,7 +102,7 @@ PYTHONPATH = "C:/Users/kko8/AppData/Local/Programs/Python/Python310/Lib/site-pac
 ### Google Colab
 You can run Python programs on your local computer however with a huge amount of data you will want to speed up things a bit. It is a common workflow to perform Machine learning computations on the cloud and here we will do the same. 
 
-The [Google Colab](https://colab.research.google.com/) offers computational resources for free (to some extent). Another good thing is that in Colab environment you have all the necessary libraries installed.
+The [Google Colab](https://colab.research.google.com/) offers computational resources for free (to some extent). Another good thing is that in the Colab environment, you have all the necessary libraries installed.
 
 ## Describe Geometry
 Now the fun part!
