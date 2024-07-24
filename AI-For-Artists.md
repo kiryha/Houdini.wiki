@@ -144,7 +144,7 @@ current_node = hou.pwd()
 geo = current_node.geometry()
 
 data = []
-csv_path = f'$JOB/scenes/data/train_data.csv'
+csv_path = f'$JOB/scenes/data/train_data_sphere.csv'
 
 for primitive in geo.prims():
 
@@ -174,14 +174,16 @@ geo = current_node.geometry()
 
 processed_objects = []
 data = []
-csv_path = f'$JOB/scenes/data/train_data.csv'
+csv_path = f'$JOB/scenes/data/train_data_sphere.csv'
 
 for primitive in geo.prims():
     object_index = primitive.attribValue('object_index')
 
     if object_index not in processed_objects:
         processed_objects.append(object_index)
-        data.append({})
+
+        features = {}
+        data.append(features)
 
 data_frame = pd.DataFrame(data)
 data_frame.to_csv(csv_path)
