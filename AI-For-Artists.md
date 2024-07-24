@@ -193,6 +193,8 @@ At this point, we have a backbone for data generation. We need to add a cube to 
 
 Now we need to figure out the most exciting thing, the _**features**_. What information we will use as a core characteristic of geometry shape?
 
+Houdini allows you to get a lot of geometry properties quite easily, you can get surface area, volume, curvature, number of points, faces, rows, columns etc, etc, etc.
+
 ## Train the Model
 The next thing we need to understand is what model should we use.
 
