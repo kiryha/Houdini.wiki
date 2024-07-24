@@ -126,7 +126,9 @@ Intuitively we can feel that the scale of an object does not tell us anything ab
 Let's create a Houdini scene to produce the data.
 
 ## Generate Syntetic Data
-We will use the "Sphere" and "Box" SOP nodes to create geometry, read relevant properties that can describe geometry shape from those nodes, and save this data to an Excel table. In the end, we will create a program (the "Python" SOP node) and connect "Sphere" or "Cube" SOPs as input to this node. The program will tell us, what node is connected, a sphere or cube, hence we will detect an object shape programmatically.
+You can [download the Houdini scene](), there is no sense in replicating it by yourself. I'll just explain the basic steps of developing the solution, so you can get a grasp on the thought process. 
+
+We will use the "Sphere" and "Box" SOP nodes to create geometry, read relevant properties that can describe geometry shapes from those nodes, and save this data to an Excel table. In the end, we will create a program (the "Python" SOP node) and connect "Sphere" or "Cube" SOPs as input to this node. The program will tell us, what node is connected, a sphere or cube, hence we will detect an object shape programmatically.
 
 We need a lot of data, in our case we need many different variations of spheres and cubes. Different how? Well, the easiest thing we can control is a number of rows and columns. 
 
@@ -158,7 +160,7 @@ Here we used Pandas to store the feature data because we will use Pandas to read
 
 [![](https://live.staticflickr.com/65535/53878511401_493f3ef8fd_o.png)](https://live.staticflickr.com/65535/53878511401_493f3ef8fd_o.png)
 
-At this point, we can see two major things. First, we need our feature values stored as primitive attributes so we can read them from primitives and store them in a dictionary.
+At this point, we can see two major things. First, **we need our feature values stored as primitive attributes** so we can read them from primitives and store them in a dictionary.
 
 Second, we need to get 250 rows in our table, where **each row will represent one unique sphere variation**. The columns of the table will be our features, so **each cell will hold a feature value** for a particular sphere instance. We did not figure out what would our features be yet, just decided to vary the number of rows and columns, we will come back to this later. If we loop through all primitives, we will get much more rows, than objects we have (because each object will consist of several primitives), so we need to record primitive data only once for each object. We can do this if we rely on the "Iterations" parameter of the For-Each loop, we can store the object number to a variable and skip the recording of primitive data if this object was processed before:
 
@@ -186,6 +188,10 @@ data_frame.to_csv(csv_path)
 ```
 
 To make it work we need to store the For_Each loop "Iteration" number as an "object_index" primitive attribute.
+
+At this point, we have a backbone for data generation. We need to add a cube to the setup and record another file with the cube data. Later, when we train the model, we will join those two files into one data set.
+
+Now we need to figure out the most exciting thing, the _**features**_. What information we will use as a core characteristic of geometry shape?
 
 ## Train the Model
 The next thing we need to understand is what model should we use.
