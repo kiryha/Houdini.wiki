@@ -133,6 +133,9 @@ The next thing we need to understand is what model should we use.
 
 ## Detect a Sphere in Houdini
 
+## Experiment Further
+It was fun, but it is just the starting point. If you were able to replicate the setup and it is working as described, you can start doing your own research. Introduce new features, remove existing ones, see how it affects prediction.
+
 # References
 [Introduction to Machine Learning](https://www.rebelway.net/introduction-to-machine-learning)  
 [Grokking Deep Learning](https://www.manning.com/books/grokking-deep-learning)
