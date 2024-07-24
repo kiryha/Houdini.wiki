@@ -204,7 +204,7 @@ features = {'points': primitive.attribValue('points'),
 data.append(features)
 ```
 
-The [shpere data file](../blob/master/Eve/lib/hips/shpere_cube/data/train_data_sphere.csv) and [cube data file(../blob/master/Eve/lib/hips/shpere_cube/data/train_data_cube.csv) available for download as well.
+You can download the [shpere data file](../blob/master/Eve/lib/hips/shpere_cube/data/train_data_sphere.csv) and [cube data file](../blob/master/Eve/lib/hips/shpere_cube/data/train_data_cube.csv) for reference.
 
 ## Train the Model
 The next thing we need to understand is what model should we use.
