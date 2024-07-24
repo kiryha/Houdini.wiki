@@ -110,8 +110,6 @@ The big picture for our task will look like this:
 
 [![](https://live.staticflickr.com/65535/53878470648_1016e673bc_o.png)](https://live.staticflickr.com/65535/53878470648_1016e673bc_o.png)
 
-Now we just need to figure out all the steps in detail.
-
 ## Describe Geometry Shape
 The first thing you need to solve is how would you even "show" an object to a computer, e.g. what will be the input for our program?
 
@@ -128,7 +126,7 @@ Intuitively we can feel that the scale of an object does not tell us anything ab
 Let's create a Houdini scene to produce the data.
 
 ## Generate Syntetic Data
-
+We will use the "Sphere" and "Box" SOP nodes to create geometry, read relevant properties that can describe geometry shape from those nodes, and save this data to an Excel table. In the end, we will create a program (the "Python" SOP node) and connect "Sphere" or "Cube" SOPs as input to this node. The program will tell us, what node is connected, a sphere or cube, hence we will detect an object shape programmatically.
 
 ## Train the Model
 The next thing we need to understand is what model should we use.
