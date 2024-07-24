@@ -106,6 +106,12 @@ By programmatically I mean that instead of a human the computer should be able t
 
 For humans, it is an easy task, you just show the Houdini viewport with an object to someone, ask what shape they see and you will get an answer. With a computer, it's a bit more tricky...
 
+The big picture for our task will look like this:
+
+[![](https://live.staticflickr.com/65535/53878573465_f9ae76dbe8_o.png)](https://live.staticflickr.com/65535/53878573465_f9ae76dbe8_o.png)
+
+Now we just need to figure out all steps in detail.
+
 ## Describe Geometry Shape
 The first thing you need to solve is how would you even "show" an object to a computer, e.g. what will be the input for our program?
 
