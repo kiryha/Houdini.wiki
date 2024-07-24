@@ -126,7 +126,7 @@ Intuitively we can feel that the scale of an object does not tell us anything ab
 Let's create a Houdini scene to produce the data.
 
 ## Generate Syntetic Data
-You can [download the Houdini scene](), there is no sense in replicating it by yourself. I'll just explain the basic steps of developing the solution, so you can get a grasp on the thought process. 
+You can [download the final Houdini scene](../blob/master/Eve/lib/hips/shpere_cube/torus_shpere_prediction_007.hiplc), there is no sense in replicating it by yourself. I'll just explain the basic steps of developing the solution, so you can get a grasp on the thought process. 
 
 We will use the "Sphere" and "Box" SOP nodes to create geometry, read relevant properties that can describe geometry shapes from those nodes, and save this data to an Excel table. In the end, we will create a program (the "Python" SOP node) and connect "Sphere" or "Cube" SOPs as input to this node. The program will tell us, what node is connected, a sphere or cube, hence we will detect an object shape programmatically.
 
@@ -203,6 +203,8 @@ features = {'points': primitive.attribValue('points'),
             'object_type': 'sphere'}
 data.append(features)
 ```
+
+The [shpere data file](../blob/master/Eve/lib/hips/shpere_cube/data/train_data_sphere.csv) and [cube data file(../blob/master/Eve/lib/hips/shpere_cube/data/train_data_cube.csv) available for download as well.
 
 ## Train the Model
 The next thing we need to understand is what model should we use.
