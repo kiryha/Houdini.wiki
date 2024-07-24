@@ -160,6 +160,19 @@ Here we used Pandas to store the feature data because we will use Pandas to read
 
 [![](https://live.staticflickr.com/65535/53878511401_493f3ef8fd_o.png)](https://live.staticflickr.com/65535/53878511401_493f3ef8fd_o.png)
 
+Now we need to randomize a number of rows and columns for each object. I did it with Python code in the "Rows" and "Columns" parameters for the sphere, and the "Axis Division" parameter for the cube:
+
+```Python
+import random
+
+counter = hou.node('../foreach_count1')
+seed = counter.geometry().attribValue("iteration") + 128 
+random.seed(seed)
+value = random.randint(3, 120)
+
+return value
+```
+
 At this point, we can see two major things. First, **we need our feature values stored as primitive attributes** so we can read them from primitives and store them in a dictionary.
 
 Second, we need to get 250 rows in our table, where **each row will represent one unique sphere variation**. The columns of the table will be our features, so **each cell will hold a feature value** for a particular sphere instance. We did not figure out what would our features be yet, just decided to vary the number of rows and columns, we will come back to this later. If we loop through all primitives, we will get much more rows, than objects we have (because each object will consist of several primitives), so we need to record primitive data only once for each object. We can do this if we rely on the "Iterations" parameter of the For-Each loop, we can store the object number to a variable and skip the recording of primitive data if this object was processed before:
