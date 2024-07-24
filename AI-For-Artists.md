@@ -134,7 +134,11 @@ The next thing we need to understand is what model should we use.
 ## Detect a Sphere in Houdini
 
 ## Experiment Further
-It was fun, but it is just the starting point. If you were able to replicate the setup and it is working as described, you can start doing your own research. Introduce new features, remove existing ones, see how it affects prediction.
+It was fun, but it is just the starting point. If you were able to replicate the setup and it is working as described, you can start doing your research.
+
+For example, I tried to swap the procedural "Shere" SOP with a geometry created in Maya (create a sphere in Maya with arbitrary parameters, export to OBJ, load in Houdini with a "File" SOP). The model failed to create a correct prediction detecting a sphere as a cube. The first thing I noticed was that a sphere model from Maya was 10 times bigger than a Houdini sphere. Once I reduced the scale of imported geometry the predictions became correct. If the model fails when the scale is off, maybe we need to introduce a scale as a feature when we create data for the model?
+
+Introduce new features, remove existing ones, see how it affects prediction.
 
 # References
 [Introduction to Machine Learning](https://www.rebelway.net/introduction-to-machine-learning)  
