@@ -108,9 +108,9 @@ For humans, it is an easy task, you just show the Houdini viewport with an objec
 
 The big picture for our task will look like this:
 
-[![](https://live.staticflickr.com/65535/53878573465_f9ae76dbe8_o.png)](https://live.staticflickr.com/65535/53878573465_f9ae76dbe8_o.png)
+[![](https://live.staticflickr.com/65535/53878470648_1016e673bc_o.png)](https://live.staticflickr.com/65535/53878470648_1016e673bc_o.png)
 
-Now we just need to figure out all steps in detail.
+Now we just need to figure out all the steps in detail.
 
 ## Describe Geometry Shape
 The first thing you need to solve is how would you even "show" an object to a computer, e.g. what will be the input for our program?
@@ -130,8 +130,10 @@ Let's create a Houdini scene to produce the data.
 ## Generate Syntetic Data
 
 
+## Train the Model
 The next thing we need to understand is what model should we use.
 
+## Detect a Sphere in Houdini
 
 # References
 [Introduction to Machine Learning](https://www.rebelway.net/introduction-to-machine-learning)  
