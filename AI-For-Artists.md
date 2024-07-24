@@ -204,6 +204,10 @@ features = {'points': primitive.attribValue('points'),
 data.append(features)
 ```
 
+You can change the "object_switch" input to switch between sphere and cube, and activate the "export_data" Python SOP to record sphere and cube data. You should have two Excel files with 250 rows each and "points", "faces" and "object_type" columns:
+
+[![](https://live.staticflickr.com/65535/53878927501_c64498ae14_o.png)](https://live.staticflickr.com/65535/53878927501_c64498ae14_o.png) 
+
 You can download the [shpere data file](../blob/master/Eve/lib/hips/shpere_cube/data/train_data_sphere.csv) and [cube data file](../blob/master/Eve/lib/hips/shpere_cube/data/train_data_cube.csv) for reference.
 
 ## Train the Model
