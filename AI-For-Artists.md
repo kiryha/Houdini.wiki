@@ -193,7 +193,14 @@ At this point, we have a backbone for data generation. We need to add a cube to 
 
 Now we need to figure out the most exciting thing, the _**features**_. What information we will use as a core characteristic of geometry shape?
 
-Houdini allows you to get a lot of geometry properties quite easily, you can get surface area, volume, curvature, number of points, faces, rows, columns etc, etc, etc.
+Houdini allows you to get a lot of geometry properties quite easily, you can get surface area, volume, curvature, number of points, faces, rows, columns etc, etc, etc. Initially, I used all mentioned attributes as features to train the model, but later doing experiments I left only two: the number of points and the number of faces: 
+
+```Python
+features = {'points': primitive.attribValue('points'),
+            'faces': primitive.attribValue('faces'),
+            'object_type': 'sphere'}
+data.append(features)
+```
 
 ## Train the Model
 The next thing we need to understand is what model should we use.
