@@ -65,7 +65,7 @@ We used a **Linear Regression** model to predict a value (salary, dependent vari
 # Environment Setup
 Before diving into the magic of teaching the computer, we need to install and utilize several extra things in addition to the Python you have in Houdini.
 
-I am using **Houdini 20.5**, but it should also work in other versions. I have **Windows**, so the instructions provided for this OS. You will have to figure out how to deal with other systems by yourself, but it should not be that difficult. 
+I am using **Houdini 20**, but it should also work in other versions. I have **Windows**, so the instructions provided for this OS. You will have to figure out how to deal with other systems by yourself, but it should not be that difficult. 
 
 ## Python 
 To avoid issues, your major and minor Python versions in Houdini and OS should match. If you open the "Python Shell" tab in Houdini it will tell you the version of Python there. Download and install the proper minor version of Python 3 on your OS.
