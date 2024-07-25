@@ -226,13 +226,15 @@ You can download the [shpere data file](../blob/master/Eve/lib/hips/shpere_cube/
 ## Train the Model
 In the [salary prediction](#hello-ai-world) example we used the Linear Regression model to predict continuous values. In the case of a sphere and cube, we are dealing with binary data, when we check if something is **True** or **False** (is this a Sphere?), and for such cases the **Logistic Regression** model will work perfectly.
 
+The Logistic Regression model will tell us **the probability of the input object being a Sphere** depending on the number of points and the number of faces this object has. In other terms, the Logistic Regression model allows us to make an **object classification** decision, e.g. how we classify an input object, as a sphere or cube?
+
 ## Detect a Sphere in Houdini
 Now let's check how good our model is (if it is capable of making correct predictions).
 
 ## Experiment Further
 It was fun, but it is just the starting point. If you were able to replicate the setup and it is working as described, you can start doing your research.
 
-For example, I tried to swap the procedural "Shere" SOP with a geometry created in Maya (create a sphere in Maya with arbitrary parameters, export to OBJ, load in Houdini with a "File" SOP). The model failed to create a correct prediction detecting a sphere as a cube. The first thing I noticed was that a sphere model from Maya was 10 times bigger than a Houdini sphere. Once I reduced the scale of imported geometry the predictions became correct. If the model fails when the scale is off, maybe we need to introduce a scale as a feature when we create data for the model?
+For example, I tried to swap the procedural "Shere" SOP with a geometry created in Maya (create a sphere in Maya with arbitrary parameters, export to OBJ, load in Houdini with a "File" SOP). The model  used failed to create a correct prediction detecting a sphere as a cube. The first thing I noticed was that a sphere model from Maya was 10 times bigger than a Houdini sphere. Once I reduced the scale of imported geometry the predictions became correct. If the model fails when the scale is off, maybe we need to introduce a scale as a feature when we create data for the model?
 
 Introduce new features, remove existing ones, see how it affects prediction.
 
