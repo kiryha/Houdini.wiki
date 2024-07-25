@@ -334,7 +334,7 @@ The setup would be extremely simple, create SOPs of sphere and cube, connect the
 
 The Python program should be able to determine what node is connected to the input. To make it work we need to read information about the input object in the same way as we did when generating data for training (the number of features and their names needs to be equal). Then we feed this data to our trained model (logmodel.predict(data_frame)) and get a prediction (True or False) that we can print:
 
-```Pyhon
+```Python
 import hou
 import pickle
 import pandas as pd
