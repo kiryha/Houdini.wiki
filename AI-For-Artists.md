@@ -262,7 +262,7 @@ df.drop(['Unnamed: 0'], axis=1, inplace=True)
 ```
 
 If you want to examine the content of your data frame you can run the "head" method on your data frame object which will show several first rows:
-[![](https://live.staticflickr.com/65535/53881035225_1fc87e4927_o.png)](https://live.staticflickr.com/65535/53881035225_1fc87e4927_o.png)
+[![](https://live.staticflickr.com/65535/53881068805_a7d00ff4b2_o.png)](https://live.staticflickr.com/65535/53881068805_a7d00ff4b2_o.png)
 
 ## Detect a Sphere in Houdini
 Now let's check how good our model is (if it is capable of making correct predictions).
