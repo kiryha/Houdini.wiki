@@ -1,4 +1,6 @@
 # Introduction 
+[![](https://live.staticflickr.com/65535/53881084453_932a77fd87_o.jpg)](https://live.staticflickr.com/65535/53881084453_932a77fd87_o.jpg)
+
 Artificial Intelligence? Let's dive in, dummies! 
 
 I am learning Machine Learning (a subset of AI), and my focus is the implementation of AI algorithms in Houdini to solve particular problems. Here I am sharing my exercises and findings with some theory and explanation. 
