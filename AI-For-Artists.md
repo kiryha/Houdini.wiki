@@ -366,16 +366,16 @@ print(f">> This is a Cube: {prediction}")
 
 As you can see, we detect if the input object is a cube or not. Remember, when we trained our model we defined a cube as the target variable (y =  df['cube']).
 
-Change the switch input and see if the prediction is still correct. Try to change sphere and cube parameters (number of rows and columns, scale, rotation, etc) to see how reliable our model is.
+Change the switch input and see if the prediction is still correct.
 
 In this case, you can classify not only Houdini procedural primitives. For example, create a cube and sphere in Maya, export models to OBJ, load in Houdini with File SOP and see how it is working.
 
 ## Experiment Further
 It was fun, but it is just the starting point. If you were able to replicate the setup and it is working as described, you can start doing your research.
 
-Try to break the model! Find an object parameter value so the program will fail to predict an object correctly, then fix it.
+**Try to break the model!** 
 
-Introduce new features, remove existing ones, and see how they affect prediction.
+Change sphere and cube parameters (number of rows and columns, scale, rotation, etc). Find an object parameter value so the program will fail to predict correctly, then try to fix the model by introducing new features.
 
 # References
 [Introduction to Machine Learning](https://www.rebelway.net/introduction-to-machine-learning)  
