@@ -98,12 +98,11 @@ You can run Python programs on your local computer however with a huge amount of
 The [Google Colab](https://colab.research.google.com/) offers computational resources for free (to some extent). Another good thing is that you have all the necessary libraries installed in the Colab environment.
 
 # Logistic Regression: a Sphere or Cube?
-Let's finally try something fun and intelligent, yet easy to implement. 
 [![](https://live.staticflickr.com/65535/53879977842_c88697f49c_o.jpg)](https://live.staticflickr.com/65535/53879977842_c88697f49c_o.jpg)
 
-Imagine, you have 3D models of a sphere and cube. How can we determine **programmatically** if this object is a sphere or cube? 
+Let's finally try something fun and intelligent, yet easy to implement. Imagine, you have 3D models of a sphere and cube. How can we determine **programmatically** if this object is a sphere or cube? 
 
-By programmatically I mean that instead of a human the computer should be able to solve the problem consistently. In other words, you should have a piece of code that will accept information about the object as input and produce an output, the object _classification_ decision: "This object is a Shpere!"
+By programmatically I mean that you should have a piece of code that will accept information about the object as input and produce an output, the object **classification decision**: "This object is a Shpere!"
 
 For humans, it is an easy task, you just show the Houdini viewport with an object to someone, ask what shape they see and you will get an answer. With a computer, it's a bit more tricky...
 
