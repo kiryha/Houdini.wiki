@@ -232,7 +232,7 @@ Create a new notebook in [Collab](https://colab.research.google.com/) with a des
 
 [![](https://live.staticflickr.com/65535/53879651212_fff0794d6c_o.png)](https://live.staticflickr.com/65535/53879651212_fff0794d6c_o.png)
 
-Once you run the code in the cell, all data remains in the memory, e.g. you need to run the import of modules only once, then you can run a print statement only without executing all previous code.
+Once you run the code in the cell, all data remains in the memory, e.g. you need to run the import of modules only once, then you can run a print statement as much as you need, without executing the previous cell with imports.
 
 ## Detect a Sphere in Houdini
 Now let's check how good our model is (if it is capable of making correct predictions).
