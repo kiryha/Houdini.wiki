@@ -228,6 +228,12 @@ In the [salary prediction](#hello-ai-world) example we used the Linear Regressio
 
 The Logistic Regression model will tell us **the probability of the input object being a Sphere** depending on the number of points and the number of faces this object has. In other terms, the Logistic Regression model allows us to make an **object classification** decision, e.g. how we classify an input object, as a sphere or cube. This object is predicted as a sphere by a number of points and faces.
 
+Create a new notebook in [Collab](https://colab.research.google.com/) with a descriptive name. Think of Collab as a regular Python IDE that runs on the cloud. In Collab Notebooks (your Python scripts) you can run code by chanks. You can write a code by chanks in Code Cells. To create a new cell press "+ Code" button, to run the code in the cell press the "Run Cell" button (the white arrow in a black circle). 
+
+[![](https://live.staticflickr.com/65535/53879651212_fff0794d6c_o.png)](https://live.staticflickr.com/65535/53879651212_fff0794d6c_o.png)
+
+Once you run the code in the cell, all data remains in the memory, e.g. you need to run the import of modules only once, then you can run a print statement only without executing all previous code.
+
 ## Detect a Sphere in Houdini
 Now let's check how good our model is (if it is capable of making correct predictions).
 
