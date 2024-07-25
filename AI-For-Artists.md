@@ -234,6 +234,36 @@ Create a new notebook in [Collab](https://colab.research.google.com/) with a des
 
 Once you run the code in the cell, all data remains in the memory, e.g. you need to run the import of modules only once, then you can run a print statement as much as you need, without executing the previous cell with imports.
 
+Upload sphere and cube data files on your Google Drive. I place it in the "PROJECTS/sphere_cube" folder:
+[![](https://live.staticflickr.com/65535/53880590971_a30960111b_o.png)](https://live.staticflickr.com/65535/53880590971_a30960111b_o.png)
+
+Now we can import this data in Collab Notebook and perform some magic:
+
+```Python
+import pickle
+import pandas as pd
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import classification_report
+
+# Read sphere cube data
+df_sphere = pd.read_csv('/content/drive/MyDrive/PROJECTS/sphere_cube/train_data_sphere.csv')
+df_cube = pd.read_csv('/content/drive/MyDrive/PROJECTS/sphere_cube/train_data_cube.csv')
+```
+
+The first time you run the block with reading CSV files it will throw an error. You need to connect your Google Drive to Collab. Press the "Files" icon on the left menu (image of the folder) and then press "Mount Drive" (Google Drive image). Now you should be able to read CSV data. 
+
+Next, we need to combine sphere and cube data into one dataset. We also will delete the first column, we don't need it:
+
+```Python
+# Combine data and delete redundant column
+df = pd.concat([df_sphere, df_cube], ignore_index=True)
+df.drop(['Unnamed: 0'], axis=1, inplace=True)
+```
+
+If you want to examine the content of your data frame you can run the "head" method on your data frame object which will show several first rows:
+[![](https://live.staticflickr.com/65535/53881035225_1fc87e4927_o.png)](https://live.staticflickr.com/65535/53881035225_1fc87e4927_o.png)
+
 ## Detect a Sphere in Houdini
 Now let's check how good our model is (if it is capable of making correct predictions).
 
@@ -242,7 +272,7 @@ It was fun, but it is just the starting point. If you were able to replicate the
 
 For example, I tried to swap the procedural "Shere" SOP with a geometry created in Maya (create a sphere in Maya with arbitrary parameters, export to OBJ, load in Houdini with a "File" SOP). The model failed to create a correct prediction detecting a sphere as a cube. The first thing I noticed was that a sphere model from Maya was 10 times bigger than a Houdini sphere. Once I reduced the scale of imported geometry the predictions became correct. If the model fails when the scale is off, maybe we need to introduce a scale as a feature when we create data for the model?
 
-Introduce new features, remove existing ones, see how it affects prediction.
+Introduce new features, remove existing ones, and see how they affect prediction.
 
 # References
 [Introduction to Machine Learning](https://www.rebelway.net/introduction-to-machine-learning)  
