@@ -265,6 +265,40 @@ df.drop(['Unnamed: 0'], axis=1, inplace=True)
 If you want to examine the content of your data frame you can run the "head" method on your data frame object which will show several first rows:
 [![](https://live.staticflickr.com/65535/53881068805_a7d00ff4b2_o.png)](https://live.staticflickr.com/65535/53881068805_a7d00ff4b2_o.png)
 
+As you can see, we have the "object_type" column holding the string data type. To train the Logistic Regression model we need a Boolean data. We will create a new column named "cube", set it to **True** for cube rows, **False" for sphere rows, and delete the original "object_type" column:
+
+```Python
+# Transform "object_type" column from string to boolean (1=torus, 0=sphere)
+df['cube'] = df['object_type'].apply(lambda x: True if x == 'cube' else False)
+df.drop(['object_type'], axis=1, inplace=True)
+```
+
+[![](https://live.staticflickr.com/65535/53881293249_3c85b7b784_o.png)](https://live.staticflickr.com/65535/53881293249_3c85b7b784_o.png)
+
+When you utilize data for model training, a common workflow would be to split the data set into two portions, _train_ and _test_ sets. The **train** set is used for model training, and the **test** set evaluates how well the model makes predictions. In such a way, when you test the model, you provide data that it has never seen before, making the evaluation reliable.
+
+```Python
+# Define features and split data into train/test sets
+x = df.drop('cube', axis=1)  # Features without target variable (predictors)
+y =  df['cube']  # Target variable
+x_train, x_test, y_train, y_test = train_test_split(x, y, test_size=0.2, random_state=42)
+```
+
+Here "x", the _feature matrix_ (input variables), is an array of our features, we get it by cutting the "cube column" from our data set. 
+
+The "y", the _target vector_ (output variable), is the thing we are trying to predict. 
+
+The tset_size=0.2 means that 20% of source data will be dedicated to tests, and 80% to training. 
+
+The random_state=42 tells the program to shuffle all rows to introduce randomness to our source data, which is essential for proper training. The 42 is just a random seed, it can be any integer number, which ensures the results will be the same every time you run the code with the same random_state.
+
+The function returns:
+
+- **x_train**: the training set for the features.  
+- **x_test**: the testing set for the features.  
+- **y_train**: the training set for the target variable.  
+- **y_test**: the testing set for the target variable.
+
 ## Detect a Sphere in Houdini
 Now let's check how good our model is (if it is capable of making correct predictions).
 
