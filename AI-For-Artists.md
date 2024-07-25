@@ -224,7 +224,7 @@ You can change the "object_switch" input to switch between sphere and cube, and 
 You can download the [shpere data file](../blob/master/Eve/lib/hips/shpere_cube/data/train_data_sphere.csv) and [cube data file](../blob/master/Eve/lib/hips/shpere_cube/data/train_data_cube.csv) for reference.
 
 ## Train the Model
-In the [salary prediction](#hello_AI_world!) example we 
+In the [salary prediction](#hello-ai-world) example we 
 
 The next thing we need to understand is what model should we use.
 
