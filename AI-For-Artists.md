@@ -99,7 +99,7 @@ The [Google Colab](https://colab.research.google.com/) offers computational reso
 
 # Logistic Regression: a Sphere or Cube?
 Let's finally try something fun and intelligent, yet easy to implement. 
-[![](https://live.staticflickr.com/65535/53813864728_d418450cc7_o.jpg)](https://live.staticflickr.com/65535/53813864728_d418450cc7_o.jpg)
+[![](https://live.staticflickr.com/65535/53879977842_c88697f49c_o.jpg)](https://live.staticflickr.com/65535/53879977842_c88697f49c_o.jpg)
 
 Imagine, you have 3D models of a sphere and cube. How can we determine **programmatically** if this object is a sphere or cube? 
 
