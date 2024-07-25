@@ -284,7 +284,7 @@ y =  df['cube']  # Target variable
 x_train, x_test, y_train, y_test = train_test_split(x, y, test_size=0.2, random_state=42)
 ```
 
-Here "x", the _feature matrix_ (input variables), is an array of our features, we get it by cutting the "cube column" from our data set. 
+Here "x", the _feature matrix_ (input variables), is a matrix of our feature values. We get it by cutting the "cube column" from our source data set. 
 
 The "y", the _target vector_ (output variable), is the thing we are trying to predict. 
 
@@ -298,6 +298,35 @@ The function returns:
 - **x_test**: the testing set for the features.  
 - **y_train**: the training set for the target variable.  
 - **y_test**: the testing set for the target variable.
+
+Now we can finally train our model:
+```Python
+# Train model
+logmodel = LogisticRegression(max_iter=600000)
+logmodel.fit(x_train, y_train)
+```
+
+Before we export the trained model to a file, we need to get a grasp on the results of training:
+```Python
+# Evaluate model
+y_pred = logmodel.predict(x_test)
+print(classification_report(y_test, y_pred))
+```
+
+[![](https://live.staticflickr.com/65535/53881438754_58c7c68132_o.png)](https://live.staticflickr.com/65535/53881438754_58c7c68132_o.png)
+
+Those "1.0" are fantastic numbers, telling us that the model performance is perfect. Probably we get such beautiful results due to the synthetic nature of data and a very specific use case. There is a lot of information, the core metric is "Accuracy", and the model made 100% correct predictions when evaluated on the test data set.
+
+Time to export the trained model to a file:
+```Python
+# Save model
+model_path = '/content/drive/MyDrive/PROJECTS/sphere_cube/sphere_cube_model.sav'
+pickle.dump(logmodel, open(model_path, 'wb'))
+```
+
+Download the model file from Google Drive to a local drive. Now we are ready to build a prediction program in Houdini. 
+
+The final [Sphere Cube Notebook](../blob/master/Eve/lib/hips/shpere_cube/shperecube.ipynb).
 
 ## Detect a Sphere in Houdini
 Now let's check how good our model is (if it is capable of making correct predictions).
