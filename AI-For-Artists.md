@@ -224,9 +224,7 @@ You can change the "object_switch" input to switch between sphere and cube, and 
 You can download the [shpere data file](../blob/master/Eve/lib/hips/shpere_cube/data/train_data_sphere.csv) and [cube data file](../blob/master/Eve/lib/hips/shpere_cube/data/train_data_cube.csv) for reference.
 
 ## Train the Model
-In the [salary prediction](#hello-ai-world) example we 
-
-The next thing we need to understand is what model should we use.
+In the [salary prediction](#hello-ai-world) example we used the Linear Regression model to predict continuous values. In the case of a sphere and cube, we are dealing with binary data, when we check if something is **True** or **False** (is this a Sphere?), and for such cases the **Logistic Regression** model will work perfectly.
 
 ## Detect a Sphere in Houdini
 Now let's check how good our model is (if it is capable of making correct predictions).
