@@ -368,12 +368,12 @@ As you can see, we detect if the input object is a cube or not. Remember, when w
 
 Change the switch input and see if the prediction is still correct. Try to change sphere and cube parameters (number of rows and columns, scale, rotation, etc) to see how reliable our model is.
 
+In this case, you can classify not only Houdini procedural primitives. For example, create a cube and sphere in Maya, export models to OBJ, load in Houdini with File SOP and see how it is working.
+
 ## Experiment Further
 It was fun, but it is just the starting point. If you were able to replicate the setup and it is working as described, you can start doing your research.
 
 Try to break the model! Find an object parameter value so the program will fail to predict an object correctly, then fix it.
-
-For example, I tried to swap the procedural "Shere" SOP with a geometry created in Maya (create a sphere in Maya with arbitrary parameters, export to OBJ, load in Houdini with a "File" SOP). The model failed to make a correct prediction detecting a sphere as a cube. The first thing I noticed was that a sphere model from Maya was 10 times bigger than a Houdini sphere. Once I reduced the scale of imported geometry the predictions became correct. If the model fails when the scale is off, maybe we need to introduce a scale as a feature when we create data for the model?
 
 Introduce new features, remove existing ones, and see how they affect prediction.
 
