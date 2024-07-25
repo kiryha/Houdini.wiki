@@ -325,15 +325,55 @@ pickle.dump(logmodel, open(model_path, 'wb'))
 
 Download the model file from Google Drive to a local drive. Now we are ready to build a prediction program in Houdini. 
 
-The final [Sphere Cube Notebook](../blob/master/Eve/lib/hips/shpere_cube/shperecube.ipynb).
+The final [Sphere Cube Notebook](../blob/master/Eve/lib/hips/shpere_cube/shpere_cube.ipynb).
 
 ## Detect a Sphere in Houdini
 Now let's check how good our model is (if it is capable of making correct predictions).
 
+The setup would be extremely simple, create SOPs of sphere and cube, connect them to a switch, and put Python SOP after. 
+
+The Python program should be able to determine what node is connected to the input. To make it work we need to read information about the input object in the same way as we did when generating data for training (the number of features and their names needs to be equal). Then we feed this data to our trained model (logmodel.predict(data_frame)) and get a prediction (True or False) that we can print:
+
+```Pyhon
+import hou
+import pickle
+import pandas as pd
+
+# Load model
+model_path = '$JOB/scenes/data/sphere_cube_model.sav'
+logmodel = pickle.load(open(model_path, 'rb'))
+
+# Get test object data
+current_node = hou.pwd()
+geo = current_node.geometry()
+test_primitive = geo.prims()[0]
+
+# Get data for current object
+data = []  
+data.append({
+    "points": len(geo.points()),
+    "faces": len(geo.prims())})
+                       
+data_frame = pd.DataFrame(data)
+
+# Determine if it's a Cube
+prediction = logmodel.predict(data_frame)[0]
+
+print(f">> This is a Cube: {prediction}")
+```
+
+[![](https://live.staticflickr.com/65535/53881688075_fb408be0f5_o.png)](https://live.staticflickr.com/65535/53881688075_fb408be0f5_o.png)
+
+As you can see, we detect if the input object is a cube or not. Remember, when we trained our model we defined a cube as the target variable (y =  df['cube']).
+
+Change the switch input and see if the prediction is still correct. Try to change sphere and cube parameters (number of rows and columns, scale, rotation, etc) to see how reliable our model is.
+
 ## Experiment Further
 It was fun, but it is just the starting point. If you were able to replicate the setup and it is working as described, you can start doing your research.
 
-For example, I tried to swap the procedural "Shere" SOP with a geometry created in Maya (create a sphere in Maya with arbitrary parameters, export to OBJ, load in Houdini with a "File" SOP). The model failed to create a correct prediction detecting a sphere as a cube. The first thing I noticed was that a sphere model from Maya was 10 times bigger than a Houdini sphere. Once I reduced the scale of imported geometry the predictions became correct. If the model fails when the scale is off, maybe we need to introduce a scale as a feature when we create data for the model?
+Try to break the model! Find an object parameter value so the program will fail to predict an object correctly, then fix it.
+
+For example, I tried to swap the procedural "Shere" SOP with a geometry created in Maya (create a sphere in Maya with arbitrary parameters, export to OBJ, load in Houdini with a "File" SOP). The model failed to make a correct prediction detecting a sphere as a cube. The first thing I noticed was that a sphere model from Maya was 10 times bigger than a Houdini sphere. Once I reduced the scale of imported geometry the predictions became correct. If the model fails when the scale is off, maybe we need to introduce a scale as a feature when we create data for the model?
 
 Introduce new features, remove existing ones, and see how they affect prediction.
 
