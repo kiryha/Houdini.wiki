@@ -48,10 +48,16 @@ Imagine, you have 3D models of a sphere and cube. How can we determine **program
 
 By programmatically I mean that you should have a piece of code that will accept information about the object as input and produce an output, the object **classification decision**: "This object is a Shpere!"
 
-For humans, it is an easy task, you just show the Houdini viewport with an object to someone, ask what shape they see and you will get an answer. With a computer, it's a bit more tricky...
+For humans, it is an easy task, you just show the Houdini viewport with an object to someone, ask what shape they see and you will get an answer. With a computer, it's a bit more tricky.
 
-The big picture for our task will look like this:
+I will overview what we will do at a high level for the context and better understanding. Then we dive into details: thought process and implementation.
 
+Here is a big picture of the Machine Learning pipeline: 
+- Obtain or generate the data,  
+- Teach the model with this data,  
+- Utilize the model to make predictions. 
+
+For our object classification problem, those will be a major steps:
 [![](https://live.staticflickr.com/65535/53878470648_1016e673bc_o.png)](https://live.staticflickr.com/65535/53878470648_1016e673bc_o.png)
 
 ## Describe Geometry Shape
