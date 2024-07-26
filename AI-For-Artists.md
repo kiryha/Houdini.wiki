@@ -321,11 +321,15 @@ Change the switch input and see if the prediction is still correct.
 In this case, you can classify not only Houdini procedural primitives. For example, create a cube and sphere in Maya, export models to OBJ, load in Houdini with File SOP and see how it is working.
 
 ## Experiment Further
-It was fun, but it is just the starting point. If you were able to replicate the setup and it is working as described, you can start doing your research.
+If you were able to replicate the setup and it is working as described, you can start doing your research and experiments.
 
-**Try to break the model!** 
+This article is the final result of my exploration. I started by replicating another Logistic Regression tutorial and found some flaws in the concept. Then I came up with my idea of a relevant task for the Logistic Regression presented here. Initially, I trained the model with several extra features (curvature, scale, surface area, and volume) but then I decided to shrink it as much as it possible. Turned out, the number of points in conjunctions with number of faces allows to train very reliable model.
 
-Change sphere and cube parameters (number of rows and columns, scale, rotation, etc). Find an object parameter value so the program will fail to predict correctly, then try to fix the model by introducing new features.
+**Try to break the model and then fix it!** 
+
+Change sphere or cube parameters (number of rows and columns, scale, rotation, etc). Find an object parameter value so the program will fail to predict correctly, then try to fix the model (by introducing new features, for example).
+
+I did not have any luck with this unless I tried to check other primitives, the Dodecahedron (Platonic Solids SOP) was detected as a cube! Can you fix this?
 
 # References
 [Introduction to Machine Learning](https://www.rebelway.net/introduction-to-machine-learning)  
