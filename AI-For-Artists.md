@@ -303,6 +303,8 @@ I did not have any luck with this unless I tried to check other primitives, the 
 
 Try to lower the amount of data samples, currently, we have 250 copies of cube and sphere, will be 100 copies enough? Maybe 50 (I tried, it still working which is suspicious)? What about 10? 
 
+What if you train the model with the cube and torus data instead of a sphere?
+
 # Environment Setup
 [![](https://live.staticflickr.com/65535/53883020299_6d8441d05c_o.jpg)](https://live.staticflickr.com/65535/53883020299_6d8441d05c_o.jpg)
 
