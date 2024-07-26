@@ -11,7 +11,7 @@
   - [Python snippets](python-snippets)
   - [VEX for Artists](vex-for-artists)
   - [VEX snippets](vex-snippets)
-  - [Python Geometry Creation](pixar-usd-python-api)
+  - [USD for Artists](pixar-usd-python-api)
   - [Procedural City R&D](procedural-city)
   - [Solaris](solaris)
   - [HIP Examples](examples)
