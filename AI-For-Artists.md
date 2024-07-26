@@ -48,9 +48,11 @@ Check which version is in Collab:
 ```Python
 import sklearn
 print(sklearn.__version__)
+>> 1.3.2
 ```
 
 Install the proper version in your OS: `pip install scikit-learn==1.3.2`
+
 [![](https://live.staticflickr.com/65535/53883639313_d24043e31d_o.png)](https://live.staticflickr.com/65535/53883639313_d24043e31d_o.png)
 
 # Logistic Regression: a Sphere or Cube?
