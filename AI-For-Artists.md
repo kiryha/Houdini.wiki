@@ -14,6 +14,13 @@ Let's try something fun, intelligent, and easy to implement.
 
 Before diving into the magic of teaching the computer, we need to install and utilize several extra things.
 
+## Google Colab
+You can run Python programs on your computer, for this tutorial it would not make any difference since we will deal with tiny data sets.
+
+However, in more realistic scenarios, the computational resources might become a bottleneck very fast. We will learn another new thing here! It is a common workflow to perform Machine learning computations on the cloud, **Google Colab** or **Jupiter Notebook** are essential tools in this field. 
+
+The [Google Colab](https://colab.research.google.com/) is easy to access and use, it offers computational resources for free (to some extent), and you have all the necessary libraries installed in the Colab environment.
+
 ## Python 
 Install Python. Why do we need Python in the OS if we have Python in Houdini? Well, we will need some Python libraries, that are not included in the Python shipped with Houdini, and getting those is much easier with Python installed in your system.
 
@@ -34,12 +41,17 @@ Now you need to tell Houdini Python where to search for Pandas (or any other ext
 PYTHONPATH = "C:/Users/<user name>/AppData/Local/Programs/Python/Python310/Lib/site-packages;$PYTHONPATH"
 ```
 
-## Google Colab
-You can run Python programs on your computer, for this tutorial it would not make any difference since we will deal with tiny data sets.
+## Sklearn
+We will train the model with the **sklearn** module in Colab, but to unpack this model in Houdini you will need this library installed locally as well.
+Check which version is in Collab:
 
-However, in more realistic scenarios, the computational resources might become a bottleneck very fast. We will learn another new thing here! It is a common workflow to perform Machine learning computations on the cloud, **Google Colab** or **Jupiter Notebook** are essential tools in this field. 
+```Python
+import sklearn
+print(sklearn.__version__)
+```
 
-The [Google Colab](https://colab.research.google.com/) is easy to access and use, it offers computational resources for free (to some extent), and you have all the necessary libraries installed in the Colab environment.
+Install the proper version in your OS: `pip install scikit-learn==1.3.2`
+[![](https://live.staticflickr.com/65535/53883639313_d24043e31d_o.png)](https://live.staticflickr.com/65535/53883639313_d24043e31d_o.png)
 
 # Logistic Regression: a Sphere or Cube?
 [![](https://live.staticflickr.com/65535/53879977842_c88697f49c_o.jpg)](https://live.staticflickr.com/65535/53879977842_c88697f49c_o.jpg)
