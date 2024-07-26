@@ -9,52 +9,6 @@ When I learn new things, the most exciting and challenging part is finding a goo
 
 Let's try something fun, intelligent, and easy to implement.
 
-# Environment Setup
-[![](https://live.staticflickr.com/65535/53883020299_6d8441d05c_o.jpg)](https://live.staticflickr.com/65535/53883020299_6d8441d05c_o.jpg)
-
-Before diving into the magic of teaching the computer, we need to install and utilize several extra things.
-
-## Google Colab
-You can run Python programs on your computer, for this tutorial it would not make any difference since we will deal with tiny data sets.
-
-However, in more realistic scenarios, the computational resources might become a bottleneck very fast. We will learn another new thing here! It is a common workflow to perform Machine learning computations on the cloud, **Google Colab** or **Jupiter Notebook** are essential tools in this field. 
-
-The [Google Colab](https://colab.research.google.com/) is easy to access and use, it offers computational resources for free (to some extent), and you have all the necessary libraries installed in the Colab environment.
-
-## Python 
-Install Python. Why do we need Python in the OS if we have Python in Houdini? Well, we will need some Python libraries, that are not included in the Python shipped with Houdini, and getting those is much easier with Python installed in your system.
-
-To avoid issues, your major and minor Python versions in Houdini and OS should match. If you open the "Python Shell" tab in Houdini it will tell you the version of Python there. [Download](https://www.python.org/downloads) and install the proper minor version of Python 3 for your OS.
-
-Once installed, Python will be here:  
-`C:/Users/<user name>/AppData/Local/Programs/Python/Python310`
-
-## Pandas
-This tutorial will utilize [Pandas](https://pandas.pydata.org/docs/getting_started/index.html), a very efficient library for analyzing, cleaning, exploring, and manipulating data.
-
-Run Command Prompt and type `pip install pandas`, if you have Python installed properly you should get Pandas in your system here:  
-`C:/Users/<user name>/AppData/Local/Programs/Python/Python310/Lib/site-packages/pandas`
-
-Now you need to tell Houdini Python where to search for Pandas (or any other extra library). Add this to your `houdini.env` file:
-
-```c++
-PYTHONPATH = "C:/Users/<user name>/AppData/Local/Programs/Python/Python310/Lib/site-packages;$PYTHONPATH"
-```
-
-## Sklearn
-We will train the model with the **sklearn** module in Colab, but to unpack this model in Houdini you will need this library installed locally as well.
-Check which version is in Collab:
-
-```Python
-import sklearn
-print(sklearn.__version__)
->> 1.3.2
-```
-
-Install the proper version in your OS: `pip install scikit-learn==1.3.2`
-
-[![](https://live.staticflickr.com/65535/53883639313_d24043e31d_o.png)](https://live.staticflickr.com/65535/53883639313_d24043e31d_o.png)
-
 # Logistic Regression: a Sphere or Cube?
 [![](https://live.staticflickr.com/65535/53879977842_c88697f49c_o.jpg)](https://live.staticflickr.com/65535/53879977842_c88697f49c_o.jpg)
 
@@ -346,6 +300,52 @@ Change sphere or cube parameters (number of rows and columns, scale, rotation, e
 I did not have any luck with this unless I tried to check other primitives, the Dodecahedron (Platonic Solids SOP) was detected as a cube! Can you fix this?
 
 Try to lower the amount of data samples, currently, we have 250 copies of cube and sphere, will be 100 copies enough? Maybe 50 (I tried, it still working which is suspicious)? What about 10? 
+
+# Environment Setup
+[![](https://live.staticflickr.com/65535/53883020299_6d8441d05c_o.jpg)](https://live.staticflickr.com/65535/53883020299_6d8441d05c_o.jpg)
+
+Before diving into the magic of teaching the computer, we need to install and utilize several extra things.
+
+## Google Colab
+You can run Python programs on your computer, for this tutorial it would not make any difference since we will deal with tiny data sets.
+
+However, in more realistic scenarios, the computational resources might become a bottleneck very fast. We will learn another new thing here! It is a common workflow to perform Machine learning computations on the cloud, **Google Colab** or **Jupiter Notebook** are essential tools in this field. 
+
+The [Google Colab](https://colab.research.google.com/) is easy to access and use, it offers computational resources for free (to some extent), and you have all the necessary libraries installed in the Colab environment.
+
+## Python 
+Install Python. Why do we need Python in the OS if we have Python in Houdini? Well, we will need some Python libraries, that are not included in the Python shipped with Houdini, and getting those is much easier with Python installed in your system.
+
+To avoid issues, your major and minor Python versions in Houdini and OS should match. If you open the "Python Shell" tab in Houdini it will tell you the version of Python there. [Download](https://www.python.org/downloads) and install the proper minor version of Python 3 for your OS.
+
+Once installed, Python will be here:  
+`C:/Users/<user name>/AppData/Local/Programs/Python/Python310`
+
+## Pandas
+This tutorial will utilize [Pandas](https://pandas.pydata.org/docs/getting_started/index.html), a very efficient library for analyzing, cleaning, exploring, and manipulating data.
+
+Run Command Prompt and type `pip install pandas`, if you have Python installed properly you should get Pandas in your system here:  
+`C:/Users/<user name>/AppData/Local/Programs/Python/Python310/Lib/site-packages/pandas`
+
+Now you need to tell Houdini Python where to search for Pandas (or any other extra library). Add this to your `houdini.env` file:
+
+```c++
+PYTHONPATH = "C:/Users/<user name>/AppData/Local/Programs/Python/Python310/Lib/site-packages;$PYTHONPATH"
+```
+
+## Sklearn
+We will train the model with the **sklearn** module in Colab, but to unpack this model in Houdini you will need this library installed locally as well.
+Check which version is in Collab:
+
+```Python
+import sklearn
+print(sklearn.__version__)
+>> 1.3.2
+```
+
+Install the proper version in your OS: `pip install scikit-learn==1.3.2`
+
+[![](https://live.staticflickr.com/65535/53883639313_d24043e31d_o.png)](https://live.staticflickr.com/65535/53883639313_d24043e31d_o.png)
 
 # References
 [Introduction to Machine Learning](https://www.rebelway.net/introduction-to-machine-learning)  
