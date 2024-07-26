@@ -7,9 +7,7 @@ I am learning Machine Learning (a subset of AI), and my focus is the implementat
 
 When I learn new things, the most exciting and challenging part is finding a good application example to play with. Something simple enough to understand, replicate, and modify to get the first grasp, yet applicable and relevant to your area of interest. When you learn Python, it is much more thrilling to affect your Houdini scenes, rather than building a shopping list application.
 
-So let's take our first steps in this field together.
-
-
+Let's try something fun and intelligent, yet easy to implement.
 
 # Environment Setup
 Before diving into the magic of teaching the computer, we need to install and utilize several extra things in addition to the Python you have in Houdini.
@@ -49,7 +47,7 @@ The [Google Colab](https://colab.research.google.com/) offers computational reso
 # Logistic Regression: a Sphere or Cube?
 [![](https://live.staticflickr.com/65535/53879977842_c88697f49c_o.jpg)](https://live.staticflickr.com/65535/53879977842_c88697f49c_o.jpg)
 
-Let's finally try something fun and intelligent, yet easy to implement. Imagine, you have 3D models of a sphere and cube. How can we determine **programmatically** if this object is a sphere or cube? 
+Imagine, you have 3D models of a sphere and cube. How can we determine **programmatically** if this object is a sphere or cube? 
 
 By programmatically I mean that you should have a piece of code that will accept information about the object as input and produce an output, the object **classification decision**: "This object is a Shpere!"
 
