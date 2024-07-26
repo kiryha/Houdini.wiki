@@ -13,8 +13,7 @@ Attempt to make first steps with Houdini, Programming or Math? In addition to `E
 The best places to start with VEX and Python in Houdini:
 - [VEX for artists](vex-for-artists) 
 - [Python for artists](python-for-artists)
-- [Geometry and USD](pixar-usd-python-api)
-
+- [USD for Artists](pixar-usd-python-api)  
 
 There are some more fun stuff:  
 [Python for artists](python-for-artists) | [Python snippets](python-snippets) — Applyed Python in Houdini  
