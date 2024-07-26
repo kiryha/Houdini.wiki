@@ -7,20 +7,18 @@ I am learning Machine Learning (a subset of AI), and my focus is the implementat
 
 When I learn new things, the most exciting and challenging part is finding a good application example to play with. Something simple enough to understand, replicate, and modify to get the first grasp, yet applicable and relevant to your area of interest. When you learn Python, it is much more thrilling to affect your Houdini scenes, rather than building a shopping list application.
 
-Let's try something fun and intelligent, yet easy to implement.
+Let's try something fun, intelligent, and easy to implement.
 
 # Environment Setup
-Before diving into the magic of teaching the computer, we need to install and utilize several extra things in addition to the Python you have in Houdini.
-
-I am using **Houdini 20**, but it should also work in other versions. I have **Windows**, so the instructions provided for this OS. You will have to figure out how to deal with other systems by yourself, but it should not be that difficult. 
+Before diving into the magic of teaching the computer, we need to install and utilize several extra things.
 
 ## Python 
-To avoid issues, your major and minor Python versions in Houdini and OS should match. If you open the "Python Shell" tab in Houdini it will tell you the version of Python there. Download and install the proper minor version of Python 3 on your OS.
+Install Python. Why do we need Python in the OS if we have Python in Houdini? Well, we will need some Python libraries, that are not included in the Python shipped with Houdini, and getting those is much easier with Python installed in your system.
+
+To avoid issues, your major and minor Python versions in Houdini and OS should match. If you open the "Python Shell" tab in Houdini it will tell you the version of Python there. [Download](https://www.python.org/downloads) and install the proper minor version of Python 3 for your OS.
 
 Once installed, Python will be here:  
 `C:/Users/<user name>/AppData/Local/Programs/Python/Python310`
-
-Why do we need Python in the OS if we have Python in Houdini? Well, we will need some Python libraries, that are not included in the default Python shipped with Houdini, and getting those is much easier with OS Python.
 
 ## Pandas
 This tutorial will utilize [Pandas](https://pandas.pydata.org/docs/getting_started/index.html), a very efficient library for analyzing, cleaning, exploring, and manipulating data.
@@ -28,21 +26,18 @@ This tutorial will utilize [Pandas](https://pandas.pydata.org/docs/getting_start
 Run Command Prompt and type `pip install pandas`, if you have Python installed properly you should get Pandas in your system here:  
 `C:/Users/<user name>/AppData/Local/Programs/Python/Python310/Lib/site-packages/pandas`
 
-Now you need to tell Houdini Python where to search for Pandas. You can do it in two ways, set a path in each Python script:
-```Python
-import sys
-sys.path.append("C:/Users/<user name>/AppData/Local/Programs/Python/Python310/Lib/site-packages")
-```
+Now you need to tell Houdini Python where to search for Pandas (or any other extra library). Add this to your `houdini.env` file:
 
-Or you can set this path globally in the houdini.env file (which is better for our case):
 ```c++
-PYTHONPATH = "C:/Users/kko8/AppData/Local/Programs/Python/Python310/Lib/site-packages;$PYTHONPATH"
+PYTHONPATH = "C:/Users/<user name>/AppData/Local/Programs/Python/Python310/Lib/site-packages;$PYTHONPATH"
 ```
 
 ## Google Colab
-You can run Python programs on your local computer however with a huge amount of data you will want to speed up things a bit. It is a common workflow to perform Machine learning computations on the cloud, here we will do the same. 
+You can run Python programs on your computer, for this tutorial it would not make any difference since we will deal with tiny data sets.
 
-The [Google Colab](https://colab.research.google.com/) offers computational resources for free (to some extent). Another good thing is that you have all the necessary libraries installed in the Colab environment.
+However, in more realistic scenarios, the computational resources might become a bottleneck very fast. We will learn another new thing here! It is a common workflow to perform Machine learning computations on the cloud, **Google Colab** or **Jupiter Notebook** are essential tools in this field. 
+
+The [Google Colab](https://colab.research.google.com/) is easy to access and use, it offers computational resources for free (to some extent), and you have all the necessary libraries installed in the Colab environment.
 
 # Logistic Regression: a Sphere or Cube?
 [![](https://live.staticflickr.com/65535/53879977842_c88697f49c_o.jpg)](https://live.staticflickr.com/65535/53879977842_c88697f49c_o.jpg)
