@@ -44,6 +44,8 @@ Intuitively we can feel that the scale of an object does not tell us anything ab
 Let's create a Houdini scene to produce the data.
 
 ## Generate Syntetic Data
+Before putting our hands on the coding we need to [make some preparations](#environment-setup). This section should come first, but I move it to the end for better storytelling. 
+
 You can [download the final Houdini scene](../blob/master/Eve/lib/hips/shpere_cube/sphere_cube.hiplc), there is no sense in replicating it by yourself. I'll just explain the basic steps of developing the solution, so you can get a grasp on the thought process. 
 
 We will use the "Sphere" and "Box" SOP nodes to create geometry, read relevant properties that can describe geometry shapes from those nodes, and save this data to an Excel table. In the end, we will create a program (the "Python" SOP node) and connect "Sphere" or "Cube" SOPs as input to this node. The program will tell us, what node is connected, a sphere or cube, hence we will detect an object shape programmatically.
@@ -142,7 +144,7 @@ You can change the "object_switch" input to switch between sphere and cube, and 
 You can download the [shpere data file](../blob/master/Eve/lib/hips/shpere_cube/data/train_data_sphere.csv) and [cube data file](../blob/master/Eve/lib/hips/shpere_cube/data/train_data_cube.csv) for reference.
 
 ## Train the Model
-In the [salary prediction](#hello-ai-world) example we used the Linear Regression model to predict continuous values. In the case of a sphere and cube, we are dealing with binary data, when we check if something is **True** or **False** (is this a Sphere?), and for such cases the **Logistic Regression** model will work perfectly.
+In the case of distinguishing between a sphere and a cube, we are dealing with binary data. E.g. we check if something is **True** or **False** (is this a Sphere?), and for such cases the **Logistic Regression** model will work perfectly.
 
 The Logistic Regression model will tell us **the probability of the input object being a Sphere** depending on the number of points and the number of faces this object has. In other terms, the Logistic Regression model allows us to make an **object classification** decision, e.g. how we classify an input object, as a sphere or cube. This object is predicted as a sphere by a number of points and faces.
 
