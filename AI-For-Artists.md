@@ -10,6 +10,8 @@ When I learn new things, the most exciting and challenging part is finding a goo
 Let's try something fun, intelligent, and easy to implement.
 
 # Environment Setup
+[![](https://live.staticflickr.com/65535/53883020299_6d8441d05c_o.jpg)](https://live.staticflickr.com/65535/53883020299_6d8441d05c_o.jpg)
+
 Before diving into the magic of teaching the computer, we need to install and utilize several extra things.
 
 ## Python 
