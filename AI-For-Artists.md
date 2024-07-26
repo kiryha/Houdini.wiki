@@ -57,7 +57,7 @@ Here is a big picture of the Machine Learning pipeline:
 - Teach the model with this data,  
 - Utilize the model to make predictions. 
 
-For our object classification problem, those will be a major steps:
+For our object classification problem, those will be major steps:
 [![](https://live.staticflickr.com/65535/53878470648_1016e673bc_o.png)](https://live.staticflickr.com/65535/53878470648_1016e673bc_o.png)
 
 ## Describe Geometry Shape
