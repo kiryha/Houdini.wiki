@@ -23,7 +23,7 @@ I will overview what we will do at a high level for the context and better under
 Here is a big picture of the Machine Learning pipeline: 
 - Obtain or generate the data,  
 - Teach the model with this data,  
-- Utilize the model to make predictions. 
+- Utilize the model to make predictions with **new data**. 
 
 For our object classification problem, those will be major steps:
 [![](https://live.staticflickr.com/65535/53878470648_1016e673bc_o.png)](https://live.staticflickr.com/65535/53878470648_1016e673bc_o.png)
