@@ -14,6 +14,7 @@ The best places to start with VEX and Python in Houdini:
 - [VEX for artists](vex-for-artists) 
 - [Python for artists](python-for-artists)
 - [USD for Artists](pixar-usd-python-api)  
+- [AI for Artists](ai-for-artists)  
 
 There are some more fun stuff:  
 [Python for artists](python-for-artists) | [Python snippets](python-snippets) — Applyed Python in Houdini  
