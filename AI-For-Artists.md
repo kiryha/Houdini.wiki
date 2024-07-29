@@ -29,30 +29,32 @@ For our object classification problem, those will be major steps:
 [![](https://live.staticflickr.com/65535/53878470648_1016e673bc_o.png)](https://live.staticflickr.com/65535/53878470648_1016e673bc_o.png)
 
 ## Describe Geometry Shape
-The first thing you need to solve is how would you even "show" an object to a computer, e.g. what will be the input for our program?
+The first thing you need to solve is **how would you even "show" an object to a computer**, e.g. what will be the input for our program?
 
 My first obvious suggestion would be to provide an image of an object (a screenshot of a viewport, or a more fancy Karma visualization). We all know that it will work, we would need to train a model by showing it millions of variations of a sphere picture so it can learn to detect a sphere that it has never seen before. And Houdini is the ideal tool for that, we can procedurally generate any number of different spheres to feed the model. However, there is another way that is easier to implement.
 
-Having a sphere in Houdini means that in addition to the ability to render a sphere's image, we also have access to miscellaneous sphere parameters such as position, scale, number of points, world position of each point, etc. Those _features_ of an object can be good data for training the model.
+Having a sphere in Houdini means that in addition to the ability to render a sphere, we also have access to miscellaneous sphere parameters such as position, scale, number of points, world position of each point, etc. Those _features_ of an object can be good data for training the model.
 
-Now we need to figure out what are the good features to describe an object's shape so the computer can determine the differences and make a correct decision.
+Now we need to figure out the **good features to describe an object's shape** so the computer can determine the differences and make a correct decision.
 
-Let's say we consider an object **scale** as a feature. We can create a million spheres and a million cubes with a random scale, and record this data in a table, so we will have 2 million rows (one for each sphere or cube instance) and one column "scale" with a float value of each object size. This table we can easily supply as input to a proper ML model. Is **scale** a good parameter that can characterize an object's shape? Is scale a descriptive property of topology? Can algorithms find some patterns in different object's scale values and link those values to shape? 
+Let's say we consider an object **scale** as a feature. We can create a million spheres and a million cubes with a random scale, and record this data in a table, so we will have 2 million rows (one for each sphere or cube instance) and one column "scale" with a float value of each object size. We can easily supply this table as input to a proper ML model. Is **scale** a good parameter that can characterize an object's shape? Is scale a descriptive property of topology? Can algorithms find some patterns in different object's scale values and link those values to shape? 
 
-Intuitively we can feel that the scale of an object does not tell us anything about its shape. So we need to come up with good features, relevant to the object's shape, generate many variations of shape, and record those variations to a table to feed the model.
+Intuitively we can feel that the **scale of an object does not tell us anything about its shape**. So we need to come up with good features, relevant to the object's shape, generate many variations of shape, and record those variations to a table to feed the model.
 
 Let's create a Houdini scene to produce the data.
 
 ## Generate Syntetic Data
 Before putting our hands on the coding we need to [make some preparations](#environment-setup). This section should come first, but I move it to the end for better storytelling. 
 
-You can [download the final Houdini scene](../blob/master/Eve/lib/hips/shpere_cube/sphere_cube.hiplc), there is no sense in replicating it by yourself. I'll just explain the basic steps of developing the solution, so you can get a grasp on the thought process. 
+You can [download the final Houdini scene](../blob/master/Eve/lib/hips/shpere_cube/sphere_cube_001.hiplc) and I'll explain the basic steps of developing the solution, so you can get a grasp on the thought process. 
 
 We will use the "Sphere" and "Box" SOP nodes to create geometry, read relevant properties that can describe geometry shapes from those nodes, and save this data to an Excel table. In the end, we will create a program (the "Python" SOP node) and connect "Sphere" or "Cube" SOPs as input to this node. The program will tell us, what node is connected, a sphere or cube, hence we will detect an object shape programmatically.
 
-We need a lot of data, in our case we need many different variations of spheres and cubes. Different how? Well, the easiest thing we can control is a number of rows and columns. 
+We need a lot of data, in our case **we need many different variations of spheres and cubes**. Different how? Well, this is the core aspect of Machine Learning, to understand what characteristics (features) will work best for our task. We thought about object scale and realized that it does not describe the 3d model topology at all, so we need something more relevant. We can start varying the the easiest thing we can control in 3d primitive: a number of rows and columns. 
 
 Create a "For-Each Number" loop and put a "Sphere" SOP inside, set the "Iterations" parameter as 250 to create 250 copies of a sphere. You will get an object containing 250 equal spheres as an output of the loop. 
+
+Why 250? It is just a value I thought would be sufficient to start meaningful training, but not too high to lose performance in Houdini. The ML algorithms prefer as much data as you can get, usually, we talking about **millions of data points**. I was not sure if my laptop would handle this amount, so I decided to start with 250 objects and see what happened.
 
 Now we need a program that will record the necessary features of those 250 spheres to the Excel table. Create a "Python" SOP after the loop. In this Python program, we will walk through each primitive of input geometry and record feature values to a CSV file:
 
@@ -76,7 +78,7 @@ data_frame = pd.DataFrame(data)
 data_frame.to_csv(csv_path)
 ```
 
-Here we used Pandas to store the feature data because we will use Pandas to read the data to train the model later, in the "Train the Model" step.
+Here we used Pandas to store the feature data. We can record the necessary data with the default "CSV" library and using Pandas might seem excessive but it will make more sense when we come to the next steps, training and using the model for predictions.
 
 [![](https://live.staticflickr.com/65535/53878511401_493f3ef8fd_o.png)](https://live.staticflickr.com/65535/53878511401_493f3ef8fd_o.png)
 
@@ -92,6 +94,8 @@ value = random.randint(3, 120)
 
 return value
 ```
+
+You can write an expression for any parameter by clicking it and pressing Ctr + E. The Parameter Expression window will rise, just switch from default "Hscript Expression" to "Python Expression", write the code, and press "Accept".
 
 At this point, we can see two major things. First, **we need our feature values stored as primitive attributes** so we can read them from primitives and store them in a dictionary.
 
@@ -124,7 +128,9 @@ data_frame.to_csv(csv_path)
 
 To make it work we need to store the For_Each loop "Iteration" number as an "object_index" primitive attribute.
 
-At this point, we have a backbone for data generation. We need to add a cube to the setup and record another file with the cube data. Later, when we train the model, we will join those two files into one data set.
+At this point, we have a **backbone for data generation**. We utilize Houdini to create a **synthetic data set** that represents the topology of two 3D objects, a sphere, and a cube. The term synthetic means that the data for ML training was created procedurally (programmatically), otherwise we would have to download 250 spheres and 250 cube models somewhere (making sure that all are different) and individually record parameters for each object.
+
+We also would need to add a cube to the setup and record another file with the cube's data. Later, when we train the model, we will join those two files into one **sphere-cube** data set.
 
 Now we need to figure out the most exciting thing, the _**features**_. What information we will use as a core characteristic of geometry shape?
 
