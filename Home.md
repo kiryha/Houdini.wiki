@@ -16,12 +16,7 @@ The best places to start with VEX and Python in Houdini:
 - [USD for Artists](pixar-usd-python-api)  
 - [AI for Artists](ai-for-artists)  
 
-There are some more fun stuff:  
-[Python for artists](python-for-artists) | [Python snippets](python-snippets) — Applyed Python in Houdini  
-[VEX for artists](vex-for-artists) | [VEX snippets](vex-snippets) — Applyed VEX  
-[HIP Examples](examples) — Small solutions as a HIP files  
-
 ## Try Eve
-Interested in trying Eve? Go to the [Eve Tutorials](pipeline-tutorials) section, and install and create your first project!
+Would you be interested in trying Eve? Go to the [Eve Tutorials](pipeline-tutorials) section, and install and create your first project!
 
-To get deeper take a look at [Eve Codex](codex) — full pipeline documentation.
+To get deeper, look at [Eve Codex](codex) — full pipeline documentation.
