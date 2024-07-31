@@ -4,7 +4,6 @@
   - [Tools](tools)
   - [Tutorials](pipeline-tutorials)
 * Learn
-  - [Houdini basics](houdini-basics)
   - [Programming basics](Programming-basics)
   - [Python for artists](python-for-artists)
   - [Python snippets](python-snippets)
