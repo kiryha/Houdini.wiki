@@ -6,7 +6,6 @@
 * Learn
   - [Houdini basics](houdini-basics)
   - [Programming basics](Programming-basics)
-  - [Math basics](Math-basics)
   - [Python for artists](python-for-artists)
   - [Python snippets](python-snippets)
   - [VEX for Artists](vex-for-artists)
