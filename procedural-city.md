@@ -4,18 +4,27 @@ This project aims to design and implement procedural workflow for city modeling.
 [![](https://live.staticflickr.com/65535/53450353109_45c1538e07_o.png)](https://live.staticflickr.com/65535/53450353109_45c1538e07_o.png)
 
 # Workflow
+## Facades
+We split the building into facades. A **facade is** a part of a building between two corners.
 
-### BDF file
-Building Definition File (JSON) contains building style and assembly data:
+## Shape Grammar
+We split the facade into levels (floors). Each level design is defined by shape grammar stored in a "**BDF**" JSON file.  
+
+BDF stands for **Building Definition File** and contains building style and assembly data:
 
 ```json
 {
-"Levels": 
+"levels": 
     "0": {
         "LevelIndex": 0,
         "LevelHeight": 3.2,
         "LevelRule0": ["C|(A)|C", "C|(B)|(C-D)*|(B)|C"]
+    },
+"modules": {
+    "A": {
+        "width": 2.4
     }
+  }
 }
 
 ```
