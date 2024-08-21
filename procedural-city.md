@@ -4,8 +4,14 @@ This project aims to design and implement procedural workflow for city modeling.
 [![](https://live.staticflickr.com/65535/53450353109_45c1538e07_o.png)](https://live.staticflickr.com/65535/53450353109_45c1538e07_o.png)
 
 # Workflow
+## Building profile.
+The  Building Profile is a starting point for building creation that defines building shape. If we extrude the Building Profile on a certain distance (building height) we get the building "**Mass Model**".
+
+Building Profile example:
+[![](https://live.staticflickr.com/65535/53939127000_051f6014df_o.jpg)](https://live.staticflickr.com/65535/53939127000_051f6014df_o.jpg)
+
 ## Facades
-We split the building into facades. A **facade is** a part of a building between two corners.
+We split the building mass model into facades. A **facade is** a part of a building between two corners. In Houdini, we split Building Profile into primitives (see Building Profile example image above) and each primitive will be a facade. In this case, we have 4 primitives: 0, 1, 2, 3.
 
 ## Shape Grammar
 We split the facade into levels (floors). Each level design is defined by shape grammar stored in a "**BDF**" JSON file.  
