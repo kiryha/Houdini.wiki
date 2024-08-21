@@ -11,7 +11,9 @@ Building Profile example:
 [![](https://live.staticflickr.com/65535/53939127000_051f6014df_o.jpg)](https://live.staticflickr.com/65535/53939127000_051f6014df_o.jpg)
 
 ## Facades
-We split the building mass model into facades. A **facade is** a part of a building between two corners. In Houdini, we split Building Profile into primitives (see Building Profile example image above) and each primitive will be a facade. In this case, we have 4 primitives: 0, 1, 2, 3.
+We split the building mass model into facades. A **facade is** a part of a building between two corners. 
+
+In Houdini, we split Building Profile into primitives (see Building Profile example image above that has 4 primitives: 0, 1, 2, 3) and each primitive will be a facade base. Extruding the facade base will give us a facade.
 
 ## Shape Grammar
 We split the facade into levels (floors). Each level design is defined by shape grammar stored in a "**BDF**" JSON file.  
