@@ -16,7 +16,7 @@ We split the building mass model into facades. A **facade is** a part of a build
 In Houdini, we split Building Profile into primitives (see Building Profile example image above that has 4 primitives: 0, 1, 2, 3) and each primitive will be a facade base. Extruding the facade base will give us a facade.
 
 ## Shape Grammar
-We split the facade into levels (floors). Each level design is defined by shape grammar stored in a "**BDF**" JSON file.  
+We split the facade into levels. Each level design is defined by shape grammar stored in a "**BDF**" JSON file. Level can contain one or more floors.
 
 BDF stands for **Building Definition File** and contains building style and assembly data:
 
