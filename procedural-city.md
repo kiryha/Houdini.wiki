@@ -24,9 +24,12 @@ BDF stands for **Building Definition File** and contains building style and asse
 {
 "levels": 
     "0": {
-        "LevelIndex": 0,
-        "LevelHeight": 3.2,
-        "LevelRule0": ["C|(A)|C", "C|(B)|(C-D)*|(B)|C"]
+        "Level_index": 0,
+        "Level_height": 3.2,
+        "Level_rule": {
+            "F0": ["C|(A)|C", "C|(B)|(C-D)*|(B)|C"],
+            "S0": ["C|(W)|C", "(A)"]
+            }
     },
 "modules": {
     "A": {
