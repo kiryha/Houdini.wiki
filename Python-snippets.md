@@ -8,6 +8,29 @@ You can explore the node parameters with Python Shel:
 - Type `print node.asCode()`
 
 ## Snippets
+##### Code performance check
+```python
+import cProfile
+import pstats
+
+try:
+    from StringIO import StringIO ## for Python 2
+except ImportError:
+    from io import StringIO ## for Python 3
+
+pr = cProfile.Profile()
+pr.enable()
+
+# Your code is here
+
+pr.disable()
+s = StringIO()
+sortby = 'cumulative'
+ps = pstats.Stats(pr, stream=s).sort_stats(sortby)
+ps.print_stats()
+print(s.getvalue())
+```
+
 ##### Install pip in Houdini
 ```python
 # Download and save get-pip.py 
