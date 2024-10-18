@@ -41,8 +41,15 @@ BDF stands for **Building Definition File** and contains building style and asse
 ```
 
 
-# Unsorted
+# Solaris and USD
+#### Import USD to Solaris
+From "Geo" context: **Scene Import (All)** node.
+From USD File: **Sublayer** or **Reference** nodes
 
-USD/Solaris geometry prep: define material assignment by Houdini groups (create a group for each material on geometry), then if you add "Name" node after groups, USD file will contain mesh divided by groups and in Solaris you will be able to assign materials by those groups.
+#### Export USD from Solaris
+The **USD ROP** node, set **Save Style** to **Flatten Stage** 
+
+#### Material assignment
+USD/Solaris geometry prep: define material assignment by Houdini groups (create a group for each material on geometry), then if you add a "Name" node after groups, USD file will contain mesh divided by groups and in Solaris, you will be able to assign materials by those groups.
 
 Remove internal edges of a polygon: Divide SOP > Remove Shared Edges
