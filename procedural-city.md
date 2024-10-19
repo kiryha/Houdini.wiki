@@ -43,8 +43,8 @@ BDF stands for **Building Definition File** and contains building style and asse
 
 # Solaris and USD
 #### Import USD to Solaris
-From "Geo" context: **Scene Import (All)** node.
-From USD File: **Sublayer** or **Reference** nodes
+* From "Geo" context: **Scene Import (All)** node.
+* From USD File: **Sublayer** or **Asset Reference** nodes
 
 #### Export USD from Solaris
 The **USD ROP** node, set **Save Style** to **Flatten Stage** 
