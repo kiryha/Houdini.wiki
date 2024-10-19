@@ -47,7 +47,8 @@ BDF stands for **Building Definition File** and contains building style and asse
 * From USD File: **Sublayer** or **Asset Reference** nodes
 
 #### Unpack USD
-The **SOP Modify** node, **Unpack USD Primitives to Polygons** check box
+* The **SOP Modify** node, **Unpack USD Primitives to Polygons** check box
+* The **SOP Modify** node, go inside, and create the **Unpack USD** node.
 
 #### Export USD from Solaris
 The **USD ROP** node, set **Save Style** to **Flatten Stage** 
