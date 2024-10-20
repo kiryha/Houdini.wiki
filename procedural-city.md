@@ -54,6 +54,8 @@ BDF stands for **Building Definition File** and contains building style and asse
 The **USD ROP** node, set **Save Style** to **Flatten Stage** 
 
 #### Material assignment
+Add node **Name** to geometry nodes to get different objects in USD
+
 USD/Solaris geometry prep: define material assignment by Houdini groups (create a group for each material on geometry), then if you add a "Name" node after groups, USD file will contain mesh divided by groups and in Solaris, you will be able to assign materials by those groups.
 
 Remove internal edges of a polygon: Divide SOP > Remove Shared Edges
