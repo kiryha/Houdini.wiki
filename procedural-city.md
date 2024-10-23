@@ -58,7 +58,7 @@ Create material: **Quick Surace Material** and then **Assign Material** or **Mat
 Add node **Name** to geometry nodes to get different objects in USD
 
 #### Subdivide Geometry
-Create **Mesh Edit** node, turn ON **Subdivision Scheme**, drag and drop **mesh** primitive to the **Primitives** field.
+Create **Mesh Edit** node, turn ON **Subdivision Scheme**, drag and drop **mesh** primitive to the **Primitives** field. To control the quality of subdivision add **Render Geometry Settings**, set **Dising > Dising Quality**
 
 USD/Solaris geometry prep: define material assignment by Houdini groups (create a group for each material on geometry), then if you add a "Name" node after groups, USD file will contain mesh divided by groups and in Solaris, you will be able to assign materials by those groups.
 
