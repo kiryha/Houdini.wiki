@@ -10,7 +10,7 @@ The building shape is defined by the **mass model**, a simplified representation
 To refine the building we slice it into individual modular components. We organize modules by **levels**, vertical segments of a building. The level can contain one or more floors.
 [![](https://live.staticflickr.com/65535/54198294979_e059d51894_o.jpg)](https://live.staticflickr.com/65535/54198294979_e059d51894_o.jpg)
 
-Base Modules: corner, wall, entrance. Additional Modules: Wall Cap, Transition (designed to be scaled to fill the gaps), Pillar/Column.
+Base Modules: corner, wall, entrance. Additional Modules: Wall Cap, Transition (designed to be scaled to fill the gaps), Pillar/Column. The **building modules** are generated in a specific size, size is stored in a module dictionary as width and height.
 [![](https://live.staticflickr.com/65535/54198328638_32bb219b3c_o.jpg)](https://live.staticflickr.com/65535/54198328638_32bb219b3c_o.jpg)
 
 **Shape Grammar** is a procedural language that describes the shape of the wall. Once building modules are defined, we need to assemble them to create a facade.
