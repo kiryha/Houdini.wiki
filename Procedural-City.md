@@ -10,28 +10,8 @@ The building shape is defined by the **mass model**, a simplified representation
 To refine the building we slice it into individual modular components. We organize modules by **levels**, vertical segments of a building. The level can contain one or more floors.
 [![](https://live.staticflickr.com/65535/54198294979_e059d51894_o.jpg)](https://live.staticflickr.com/65535/54198294979_e059d51894_o.jpg)
 
-Base Modules: 
-* corner, 
-* wall, 
-* entrance.
-
-Additional Modules:
-* Wall Cap,
-* Transition (designed to be scaled to fill the gaps)
-* Pillar/Column
-
+Base Modules: corner, wall, entrance. Additional Modules: Wall Cap, Transition (designed to be scaled to fill the gaps), Pillar/Column.
 [![](https://live.staticflickr.com/65535/54198328638_32bb219b3c_o.jpg)](https://live.staticflickr.com/65535/54198328638_32bb219b3c_o.jpg)
-
-## Building profile.
-The  Building Profile is a starting point for building creation that defines building shape. If we extrude the Building Profile on a certain distance (building height) we get the building "**Mass Model**".
-
-Building Profile example:
-[![](https://live.staticflickr.com/65535/53939127000_051f6014df_o.jpg)](https://live.staticflickr.com/65535/53939127000_051f6014df_o.jpg)
-
-## Facades
-We split the building mass model into facades. A **facade is** a part of a building between two corners. 
-
-In Houdini, we split Building Profile into primitives (see Building Profile example image above that has 4 primitives: 0, 1, 2, 3) and each primitive will be a facade base. Extruding the facade base will give us a facade.
 
 ## Shape Grammar
 Shape grammar is a procedural language that describes the shape of the wall. Once building modules are defined, we need to assemble them to create a facade.
@@ -65,6 +45,13 @@ BDF stands for **Building Definition File** and contains building style and asse
 
 ```
 
+## Implementation
+The  Building Profile is a starting point for building creation that defines building shape. If we extrude the Building Profile on a certain distance (building height) we get the building "**Mass Model**".
+
+Building Profile example:
+[![](https://live.staticflickr.com/65535/53939127000_051f6014df_o.jpg)](https://live.staticflickr.com/65535/53939127000_051f6014df_o.jpg)
+
+In Houdini, we split Building Profile into primitives (see Building Profile example image above that has 4 primitives: 0, 1, 2, 3) and each primitive will be a facade base. Extruding the facade base will give us a facade.
 
 # Solaris and USD
 #### Import USD to Solaris
