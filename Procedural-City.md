@@ -7,7 +7,7 @@ This project aims to design and implement procedural workflow for city modeling.
 ## Building structure
 The building shape is defined by the **mass model**, a simplified representation of a building structure.
 
-To refine the building we slice it into individual modular components. We organize modules by **levels**. 
+To refine the building we slice it into individual modular components. We organize modules by **levels**, vertical segments of a building. The level can contain one or more floors.
 [![](https://live.staticflickr.com/65535/54198294979_e059d51894_o.jpg)](https://live.staticflickr.com/65535/54198294979_e059d51894_o.jpg)
 
 Base Modules: 
@@ -34,9 +34,16 @@ We split the building mass model into facades. A **facade is** a part of a build
 In Houdini, we split Building Profile into primitives (see Building Profile example image above that has 4 primitives: 0, 1, 2, 3) and each primitive will be a facade base. Extruding the facade base will give us a facade.
 
 ## Shape Grammar
-We split the facade into levels. Each level design is defined by shape grammar stored in a "**BDF**" JSON file. Level can contain one or more floors.
+Shape grammar is a procedural language that describes the shape of the wall. Once building modules are defined, we need to assemble them to create a facade.
+[![](https://live.staticflickr.com/65535/54198105671_0e3fa6d482_o.jpg)](https://live.staticflickr.com/65535/54198105671_0e3fa6d482_o.jpg)
+
+Shape grammar includes levels:
+[![](https://live.staticflickr.com/65535/54198547860_512742df9f_o.jpg)](https://live.staticflickr.com/65535/54198547860_512742df9f_o.jpg)
+
+The shape grammar is stored in a "**BDF**" JSON file. 
 
 BDF stands for **Building Definition File** and contains building style and assembly data:
+[![](https://live.staticflickr.com/65535/54198562855_0987dbc4d4_o.jpg)](https://live.staticflickr.com/65535/54198562855_0987dbc4d4_o.jpg)
 
 ```json
 {
@@ -81,3 +88,7 @@ Create **Mesh Edit** node, turn ON **Subdivision Scheme**, drag and drop **mesh*
 USD/Solaris geometry prep: define material assignment by Houdini groups (create a group for each material on geometry), then if you add a "Name" node after groups, USD file will contain mesh divided by groups and in Solaris, you will be able to assign materials by those groups.
 
 Remove internal edges of a polygon: Divide SOP > Remove Shared Edges
+
+# References
+YouTube:
+* The Matrix Awakens: Creating a World | Tech Talk | State of Unreal 2022
