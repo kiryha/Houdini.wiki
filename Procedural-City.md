@@ -4,7 +4,7 @@ This project aims to design and implement procedural workflow for city modeling.
 [![](https://live.staticflickr.com/65535/53450353109_45c1538e07_o.png)](https://live.staticflickr.com/65535/53450353109_45c1538e07_o.png)
 
 # Workflow
-## Building structure
+## Building Structure and Shape Grammar
 The building shape is defined by the **mass model**, a simplified representation of a building structure.
 
 To refine the building we slice it into individual modular components. We organize modules by **levels**, vertical segments of a building. The level can contain one or more floors.
@@ -13,8 +13,7 @@ To refine the building we slice it into individual modular components. We organi
 Base Modules: corner, wall, entrance. Additional Modules: Wall Cap, Transition (designed to be scaled to fill the gaps), Pillar/Column.
 [![](https://live.staticflickr.com/65535/54198328638_32bb219b3c_o.jpg)](https://live.staticflickr.com/65535/54198328638_32bb219b3c_o.jpg)
 
-## Shape Grammar
-Shape grammar is a procedural language that describes the shape of the wall. Once building modules are defined, we need to assemble them to create a facade.
+**Shape Grammar** is a procedural language that describes the shape of the wall. Once building modules are defined, we need to assemble them to create a facade.
 [![](https://live.staticflickr.com/65535/54198105671_0e3fa6d482_o.jpg)](https://live.staticflickr.com/65535/54198105671_0e3fa6d482_o.jpg)
 
 Shape grammar includes levels:
