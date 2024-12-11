@@ -4,6 +4,24 @@ This project aims to design and implement procedural workflow for city modeling.
 [![](https://live.staticflickr.com/65535/53450353109_45c1538e07_o.png)](https://live.staticflickr.com/65535/53450353109_45c1538e07_o.png)
 
 # Workflow
+## Building structure
+The building shape is defined by the **mass model**, a simplified representation of a building structure.
+
+To refine the building we slice it into individual modular components. We organize modules by **levels**. 
+[![](https://live.staticflickr.com/65535/54198294979_e059d51894_o.jpg)](https://live.staticflickr.com/65535/54198294979_e059d51894_o.jpg)
+
+Base Modules: 
+* corner, 
+* wall, 
+* entrance.
+
+Additional Modules:
+* Wall Cap,
+* Transition (designed to be scaled to fill the gaps)
+* Pillar/Column
+
+[![](https://live.staticflickr.com/65535/54198328638_32bb219b3c_o.jpg)](https://live.staticflickr.com/65535/54198328638_32bb219b3c_o.jpg)
+
 ## Building profile.
 The  Building Profile is a starting point for building creation that defines building shape. If we extrude the Building Profile on a certain distance (building height) we get the building "**Mass Model**".
 
