@@ -13,7 +13,9 @@ To refine the building we slice it into individual modular components. We organi
 Base Modules: corner, wall, entrance. Additional Modules: Wall Cap, Transition (designed to be scaled to fill the gaps), Pillar/Column. The **building modules** are generated in a specific size, size is stored in a module dictionary as width and height.
 [![](https://live.staticflickr.com/65535/54198328638_32bb219b3c_o.jpg)](https://live.staticflickr.com/65535/54198328638_32bb219b3c_o.jpg)
 
-**Shape Grammar** is a procedural language that describes the shape of the wall. Once building modules are defined, we need to assemble them to create a facade.
+**Shape Grammar** represents an architectural style so it may be reproduced on buildings (mass models) of different sizes. 
+
+Once building modules are defined, we need to assemble them to create a facade.
 [![](https://live.staticflickr.com/65535/54198105671_0e3fa6d482_o.jpg)](https://live.staticflickr.com/65535/54198105671_0e3fa6d482_o.jpg)
 
 Shape grammar includes levels:
@@ -76,5 +78,4 @@ USD/Solaris geometry prep: define material assignment by Houdini groups (create 
 Remove internal edges of a polygon: Divide SOP > Remove Shared Edges
 
 # References
-YouTube:
-* The Matrix Awakens: Creating a World | Tech Talk | State of Unreal 2022
+[1] The Matrix Awakens: Creating a World | Tech Talk | State of Unreal 2022. https://www.youtube.com/watch?v=xLVJP-o0g28
