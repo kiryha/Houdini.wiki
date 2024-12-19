@@ -66,6 +66,9 @@ In Houdini, we split Building Profile into primitives (see Building Profile exam
 #### Export USD from Solaris
 The **USD ROP** node, set **Save Style** to **Flatten Stage** 
 
+#### Geometry
+In the geometry context, all meshes will be brought into Solaris as a single mesh. Introduce the "name" attribute to split mesh into different pieces.
+
 #### Material assignment
 Create material: **Quick Surace Material** and then **Assign Material** or **Material Linker**.
 Add node **Name** to geometry nodes to get different objects in USD
