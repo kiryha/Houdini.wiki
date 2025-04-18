@@ -54,21 +54,21 @@ BDF stands for **Building Definition File** and contains building style and asse
 * The list holds one rule‑string, so that exact string is applied when the system sees a face tagged F0.
 
 
-`F0, F1, F2 …`
+`F0, F1, F2 …`  
 
-Same face‑orientation, different size classes.
+Same face orientation, different size classes.
 
-All strings are written for the front orientation, but with increasing nominal length.
+* All strings are written for the front orientation, but with increasing nominal length.
 
-At run‑time the solver measures the strip length, expands each grammar, computes the leftover gap, and picks the first rule that fits (or best fit).
+* At run‑time the solver measures the strip length, expands each grammar, computes the leftover gap, and picks the first rule that fits (or best fit).
 
-Short façade → F0
+    * Short façade → F0
 
-Medium → F1
+    * Medium → F1
 
-Long → F2, etc.
+    * Long → F2, etc.
 
-If you have only one size to support, one entry (e.g. F0) is enough.
+* If you have only one size to support, one entry (e.g. F0) is enough.
 
 ## Implementation
 The  Building Profile is a starting point for building creation that defines building shape. If we extrude the Building Profile on a certain distance (building height) we get the building "**Mass Model**".
