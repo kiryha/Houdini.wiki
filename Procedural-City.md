@@ -70,6 +70,7 @@ The example facade is a 5-floor building. First floor is a ground floor and then
     "0": {                                  // Ground floor
       "Level_index": 0,
       "Level_height": 4.0,
+      "Level_repeat": 1,  
       "Level_rule": {
         "F0": [ "C|(A)*|E|(A)*|C" ],        // front
         "S0": [ "C|(A)*|C" ]                // side
