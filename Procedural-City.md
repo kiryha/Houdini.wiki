@@ -64,10 +64,10 @@ This algorithm effectively emulates a shape grammar derivation: the initial faca
 ### Example JSON Grammar for a Simple Facade
 The example facade is a 5-floor building. First floor is a ground floor and then we have 4 similar foors.
 
-```JSON
+```c++
 {
   "levels": {
-    "0": {                                  // Ground floor
+    "0": {                                 // Ground floor
       "Level_index": 0,
       "Level_height": 4.0,
       "Level_rule": {
