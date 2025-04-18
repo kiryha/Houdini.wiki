@@ -3,7 +3,22 @@ This project aims to design and implement procedural workflow for city modeling.
 
 [![](https://live.staticflickr.com/65535/53450353109_45c1538e07_o.png)](https://live.staticflickr.com/65535/53450353109_45c1538e07_o.png)
 
-# Workflow
+# Procedural Facade Segmentation with a Shape Grammar
+## Abstract
+Design a procedural system to split a single vertical polygonal wall (facade) into smaller sections using shape grammar rules defined in a user-editable JSON file. The approach treats the facade as an initial shape that is subdivided vertically into floors and then horizontally into facade elements (e.g. wall segments, windows, doors) according to the grammar. This allows a Houdini setup where a single input quad is automatically partitioned floor-by-floor and window-by-window based on rules. 
+
+## Overview
+The system workflow is divided into two main stages: 
+
+* (1) Parsing the Shape Grammar from a JSON definition,  
+* (2) Geometry Segmentation of the input polygon according to the parsed rules. 
+
+Below is the high-level process:
+
+* **Input Preparation**: Start with a single vertical quadrilateral polygon representing the building facade. Ensure it’s oriented vertically (height axis) for consistent rule application. Also provide a JSON file containing the shape grammar that defines how to split the facade.
+
+
+# Workflow R&D
 ## Building Structure and Shape Grammar
 The building shape is defined by the **mass model**, a simplified representation of a building structure.
 
