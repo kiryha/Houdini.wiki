@@ -177,7 +177,7 @@ BDF stands for **Building Definition File** and contains building style and asse
 Let's figure out what's going on here.
 
 `levels` — vertical split. The "0", "1", "2", etc. keys tell how many levels each facade has.  
-`modules' — module library, definitions of each module.
+`modules` — module library, definitions of each module.
 
 `F0, F1, S0, etc` — horisontal split, front (F) and side (S) facades definitions..
 
