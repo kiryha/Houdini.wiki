@@ -67,12 +67,12 @@ The example facade is a 5-floor building. First floor is a ground floor and then
 ```c++
 {
   "levels": {
-    "0": {                                 // Ground floor
+    "0": {                                  // Ground floor
       "Level_index": 0,
       "Level_height": 4.0,
       "Level_rule": {
-        "F0": [ "C|(A)*|E|(A)*|C" ],       // front
-        "S0": [ "C|(A)*|C" ]               // side
+        "F0": [ "C|(A)*|E|(A)*|C" ],        // front
+        "S0": [ "C|(A)*|C" ]                // side
       }
     },
 
@@ -81,8 +81,8 @@ The example facade is a 5-floor building. First floor is a ground floor and then
       "Level_height": 3.0,
       "Level_repeat": 4,                    // repeat this level 4×  → floors 1‑4
       "Level_rule": {
-        "F0": [ "C|(A-W)*|A|C" ],          // three windows separated by A
-        "S0": [ "C|(A)|C" ]                // plain side wall
+        "F0": [ "C|(A-W)*|A|C" ],           // three windows separated by A
+        "S0": [ "C|(A)|C" ]                 // plain side wall
       }
     }
   },
