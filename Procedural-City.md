@@ -41,7 +41,7 @@ Grammar cuts the facade into rectangles; each rect knows its size and label.
 For each label find the module entry in the library (BDF/JSON).
 
 3) Fit check  
-If rect.width == module.width → instance directly. If not: Exact ‑ use variant mesh of that label with matching width. Tile ‑ repeat a narrow unit mesh (WallCap, Pipe, Vent…) until filled. ScaleOK ‑ scale along X if the asset is marked scalable (never on detailed windows; safe on plain wall panels).• Fallback ‑ adjust neighbouring flex wall strips; last resort stretch a low‑detail filler mesh. |  
+If rect.width == module.width → instance directly. If not: Exact ‑ use variant mesh of that label with matching width. Tile ‑ repeat a narrow unit mesh (WallCap, Pipe, Vent…) until filled. ScaleOK ‑ scale along X if the asset is marked scalable (never on detailed windows; safe on plain wall panels). Fallback ‑ adjust neighbouring flex wall strips; last resort stretch a low‑detail filler mesh.
 
 4) Place  
 Copy the mesh into the rect, pivot on the left edge, Y‑up, Z‑out.
