@@ -25,6 +25,38 @@ Below is the high-level process:
 
 * **Assembly of Segments**: After these splits, the facade is composed of many smaller polygonal pieces, each corresponding to a logical facade element (e.g. a window region or wall panel). At this stage, the segmentation is complete. The next step will be to instantiate detailed pre-modeled geometry.
 
+## Implementation
+### Assembly of Segments
+#### Key rule
+Never scale high‑detail modules (windows, balconies) non‑uniformly.
+If the slot doesn’t match, pick a narrower or wider variant, or change the grammar so the maths fits. Only featureless filler panels are allowed to stretch.
+
+#### Core Idea
+A split segment is just a slot with a known width × height and a semantic tag (Corner, Wall, Window, Entrance, …). You drop a mesh (the module) into that slot. A module’s nominal size must match the slot size unless the module is flagged as scalable or tileable.
+
+1) Partition  
+Grammar cuts the facade into rectangles; each rect knows its size and label.
+
+2) Lookup  
+For each label find the module entry in the library (BDF/JSON).
+
+3) Fit check  
+If rect.width == module.width → instance directly. If not: Exact ‑ use variant mesh of that label with matching width. Tile ‑ repeat a narrow unit mesh (WallCap, Pipe, Vent…) until filled. ScaleOK ‑ scale along X if the asset is marked scalable (never on detailed windows; safe on plain wall panels).• Fallback ‑ adjust neighbouring flex wall strips; last resort stretch a low‑detail filler mesh. |  
+
+4) Place  
+Copy the mesh into the rect, pivot on the left edge, Y‑up, Z‑out.
+
+#### The asset library you need  
+* **Fixed‑width meshes** for any element that can’t stretch: windows, doors, corner piers, balcony boxes. Width variants are cheap: same mesh cloned at 1 m, 1.2 m, 1.5 m, 2 m…
+* **Scalable meshes for plain surfaces**: blank wall, trim, spandrel panel. Author with clean UVs along X so stretching doesn’t show.
+* **Tile‑able meshes**: repeating grille, louvre, vent strip; just repeat until fit.
+* **Transition pieces**: left and right “caps” that bluntly hide mismatches (Matrix used WallCapL, WallCapR).
+
+Nothing stops you from generating the mesh procedurally instead of pre‑modeling, but the film/game pipelines usually go with pre‑modeled modules + instancing because it’s fast and art‑directable.
+
+
+
+
 # Workflow R&D
 ## Building Structure and Shape Grammar
 The building shape is defined by the **mass model**, a simplified representation of a building structure.
