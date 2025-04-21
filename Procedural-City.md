@@ -98,6 +98,14 @@ Several strings inside one list = alternative patterns for the same size class.
     * stochastic (random choice / weighted choice).
 * Useful for subtle variation without changing size category.
 
+### Shape Grammar Semantics
+Here are the grammar rules:
+* `|` — Module bucket boundary. A bucket can be filled with a single module, repeated modules, or a macro pattern of modules
+* `C W, E, B...` — Module. A key in the BDF file modules dictionary. Each level in the BDF has it's own module dictionary,
+* `(...)` — Repeating pattern. As many of these repeating patterns will be placed after the full grammar has been placed once.
+* `[...]n` — A fixed maximum number of macro repeats. 
+* `*` — The buckets module can be scaled to fit the facade.
+
 ### Shape Grammar Representation
 The shape grammar encodes the rules for subdividing the facade. We adopt a split grammar approach​ – a restricted form of shape grammar tailored to architecture – where the only operations are splits of a rectangular shape along horizontal or vertical directions. This suits building facades, which are typically organized as a grid of floors and windows. The grammar is defined in a JSON file for easy user editing and future extension​.
 
