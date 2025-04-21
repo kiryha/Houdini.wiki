@@ -68,19 +68,16 @@ The example facade is a 5-floor building. First floor is a ground floor and then
 }
 ```
 `levels` — The vertical split of the facade. The "0", "1", "2", etc. keys tell how many levels each facade has. One level can have several floors (if level_repeat > 1) 
+
 `modules` — module library, definitions of each module.
 
 `F0, F1, S0, etc` — Vertical split, front (F) and side (S) facades definitions. Those primitive attributes come from the mass model.
 
-`"F0": ["C|(W)C"]`  
-Front orientation "F", size bucket "0"
-
+`"F0": ["C|(W)C"]` — Front orientation "F", size bucket "0":
 * "F0" = front‑facade rule‑set #0
 * The list holds one rule‑string, so that exact string is applied when the system sees a face tagged F0.
 
-
-`F0, F1, F2 …`  
-Same face orientation, different size classes.
+`F0, F1, F2 …` — Same face orientation, different size classes.
 
 * All strings are written for the front orientation, but with increasing nominal length.
 * At run‑time the solver measures the strip length, expands each grammar, computes the leftover gap, and picks the first rule that fits (or best fit).
