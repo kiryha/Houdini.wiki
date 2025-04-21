@@ -39,20 +39,20 @@ The example facade is a 5-floor building. First floor is a ground floor and then
 {
   "levels": {
     "0": {                                  // Ground floor
-      "Level_index": 0,
-      "Level_height": 4.0,
-      "Level_repeat": 1,  
-      "Level_rule": {
+      "level_index": 0,
+      "level_height": 4.0,
+      "level_repeat": 1,  
+      "level_rule": {
         "F0": [ "C|(A)*|E|(A)*|C" ],        // front
         "S0": [ "C|(A)*|C" ]                // side
       }
     },
 
     "1": {                                  // Upper‑floor template
-      "Level_index": 1,
-      "Level_height": 3.0,
-      "Level_repeat": 4,                    // repeat this level 4×  → floors 1‑4
-      "Level_rule": {
+      "level_index": 1,
+      "level_height": 3.0,
+      "level_repeat": 4,                    // repeat this level 4×  → floors 1‑4
+      "level_rule": {
         "F0": [ "C|(A-W)*|A|C" ],           // three windows separated by A
         "S0": [ "C|(A)|C" ]                 // plain side wall
       }
@@ -67,10 +67,10 @@ The example facade is a 5-floor building. First floor is a ground floor and then
   }
 }
 ```
-`levels` — vertical split. The "0", "1", "2", etc. keys tell how many levels each facade has.  
+`levels` — The vertical split of the facade. The "0", "1", "2", etc. keys tell how many levels each facade has. One level can have several floors (if level_repeat > 1) 
 `modules` — module library, definitions of each module.
 
-`F0, F1, S0, etc` — horisontal split, front (F) and side (S) facades definitions..
+`F0, F1, S0, etc` — Vertical split, front (F) and side (S) facades definitions. Those primitive attributes come from the mass model.
 
 `"F0": ["C|(W)C"]`  
 Front orientation "F", size bucket "0"
