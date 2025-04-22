@@ -26,9 +26,14 @@ The system workflow is divided into three main stages:
 Below is the high-level process:
 
 ### Shape Grammar Definition
-Each building in the city can have its own style. We store each **Building Style** in a separate Building Definition JSON file (**BDF**).  We assume this JSON is authored manually by the artist.
+The JSON describes the mass model hierarchical split rules. Each building in the city can have its own style. We store each **Building Style** in a separate Building Definition JSON file (**BDF**).  We assume this JSON is authored manually by the artist. 
 
-The JSON describes the mass model hierarchical split rules. We split the mass model into facades (vertical walls). We split the facade into levels, and each level can have one or several floors. If we repeat the level more than once (the "level_repeat" parameter), then we have several floors of the same level. Then, each floor is divided horizontally into a horizontal segmentation pattern.
+In the JSON, we represent the facade decomposition in two tiers:  
+* **Vertical rules (Level Grammar)**: Defines how the facade is divided into levels and floors (vertical slices). Each entry might specify a floor height and a repetition count for repeated floors. 
+
+* **Horizontal rules (Facade Grammar per floor)**: For each floor type, defines how that floor’s rectangle is split along the width. It lists segments from left to right, each with a type label (like “Wall”, “Window”, “Entrance”) and a width. Widths can be absolute or relative; to allow flexibility, we can mark certain segments as “flex” (flexible) to absorb remaining space or to repeat a pattern. The grammar can also include shorthand for repeating patterns on a floor (for instance, a window module repeated multiple times with a separator between each).
+
+We split the mass model into facades (vertical walls). We split the facade into levels, and each level can have one or several floors. If we repeat the level more than once (the "level_repeat" parameter), then we have several floors of the same level. Then, each floor is divided horizontally into a horizontal segmentation pattern.
 
 The same style can be applied to the Mass Models of different sizes. To support height variations, the level_repeat parameter can be defined as `*` token, which means repeating the level several times to fill the height of the level. 
 
@@ -103,17 +108,6 @@ Several strings inside one list = alternative patterns for the same size class.
 * `(...)` — Repeating pattern. As many of these repeating patterns will be placed after the full grammar has been placed once.
 * `[...]n` — A fixed maximum number of macro repeats. 
 * `*` — The buckets module can be scaled to fit the facade.
-
-### Shape Grammar Representation
-The shape grammar encodes the rules for subdividing the facade. We adopt a split grammar approach​ – a restricted form of shape grammar tailored to architecture – where the only operations are splits of a rectangular shape along horizontal or vertical directions. This suits building facades, which are typically organized as a grid of floors and windows. The grammar is defined in a JSON file for easy user editing and future extension​.
-
-In the JSON, we represent the facade decomposition in two tiers:  
-* **Vertical rules (Level Grammar)**: Defines how the facade is divided into floors (vertical slices). Each entry might specify a floor type (e.g. “GroundFloor”, “UpperFloor”) with a height, and possibly a repetition count for repeated floors. The order listed determines the stacking from bottom to top. For example, a ground floor of height 4 units, followed by an upper floor of height 3 units repeated 4 times.
-
-* **Horizontal rules (Facade Grammar per floor)**: For each floor type, defines how that floor’s rectangle is split along the width. It lists segments from left to right, each with a type label (like “Wall”, “Window”, “Entrance”) and a width. Widths can be absolute or relative; to allow flexibility, we can mark certain segments as “flex” (flexible) to absorb remaining space or to repeat a pattern. The grammar can also include shorthand for repeating patterns on a floor (for instance, a window module repeated multiple times with a separator between each).
-
-Using this structure, the JSON acts as a Building Definition file specifying the facade style​. By editing the JSON, users can reconfigure the facade layout (different floor counts, different window arrangements, etc.) without changing the Houdini network.
-
 
 ### Input Preparation 
 Start with a single vertical quadrilateral polygon representing the building facade. Ensure it’s oriented vertically (height axis) for consistent rule application. Also, provide a JSON file containing the shape grammar that defines how to split the facade.
