@@ -25,7 +25,8 @@ The system workflow is divided into three main stages:
 
 Below is the high-level process:
 
-* **Shape Grammar Definition (JSON)**: Each building in the city can have its own style. We store each **Building Style** in a separate Building Definition JSON file (**BDF**).  We assume this JSON is authored manually by the artist.
+### Shape Grammar Definition
+Each building in the city can have its own style. We store each **Building Style** in a separate Building Definition JSON file (**BDF**).  We assume this JSON is authored manually by the artist.
 
 The JSON describes the mass model hierarchical split rules. We split the mass model into facades (vertical walls). We split the facade into levels, and each level can have one or several floors. If we repeat the level more than once (the "level_repeat" parameter), then we have several floors of the same level. Then, each floor is divided horizontally into a horizontal segmentation pattern.
 
@@ -33,13 +34,17 @@ The same style can be applied to the Mass Models of different sizes. To support 
 
 To support the width variations, we are introducing a **facade scale** and **facade orientation** attributes (calculated and stored at the mass model level). Facade scale is an integer value for relative facade width (0, 1, 2, etc). Facade orientation defines the side of the building ("F" for front, "S" for side, etc). The _facade scale_ combined with the _facade orientation_ (F0, S0, F1, etc) gives us a **floor rule**.
 
-* **Input Preparation**: Start with a single vertical quadrilateral polygon representing the building facade. Ensure it’s oriented vertically (height axis) for consistent rule application. Also, provide a JSON file containing the shape grammar that defines how to split the facade.
+### Input Preparation 
+Start with a single vertical quadrilateral polygon representing the building facade. Ensure it’s oriented vertically (height axis) for consistent rule application. Also, provide a JSON file containing the shape grammar that defines how to split the facade.
 
-* **Vertical Segmentation (Floors/Levels)**: Using the grammar, the system first slices the facade polygon horizontally into floor bands. For example, a rule may carve out one ground floor of a specified height and then repeat an upper-floor slice a given number of times​. This yields separate geometry for each floor of the facade.
+### Vertical Segmentation (Floors/Levels)
+Using the grammar, the system first slices the facade polygon horizontally into floor bands. For example, a rule may carve out one ground floor of a specified height and then repeat an upper-floor slice a given number of times​. This yields separate geometry for each floor of the facade.
 
-* **Horizontal Segmentation (Tiles/Windows)**: Each floor band is then subdivided vertically (along the facade’s width) into smaller segments. According to the grammar, these segments could represent walls, windows, doors, etc., arranged across that floor​. For instance, a ground floor might be split into an entrance region and wall segments, while an upper floor is split into a series of window panels separated by wall columns.
+### Horizontal Segmentation (Tiles/Windows)
+Each floor band is then subdivided vertically (along the facade’s width) into smaller segments. According to the grammar, these segments could represent walls, windows, doors, etc., arranged across that floor​. For instance, a ground floor might be split into an entrance region and wall segments, while an upper floor is split into a series of window panels separated by wall columns.
 
-* **Assembly of Segments**: After these splits, the facade is composed of many smaller polygonal pieces, each corresponding to a logical facade element (e.g. a window region or wall panel). At this stage, the segmentation is complete. The next step will be to instantiate detailed pre-modeled geometry.
+### Assembly of Segments
+After these splits, the facade is composed of many smaller polygonal pieces, each corresponding to a logical facade element (e.g. a window region or wall panel). At this stage, the segmentation is complete. The next step will be to instantiate detailed pre-modeled geometry.
 
 ## Implementation
 ### Example JSON Grammar for a Simple Facade
