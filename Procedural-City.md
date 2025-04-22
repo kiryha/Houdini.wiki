@@ -34,20 +34,7 @@ The same style can be applied to the Mass Models of different sizes. To support 
 
 To support the width variations, we are introducing a **facade scale** and **facade orientation** attributes (calculated and stored at the mass model level). Facade scale is an integer value for relative facade width (0, 1, 2, etc). Facade orientation defines the side of the building ("F" for front, "S" for side, etc). The _facade scale_ combined with the _facade orientation_ (F0, S0, F1, etc) gives us a **floor rule**.
 
-### Input Preparation 
-Start with a single vertical quadrilateral polygon representing the building facade. Ensure it’s oriented vertically (height axis) for consistent rule application. Also, provide a JSON file containing the shape grammar that defines how to split the facade.
-
-### Vertical Segmentation (Floors/Levels)
-Using the grammar, the system first slices the facade polygon horizontally into floor bands. For example, a rule may carve out one ground floor of a specified height and then repeat an upper-floor slice a given number of times​. This yields separate geometry for each floor of the facade.
-
-### Horizontal Segmentation (Tiles/Windows)
-Each floor band is then subdivided vertically (along the facade’s width) into smaller segments. According to the grammar, these segments could represent walls, windows, doors, etc., arranged across that floor​. For instance, a ground floor might be split into an entrance region and wall segments, while an upper floor is split into a series of window panels separated by wall columns.
-
-### Assembly of Segments
-After these splits, the facade is composed of many smaller polygonal pieces, each corresponding to a logical facade element (e.g. a window region or wall panel). At this stage, the segmentation is complete. The next step will be to instantiate detailed pre-modeled geometry.
-
-## Implementation
-### Example JSON Grammar for a Simple Facade
+#### Example JSON Grammar for a Simple Facade
 The example facade is a 5-floor building. First floor is a ground floor and then we have 4 similar foors.
 
 ```c++
@@ -55,9 +42,9 @@ The example facade is a 5-floor building. First floor is a ground floor and then
   "levels": {
     "0": {                                  // Ground floor
       "level_index": 0,
-      "level_height": 4.0,
-      "level_repeat": 1,  
-      "level_rule": {
+      "floor_height": 4.0,
+      "floor_repeat": 1,  
+      "floor_rule": {
         "F0": [ "C|(A)*|E|(A)*|C" ],        // front
         "S0": [ "C|(A)*|C" ]                // side
       }
@@ -65,9 +52,9 @@ The example facade is a 5-floor building. First floor is a ground floor and then
 
     "1": {                                  // Upper‑floor template
       "level_index": 1,
-      "level_height": 3.0,
-      "level_repeat": 4,                    // repeat this level 4×  → floors 1‑4
-      "level_rule": {
+      "floor_height": 3.0,
+      "floor_repeat": *,                    // repeatable floor
+      "floor_rule": {
         "F0": [ "C|(A-W)*|A|C" ],           // three windows separated by A
         "S0": [ "C|(A)|C" ]                 // plain side wall
       }
@@ -110,8 +97,7 @@ Several strings inside one list = alternative patterns for the same size class.
     * stochastic (random choice / weighted choice).
 * Useful for subtle variation without changing size category.
 
-### Shape Grammar Semantics
-Here are the grammar rules:
+#### Shape Grammar Semantics
 * `|` — Module bucket boundary. A bucket can be filled with a single module, repeated modules, or a macro pattern of modules
 * `C W, E, B...` — Module. A key in the BDF file modules dictionary. Each level in the BDF has it's own module dictionary,
 * `(...)` — Repeating pattern. As many of these repeating patterns will be placed after the full grammar has been placed once.
@@ -127,6 +113,21 @@ In the JSON, we represent the facade decomposition in two tiers:
 * **Horizontal rules (Facade Grammar per floor)**: For each floor type, defines how that floor’s rectangle is split along the width. It lists segments from left to right, each with a type label (like “Wall”, “Window”, “Entrance”) and a width. Widths can be absolute or relative; to allow flexibility, we can mark certain segments as “flex” (flexible) to absorb remaining space or to repeat a pattern. The grammar can also include shorthand for repeating patterns on a floor (for instance, a window module repeated multiple times with a separator between each).
 
 Using this structure, the JSON acts as a Building Definition file specifying the facade style​. By editing the JSON, users can reconfigure the facade layout (different floor counts, different window arrangements, etc.) without changing the Houdini network.
+
+
+### Input Preparation 
+Start with a single vertical quadrilateral polygon representing the building facade. Ensure it’s oriented vertically (height axis) for consistent rule application. Also, provide a JSON file containing the shape grammar that defines how to split the facade.
+
+### Vertical Segmentation (Floors/Levels)
+Using the grammar, the system first slices the facade polygon horizontally into floor bands. For example, a rule may carve out one ground floor of a specified height and then repeat an upper-floor slice a given number of times​. This yields separate geometry for each floor of the facade.
+
+### Horizontal Segmentation (Tiles/Windows)
+Each floor band is then subdivided vertically (along the facade’s width) into smaller segments. According to the grammar, these segments could represent walls, windows, doors, etc., arranged across that floor​. For instance, a ground floor might be split into an entrance region and wall segments, while an upper floor is split into a series of window panels separated by wall columns.
+
+### Assembly of Segments
+After these splits, the facade is composed of many smaller polygonal pieces, each corresponding to a logical facade element (e.g. a window region or wall panel). At this stage, the segmentation is complete. The next step will be to instantiate detailed pre-modeled geometry.
+
+## Implementation
 
 ### Algorithm for Facade Segmentation
 The core algorithm to split the facade works as follows:
