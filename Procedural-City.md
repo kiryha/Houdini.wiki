@@ -1,11 +1,11 @@
 # Intro
-This project aims to design and implement procedural workflow for city modeling.
+This project aims to design and implement a procedural workflow for city modeling.
 
 [![](https://live.staticflickr.com/65535/53450353109_45c1538e07_o.png)](https://live.staticflickr.com/65535/53450353109_45c1538e07_o.png)
 
 # Procedural Facade Segmentation with a Shape Grammar
 ## Abstract
-Introducing a procedural system to split a polygonal **mass model's** facades into smaller sections using shape grammar rules defined in a JSON file. The approach treats the facade as an initial shape that is subdivided vertically into floors and then horizontally into facade elements/modules (e.g. wall segments, windows, doors) according to the grammar. This allows a Houdini setup where a single input quad is automatically partitioned floor-by-floor and window-by-window based on rules. 
+Introducing a procedural system to split a polygonal **mass model's** facades into smaller sections using **shape grammar rules** defined in a JSON file. The approach treats the facade as an initial shape that is subdivided vertically into floors and then horizontally into facade elements/modules (e.g. wall segments, windows, doors) according to the grammar. This allows a Houdini setup where a single input quad is automatically partitioned floor-by-floor and window-by-window based on rules. 
 
 The grammar operates in two tiers:
 * **Level grammar** (vertical) cuts the wall into floors.
@@ -14,17 +14,26 @@ The grammar operates in two tiers:
 
 This setup interprets the JSON, performs the cuts, and writes attributes. After splitting, each slot is tagged so later passes can instance or generate geometry.
 
-## Overview
-The system workflow is divided into two main stages: 
+The inputs to the system are the building Mass Model with defined facade attributes and a Shape Grammar file. The result is a Mass Model split into floors and modules, with module attributes assigned.
 
+## Overview
+The system workflow is divided into three main stages: 
+
+* Creating shape grammar files to define building styles,
 * **Parsing the Shape Grammar from a JSON definition**,  
 * **Geometry Segmentation of the input polygon according to the parsed rules**. 
 
 Below is the high-level process:
 
-* **Input Preparation**: Start with a single vertical quadrilateral polygon representing the building facade. Ensure it’s oriented vertically (height axis) for consistent rule application. Also provide a JSON file containing the shape grammar that defines how to split the facade.
+* **Shape Grammar Definition (JSON)**: Each building in the city can have its own style. We store each **Building Style** in a separate Building Definition JSON file (**BDF**).  We assume this JSON is authored manually by the artist.
 
-* **Grammar Definition (JSON)**: The JSON describes the facade’s hierarchical split rules. It specifies vertical segmentation (floor heights and floor types) and, for each floor type, a horizontal segmentation pattern. This includes special floor types like a ground floor (with an entrance) and a repeated upper floor pattern. We assume this JSON is authored manually by artist.
+The JSON describes the mass model hierarchical split rules. We split the mass model into facades (vertical walls). We split the facade into levels, and each level can have one or several floors. If we repeat the level more than once (the "level_repeat" parameter), then we have several floors of the same level. Then, each floor is divided horizontally into a horizontal segmentation pattern.
+
+The same style can be applied to the Mass Models of different sizes. To support height variations, the level_repeat parameter can be defined as `*` token, which means repeating the level several times to fill the height of the level. 
+
+To support the width variations, we are introducing a **facade scale** and **facade orientation** attributes (calculated and stored at the mass model level). Facade scale is an integer value for relative facade width (0, 1, 2, etc). Facade orientation defines the side of the building ("F" for front, "S" for side, etc). The _facade scale_ combined with the _facade orientation_ (F0, S0, F1, etc) gives us a **floor rule**.
+
+* **Input Preparation**: Start with a single vertical quadrilateral polygon representing the building facade. Ensure it’s oriented vertically (height axis) for consistent rule application. Also, provide a JSON file containing the shape grammar that defines how to split the facade.
 
 * **Vertical Segmentation (Floors/Levels)**: Using the grammar, the system first slices the facade polygon horizontally into floor bands. For example, a rule may carve out one ground floor of a specified height and then repeat an upper-floor slice a given number of times​. This yields separate geometry for each floor of the facade.
 
