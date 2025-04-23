@@ -5,14 +5,13 @@ This project aims to design and implement a procedural workflow for city modelin
 
 # Procedural Facade Segmentation with a Shape Grammar
 ## Abstract
-Introducing a procedural system to split a polygonal **mass model's** facades into smaller sections using **shape grammar rules** defined in a JSON file. The approach treats the facade as an initial shape that is subdivided vertically into floors and then horizontally into facade elements/modules (e.g. wall segments, windows, doors) according to the grammar. This allows a Houdini setup where a single input quad is automatically partitioned floor-by-floor and window-by-window based on rules. 
+Introducing a procedural system to split a polygonal **mass model's** facades into smaller sections using **shape grammar rules** defined in a JSON file. According to the grammar, the approach treats the facade as an initial shape subdivided vertically into floors and then horizontally into facade elements/modules (e.g., wall segments, windows, doors). This allows a Houdini setup where a single input quad is automatically partitioned floor-by-floor and window-by-window based on rules. 
 
 The grammar operates in two tiers:
 * **Level grammar** (vertical) cuts the wall into floors.
 * **Bucket grammar** (horizontal) cuts each floor into labelled slots.
 
-
-This setup interprets the JSON, performs the cuts, and writes attributes. After splitting, each slot is tagged so later passes can instance or generate geometry.
+This setup interprets the JSON, performs the cuts, and writes attributes. After splitting, each slot is tagged so that later passes can instance or generate geometry (utilizing a pre-modeled modules library).
 
 The inputs to the system are the building Mass Model with defined facade attributes and a Shape Grammar file. The result is a Mass Model split into floors and modules, with module attributes assigned.
 
@@ -81,7 +80,7 @@ The example facade is a 5-floor building. First floor is a ground floor and then
 `F0, F1, S0, etc` — Vertical split, front (F) and side (S) facades definitions. Those primitive attributes come from the mass model.
 
 `"F0": ["C|(W)C"]` — Front orientation "F", size bucket "0":
-* "F0" = front‑facade rule‑set #0
+* "F0" = front‑facade rule,
 * The list holds one rule‑string, so that exact string is applied when the system sees a face tagged F0.
 
 `F0, F1, F2 …` — Same face orientation, different size classes.
@@ -93,9 +92,7 @@ The example facade is a 5-floor building. First floor is a ground floor and then
     * Long → F2, etc.
 * If you have only one size to support, one entry (e.g., F0) is enough.
 
-`["C|(A)|C", "C|(B)|(C-D)*|(B)|C"]`  
-Several strings inside one list = alternative patterns for the same size class.
-
+`["C|(A)|C", "C|(B)|(C-D)*|(B)|C"]` — Several strings inside one list = alternative patterns for the same size class.
 * Both strings are valid F0 layouts.
 * The generator picks one:
     * deterministic (first that fits some secondary constraint), or
@@ -121,31 +118,6 @@ Each floor band is then subdivided vertically (along the facade’s width) into 
 ### Assembly of Segments
 After these splits, the facade is composed of many smaller polygonal pieces, each corresponding to a logical facade element (e.g. a window region or wall panel). At this stage, the segmentation is complete. The next step will be to instantiate detailed pre-modeled geometry.
 
-## Implementation
-
-### Algorithm for Facade Segmentation
-The core algorithm to split the facade works as follows:
-
-* **Parse JSON Grammar**: Read the JSON file and interpret the rules. Determine the sequence of floor types from bottom to top, each with an associated height. Also store each floor type’s horizontal split instructions (sequence of segment widths/types, including any repeat instructions).
-
-* **Vertical Split Calculation**: Starting from the bottom of the facade polygon, partition the height:
-    * Take the first floor rule (e.g. GroundFloor height = H₁) and mark a horizontal cut at that height from the base.
-    * For subsequent floors: if a floor type is marked as repeat N times, repeat that segment N times or until the building height is exhausted. For instance, “UpperFloor height = H₂, repeat = 4” means create four consecutive bands each of height H₂. (If a floor is marked with a tilde or flexible height, it would adjust to fill the remaining height, but in our minimal implementation we assume the total facade height matches exactly or we simply use the specified count and height​.)
-    * Record the cut positions (fractions or absolute coordinates along the vertical axis) for all floor boundaries. After this step, we have a list of horizontal slice coordinates (including the bottom and top of the facade).
-
-* **Perform Vertical Cuts**: Split the input polygon at each horizontal boundary. Conceptually, we “slice” the rectangle along horizontal lines to produce individual floor polygons​. Each resulting piece is a smaller quad representing one floor of the building. We assign an attribute or identifier to each floor polygon indicating its floor type (so we know which horizontal rule to apply next).
-
-* Horizontal Split Calculation (per floor): For each floor polygon, look up its floor type’s horizontal segmentation rule:
-
-    * Determine the full width of that floor polygon (from its left to right edge).
-    * Parse the segment list for that floor. For fixed-width segments, use the given value; for “flex” segments (flexible walls) or repeated patterns, compute their extents. A common strategy is to allocate all fixed widths first, then any remaining width can be divided equally among flexible segments​. If the rule has a repeating pattern (e.g. a window module repeated 3 times with 1-unit separators), calculate the total pattern width = (window width * 3) + (separator width * (3–1)). Ensure that plus any fixed side margins fits in the floor width; if not, flexible adjustment may be needed (in this minimal system we expect them to match or treat the difference as additional flexible wall).
-    * Compute the X coordinates for each vertical cut. For example, starting from the left edge: add a left margin (if specified), then successive window and wall widths. Mark the positions along the width where cuts should occur.
-
-* **Perform Horizontal Cuts**: For each floor polygon, execute the vertical splits at the computed X positions. This subdivides the floor into the specified segments from left to right​. Each segment inherits a label/type from the grammar (useful for future instancing or texturing).
-
-* **Output Segment Polygons**: After horizontal splitting, the facade is fully segmented into a grid of smaller rectangles. Each rectangle can be tagged with its semantic type (e.g. “Window”, “Wall”, “Entrance”) for reference. The final output is the collection of these segmented polygons.
-
-This algorithm effectively emulates a shape grammar derivation: the initial facade shape is first split into floor shapes (GroundFloor, UpperFloor, etc.), then each of those is split into smaller shapes (Window, Wall, etc.). The process is deterministic given the JSON rules. It enforces a clear horizontal hierarchy (floors) and vertical hierarchy (segments within a floor), matching the way architects often structure facades (floors and bays)​. Notably, in our minimal design, each floor is split independently; aligning vertical cuts across multiple floors (to ensure perfect vertical columns) is not enforced, though our example’s proportions naturally line up. Ensuring such vertical coherence (e.g. aligning window columns across floors) could be an extension for the future if needed​.
 
 ### Assembly of Segments
 #### Key rule
