@@ -120,7 +120,6 @@ After these splits, the facade is composed of many smaller polygonal pieces, eac
 
 
 ### Assembly of Segments
-#### Key rule
 Never scale high‑detail modules (windows, balconies) non‑uniformly.
 If the slot doesn’t match, pick a narrower or wider variant, or change the grammar so the maths fits. Only featureless filler panels are allowed to stretch.
 
