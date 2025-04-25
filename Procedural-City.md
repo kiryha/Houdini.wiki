@@ -106,6 +106,17 @@ The example facade is a 5-floor building. First floor is a ground floor and then
 * `[...]n` — Repeat module in square brackets "n" times
 * `*` — The buckets module can be scaled to fit the facade.
 
+### Implementation Algorithm
+The starting point is the input **Mass Model** with all necessary attributes defined:
+* Facade Orientation
+* Facade Scale Factor
+* Facade Building Style
+
+We loop through each facade primitive. On a primitive level, we get Mass Model attributes.  
+According to the attributes and BDF data, we calculate "levels data" necessary for vertical segmentation. Within another loop (by number of floors) we split facade into levels and floors, sort floor primitives and assign attributes to floor primitives.
+
+In the future, I plan to support non-flat facades (with many primitives for each facade). The "loop-through-facade" system needs to be adjusted to that.
+
 ### Vertical Segmentation (Floors/Levels)
 Using the grammar, the system first slices the facade polygon horizontally into floor bands. For example, a rule may carve out one ground floor of a specified height and then repeat an upper-floor slice a given number of times​. This yields separate geometry for each floor of the facade.
 
