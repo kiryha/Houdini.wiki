@@ -101,9 +101,9 @@ The example facade is a 5-floor building. First floor is a ground floor and then
 
 #### Shape Grammar Semantics
 * `|` — Module bucket boundary. A bucket can be filled with a single module, repeated modules, or a macro pattern of modules
-* `C W, E, B...` — Module. A key in the BDF file modules dictionary. Each level in the BDF has it's own module dictionary,
-* `(...)` — Repeating pattern. As many of these repeating patterns will be placed after the full grammar has been placed once.
-* `[...]n` — A fixed maximum number of macro repeats. 
+* `C, W, A, ...` — Module. A key in the BDF file modules dictionary. Each level in the BDF has it's own module dictionary,
+* `(...)` — Repeat module/modules in parentheses unless it fits in the facade length.
+* `[...]n` — Repeat module in square brackets "n" times
 * `*` — The buckets module can be scaled to fit the facade.
 
 ### Input Preparation 
