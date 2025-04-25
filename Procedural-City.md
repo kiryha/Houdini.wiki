@@ -13,7 +13,7 @@ The grammar operates in two tiers:
 
 This setup interprets the JSON, performs the cuts, and writes attributes. After splitting, each slot is tagged so that later passes can instance or generate geometry (utilizing a pre-modeled modules library).
 
-The inputs to the system are the building Mass Model with defined facade attributes and a Shape Grammar file. The result is a Mass Model split into floors and modules, with module attributes assigned.
+The inputs to the system are the building **Mass Model** with defined facade attributes and a Shape Grammar file. The result is a Mass Model split into floors and modules, with module attributes assigned.
 
 ## Overview
 The system workflow is divided into three main stages: 
@@ -36,7 +36,7 @@ We split the mass model into facades (vertical walls). We split the facade into 
 
 The same style can be applied to the Mass Models of different sizes. To support height variations, the level_repeat parameter can be defined as `*` token, which means repeating the level several times to fill the height of the level. 
 
-To support the width variations, we are introducing a **facade scale** and **facade orientation** attributes (calculated and stored at the mass model level). Facade scale is an integer value for relative facade width (0, 1, 2, etc). Facade orientation defines the side of the building ("F" for front, "S" for side, etc). The _facade scale_ combined with the _facade orientation_ (F0, S0, F1, etc) gives us a **floor rule**.
+To support the width variations, we are introducing a **facade scale** and **facade orientation** attributes (calculated and stored at the mass model level). Facade scale is an integer value for relative facade width (0, 1, 2, etc). Facade orientation defines the side of the building ("F" for front, "S" for side, "R" for the roof, etc). The _facade scale_ combined with the _facade orientation_ (F0, S0, F1, etc) gives us a **floor rule**.
 
 #### Example JSON Grammar for a Simple Facade
 The example facade is a 5-floor building. First floor is a ground floor and then we have 4 similar foors.
@@ -105,9 +105,6 @@ The example facade is a 5-floor building. First floor is a ground floor and then
 * `(...)` — Repeat module/modules in parentheses unless it fits in the facade length.
 * `[...]n` — Repeat module in square brackets "n" times
 * `*` — The buckets module can be scaled to fit the facade.
-
-### Input Preparation 
-Start with a single vertical quadrilateral polygon representing the building facade. Ensure it’s oriented vertically (height axis) for consistent rule application. Also, provide a JSON file containing the shape grammar that defines how to split the facade.
 
 ### Vertical Segmentation (Floors/Levels)
 Using the grammar, the system first slices the facade polygon horizontally into floor bands. For example, a rule may carve out one ground floor of a specified height and then repeat an upper-floor slice a given number of times​. This yields separate geometry for each floor of the facade.
