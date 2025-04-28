@@ -14,10 +14,14 @@ The grammar operates in two tiers:
 
 This setup interprets the JSON, performs the cuts, and writes attributes. After splitting, each slot is tagged so that later passes can instance or generate geometry (utilizing a pre-modeled modules library).
 
-The inputs to the system are the building **Mass Model** with defined facade attributes and a **Shape Grammar file**. The result is a Mass Model split into floors and modules, with module attributes assigned:
+The inputs to the system are: building **Mass Model** with defined facade attributes, and a **Shape Grammar File**. The result is a Mass Model split into floors and modules, with module attributes assigned:
 
 [![](https://live.staticflickr.com/65535/54482925754_6c3ba593b4_o.png)](https://live.staticflickr.com/65535/54482925754_6c3ba593b4_o.png)
 
+The facade attributes include:
+* Building Style (BDF)
+* Facade Orientation (F)
+* Facade Scale (0)
 
 ## Overview
 The system workflow is divided into three main stages: 
