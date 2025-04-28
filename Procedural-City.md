@@ -1,11 +1,12 @@
 # Intro
 This project aims to design and implement a procedural workflow for city modeling.
 
+The high-level overview of the process:
 [![](https://live.staticflickr.com/65535/53450353109_45c1538e07_o.png)](https://live.staticflickr.com/65535/53450353109_45c1538e07_o.png)
 
 # Procedural Facade Segmentation with a Shape Grammar
 ## Abstract
-Introducing a procedural system to split a polygonal **mass model's** facades into smaller sections using **shape grammar rules** defined in a JSON file. According to the grammar, the approach treats the facade as an initial shape subdivided vertically into **floors** and then horizontally into **modules**, facade elements like walls, windows, and doors. This allows a Houdini setup where a single input quad is automatically partitioned floor-by-floor and window-by-window based on rules. 
+Introducing a procedural system to split a polygonal **Mass Model** of a building into smaller sections using **shape grammar rules**. According to the grammar, the approach treats the facade as an initial shape subdivided vertically into **floors** and then horizontally into **modules** — facade elements (e.g., walls, windows, and doors, etc.). This allows a Houdini setup where a single input quad is automatically partitioned floor-by-floor and window-by-window based on rules. 
 
 The grammar operates in two tiers:
 * **Level grammar** (vertical) cuts the wall into floors.
@@ -13,7 +14,10 @@ The grammar operates in two tiers:
 
 This setup interprets the JSON, performs the cuts, and writes attributes. After splitting, each slot is tagged so that later passes can instance or generate geometry (utilizing a pre-modeled modules library).
 
-The inputs to the system are the building **Mass Model** with defined facade attributes and a **Shape Grammar file**. The result is a Mass Model split into floors and modules, with module attributes assigned.
+The inputs to the system are the building **Mass Model** with defined facade attributes and a **Shape Grammar file**. The result is a Mass Model split into floors and modules, with module attributes assigned:
+
+[![](https://live.staticflickr.com/65535/54482925754_6c3ba593b4_o.png)](https://live.staticflickr.com/65535/54482925754_6c3ba593b4_o.png)
+
 
 ## Overview
 The system workflow is divided into three main stages: 
