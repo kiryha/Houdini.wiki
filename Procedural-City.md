@@ -5,7 +5,7 @@ This project aims to design and implement a procedural workflow for city modelin
 
 # Procedural Facade Segmentation with a Shape Grammar
 ## Abstract
-Introducing a procedural system to split a polygonal **mass model's** facades into smaller sections using **shape grammar rules** defined in a JSON file. According to the grammar, the approach treats the facade as an initial shape subdivided vertically into floors and then horizontally into facade elements/modules (e.g., wall segments, windows, doors). This allows a Houdini setup where a single input quad is automatically partitioned floor-by-floor and window-by-window based on rules. 
+Introducing a procedural system to split a polygonal **mass model's** facades into smaller sections using **shape grammar rules** defined in a JSON file. According to the grammar, the approach treats the facade as an initial shape subdivided vertically into **floors** and then horizontally into **modules**, facade elements like walls, windows, and doors. This allows a Houdini setup where a single input quad is automatically partitioned floor-by-floor and window-by-window based on rules. 
 
 The grammar operates in two tiers:
 * **Level grammar** (vertical) cuts the wall into floors.
@@ -13,7 +13,7 @@ The grammar operates in two tiers:
 
 This setup interprets the JSON, performs the cuts, and writes attributes. After splitting, each slot is tagged so that later passes can instance or generate geometry (utilizing a pre-modeled modules library).
 
-The inputs to the system are the building **Mass Model** with defined facade attributes and a Shape Grammar file. The result is a Mass Model split into floors and modules, with module attributes assigned.
+The inputs to the system are the building **Mass Model** with defined facade attributes and a **Shape Grammar file**. The result is a Mass Model split into floors and modules, with module attributes assigned.
 
 ## Overview
 The system workflow is divided into three main stages: 
@@ -86,7 +86,7 @@ The example facade is a 5-floor building. First floor is a ground floor and then
 `F0, F1, F2 …` — Same face orientation, different size classes.
 
 * All strings are written for the front orientation, but with increasing nominal length.
-* At run‑time the solver measures the strip length, expands each grammar, computes the leftover gap, and picks the first rule that fits (or best fit).
+* At run‑time, the solver measures the strip length, expands each grammar, computes the leftover gap, and picks the first rule that fits (or best fit).
     * Short façade → F0
     * Medium → F1
     * Long → F2, etc.
@@ -113,7 +113,7 @@ The starting point is the input **Mass Model** with all necessary attributes def
 * Facade Building Style
 
 We loop through each facade primitive. On a primitive level, we get Mass Model attributes.  
-According to the attributes and BDF data, we calculate "levels data" necessary for vertical segmentation. Within another loop (by number of floors) we split facade into levels and floors, sort floor primitives and assign attributes to floor primitives.
+According to the attributes and BDF data, we calculate the "levels data" necessary for vertical segmentation. Within another loop (by number of floors), we split the facade into levels and floors, sort the floor primitives, and assign attributes to floor primitives.
 
 In the future, I plan to support non-flat facades (with many primitives for each facade). The "loop-through-facade" system needs to be adjusted to that.
 
@@ -121,30 +121,12 @@ In the future, I plan to support non-flat facades (with many primitives for each
 Using the grammar, the system first slices the facade polygon horizontally into floor bands. For example, a rule may carve out one ground floor of a specified height and then repeat an upper-floor slice a given number of times​. This yields separate geometry for each floor of the facade.
 
 ### Horizontal Segmentation (Tiles/Windows)
-Each floor band is then subdivided vertically (along the facade’s width) into smaller segments. According to the grammar, these segments could represent walls, windows, doors, etc., arranged across that floor​. For instance, a ground floor might be split into an entrance region and wall segments, while an upper floor is split into a series of window panels separated by wall columns.
+Each floor band is then subdivided vertically (along the facade’s width) into smaller segments. According to the grammar, these segments could represent walls, windows, doors, etc., arranged across the floor​. For instance, a ground floor might be split into an entrance region and wall segments, while an upper floor is split into a series of window panels separated by wall columns.
 
 ### Assembly of Segments
 After these splits, the facade is composed of many smaller polygonal pieces, each corresponding to a logical facade element (e.g. a window region or wall panel). At this stage, the segmentation is complete. The next step will be to instantiate detailed pre-modeled geometry.
 
-
-### Assembly of Segments
-Never scale high‑detail modules (windows, balconies) non‑uniformly.
-If the slot doesn’t match, pick a narrower or wider variant, or change the grammar so the maths fits. Only featureless filler panels are allowed to stretch.
-
-#### Core Idea
-A split segment is just a slot with a known width × height and a semantic tag (Corner, Wall, Window, Entrance, …). You drop a mesh (the module) into that slot. A module’s nominal size must match the slot size unless the module is flagged as scalable or tileable.
-
-1) Partition  
-Grammar cuts the facade into rectangles; each rect knows its size and label.
-
-2) Lookup  
-For each label find the module entry in the library (BDF/JSON).
-
-3) Fit check  
-If rect.width == module.width → instance directly. If not: Exact ‑ use variant mesh of that label with matching width. Tile ‑ repeat a narrow unit mesh (WallCap, Pipe, Vent…) until filled. ScaleOK ‑ scale along X if the asset is marked scalable (never on detailed windows; safe on plain wall panels). Fallback ‑ adjust neighbouring flex wall strips; last resort stretch a low‑detail filler mesh.
-
-4) Place  
-Copy the mesh into the rect, pivot on the left edge, Y‑up, Z‑out.
+Never scale high‑detail modules (windows, balconies) non‑uniformly. If the slot doesn’t match, pick a narrower or wider variant, or change the grammar so the maths fits. Only featureless filler panels are allowed to stretch.
 
 #### The asset library you need  
 * **Fixed‑width meshes** for any element that can’t stretch: windows, doors, corner piers, balcony boxes. Width variants are cheap: same mesh cloned at 1 m, 1.2 m, 1.5 m, 2 m…
@@ -153,9 +135,6 @@ Copy the mesh into the rect, pivot on the left edge, Y‑up, Z‑out.
 * **Transition pieces**: left and right “caps” that bluntly hide mismatches (Matrix used WallCapL, WallCapR).
 
 Nothing stops you from generating the mesh procedurally instead of pre‑modeling, but the film/game pipelines usually go with pre‑modeled modules + instancing because it’s fast and art‑directable.
-
-
-
 
 # Workflow R&D
 ## Building Structure and Shape Grammar
