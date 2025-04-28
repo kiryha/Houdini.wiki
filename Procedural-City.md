@@ -144,87 +144,11 @@ Nothing stops you from generating the mesh procedurally instead of pre‑modelin
 ## Building Structure and Shape Grammar
 The building shape is defined by the **mass model**, a simplified representation of a building structure.
 
-To refine the building we slice it into individual modular components. We organize modules by **levels**, vertical segments of a building. The level can contain one or more floors.
-[![](https://live.staticflickr.com/65535/54198294979_e059d51894_o.jpg)](https://live.staticflickr.com/65535/54198294979_e059d51894_o.jpg)
+To refine the building, we slice it into individual modular components. We organize modules by **levels**, vertical segments of a building. The level can contain one or more floors.
 
 Base Modules: corner, wall, entrance. Additional Modules: Wall Cap, Transition (designed to be scaled to fill the gaps), Pillar/Column. The **building modules** are generated in a specific size, size is stored in a module dictionary as width and height.
-[![](https://live.staticflickr.com/65535/54198328638_32bb219b3c_o.jpg)](https://live.staticflickr.com/65535/54198328638_32bb219b3c_o.jpg)
 
-**Shape Grammar** represents an architectural style so it may be reproduced on buildings (mass models) of different sizes. 
-
-Once building modules are defined, we need to assemble them to create a facade.
-[![](https://live.staticflickr.com/65535/54198105671_0e3fa6d482_o.jpg)](https://live.staticflickr.com/65535/54198105671_0e3fa6d482_o.jpg)
-
-Shape grammar includes levels:
-[![](https://live.staticflickr.com/65535/54198547860_512742df9f_o.jpg)](https://live.staticflickr.com/65535/54198547860_512742df9f_o.jpg)
-
-The shape grammar is stored in a "**BDF**" JSON file. 
-
-BDF stands for **Building Definition File** and contains building style and assembly data:
-[![](https://live.staticflickr.com/65535/54198562855_0987dbc4d4_o.jpg)](https://live.staticflickr.com/65535/54198562855_0987dbc4d4_o.jpg)
-
-```json
-{
-"levels": 
-    "0": {
-        "Level_index": 0,
-        "Level_height": 3.2,
-        "level_repeat": 1,
-        "Level_rule": {
-            "F0": ["C|(W)C"],
-            "F1": ["C|(A)|C", "C|(B)|(C-D)*|(B)|C"],
-            "S0": ["C|(W)|C", "(A)"]
-            }
-    },
-"modules": {
-    "A": {
-        "width": 2.4
-    }
-  }
-}
-
-```
-
-Let's figure out what's going on here.
-
-`levels` — vertical split. The "0", "1", "2", etc. keys tell how many levels each facade has.  
-`modules` — module library, definitions of each module.
-
-`F0, F1, S0, etc` — horisontal split, front (F) and side (S) facades definitions..
-
-`"F0": ["C|(W)C"]`  
-Front orientation "F", size bucket "0"
-
-* "F0" = front‑facade rule‑set #0
-* The list holds one rule‑string, so that exact string is applied when the system sees a face tagged F0.
-
-
-`F0, F1, F2 …`  
-Same face orientation, different size classes.
-
-* All strings are written for the front orientation, but with increasing nominal length.
-* At run‑time the solver measures the strip length, expands each grammar, computes the leftover gap, and picks the first rule that fits (or best fit).
-    * Short façade → F0
-    * Medium → F1
-    * Long → F2, etc.
-* If you have only one size to support, one entry (e.g., F0) is enough.
-
-`["C|(A)|C", "C|(B)|(C-D)*|(B)|C"]`  
-Several strings inside one list = alternative patterns for the same size class.
-
-* Both strings are valid F0 layouts.
-* The generator picks one:
-    * deterministic (first that fits some secondary constraint), or
-    * stochastic (random choice / weighted choice).
-* Useful for subtle variation without changing size category.
-
-## Implementation
-The  Building Profile is a starting point for building creation that defines building shape. If we extrude the Building Profile on a certain distance (building height) we get the building "**Mass Model**".
-
-Building Profile example:
-[![](https://live.staticflickr.com/65535/53939127000_051f6014df_o.jpg)](https://live.staticflickr.com/65535/53939127000_051f6014df_o.jpg)
-
-In Houdini, we split Building Profile into primitives (see Building Profile example image above that has 4 primitives: 0, 1, 2, 3) and each primitive will be a facade base. Extruding the facade base will give us a facade.
+**Shape Grammar** represents an architectural style, so it may be reproduced on buildings (mass models) of different sizes. 
 
 # Solaris and USD
 #### Import USD to Solaris
