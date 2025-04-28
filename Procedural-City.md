@@ -23,7 +23,7 @@ The facade attributes include:
 * Facade Orientation (F)
 * Facade Scale (0)
 
-The Houdini HIP file [shape_grammar.hiplc](../blob/main/Eve/lib/hips/shape_grammar.hiplc) with injected data and logic.
+The Houdini HIP file [shape_grammar.hiplc](https://github.com/kiryha/Houdini/blob/master/Eve/lib/hips/shape_grammar.hiplc) with injected data and logic.
 
 ## Overview
 The system workflow is divided into three main stages: 
