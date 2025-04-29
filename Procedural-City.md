@@ -118,9 +118,9 @@ The example facade is a 5-floor building. First floor is a ground floor and then
 
 ### Implementation Algorithm
 The starting point is the input **Mass Model** with all necessary attributes defined:
-* Facade Orientation
-* Facade Scale Factor
-* Facade Building Style
+* `facade_orientation`: Facade Orientation, which axis the facade is facing, `F` - front, `B` - back, `S` - side.
+* `facade_scale`: Facade Scale Factor, the width of the facade in relative units, `1` - narrow, `2` - medium, `3` - wide facade size.
+* `building_style`: Building Style, string attribute for a certain architectural style. Each style has its own JSON file.
 
 We loop through each facade primitive. On a primitive level, we get Mass Model attributes.  
 According to the attributes and BDF data, we calculate the "levels data" necessary for vertical segmentation. Within another loop (by number of floors), we split the facade into levels and floors, sort the floor primitives, and assign attributes to floor primitives.
