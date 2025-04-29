@@ -116,22 +116,30 @@ The example facade is a 5-floor building. First floor is a ground floor and then
 * `[...]n` — Repeat module in square brackets "n" times
 * `*` — The buckets module can be scaled to fit the facade.
 
-### Implementation Algorithm
-The starting point is the input **Mass Model** with all necessary attributes defined:
+#### Mass Model Attributes
+The starting point is the input **Mass Model** with all necessary **primitive** attributes defined:
 * `facade_orientation`: Facade Orientation, which axis the facade is facing, `F` - front, `B` - back, `S` - side.
 * `facade_scale`: Facade Scale Factor, the width of the facade in relative units, `1` - narrow, `2` - medium, `3` - wide facade size.
 * `building_style`: Building Style, string attribute for a certain architectural style. Each style has its own JSON file.
 
+### Vertical Segmentation (Floors/Levels)
 We loop through each facade primitive. On a primitive level, we get Mass Model attributes.  
 According to the attributes and BDF data, we calculate the "levels data" necessary for vertical segmentation. Within another loop (by number of floors), we split the facade into levels and floors, sort the floor primitives, and assign attributes to floor primitives.
 
 In the future, I plan to support non-flat facades (with many primitives for each facade). The "loop-through-facade" system needs to be adjusted to that.
-
-### Vertical Segmentation (Floors/Levels)
 Using the grammar, the system first slices the facade polygon horizontally into floor bands. For example, a rule may carve out one ground floor of a specified height and then repeat an upper-floor slice a given number of times​. This yields separate geometry for each floor of the facade.
 
 ### Horizontal Segmentation (Tiles/Windows)
 Each floor band is then subdivided vertically (along the facade’s width) into smaller segments. According to the grammar, these segments could represent walls, windows, doors, etc., arranged across the floor​. For instance, a ground floor might be split into an entrance region and wall segments, while an upper floor is split into a series of window panels separated by wall columns.
+
+#### Segmented Mass Model Attributes
+After segmentation is done, we get a splitter facade model with such **primitive attributes**:
+* `level_index`: Level number of current primitive
+* `floor_index`: Floor number of current primitive
+* `module_name`: Module Name for current primitive
+* `module_scale`: Horizontal scale of a current module
+* `X, Y, Z`: Local axis of current primitive, `Z` is a facade Normal
+* `P0, P1`: Start and end point coordinates of a floor baseline.
 
 ### Assembly of Segments
 After these splits, the facade is composed of many smaller polygonal pieces, each corresponding to a logical facade element (e.g. a window region or wall panel). At this stage, the segmentation is complete. The next step will be to instantiate detailed pre-modeled geometry.
