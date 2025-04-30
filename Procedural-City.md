@@ -128,8 +128,7 @@ The starting point is the input **Mass Model** with all necessary **primitive** 
 We loop through each facade primitive. On a primitive level, we get Mass Model attributes.  
 According to the attributes and BDF data, we calculate the "levels data" necessary for vertical segmentation. Within another loop (by number of floors), we split the facade into levels and floors, sort the floor primitives, and assign attributes to floor primitives.
 
-In the future, I plan to support non-flat facades (with many primitives for each facade). The "loop-through-facade" system needs to be adjusted to that.
-Using the grammar, the system first slices the facade polygon horizontally into floor bands. For example, a rule may carve out one ground floor of a specified height and then repeat an upper-floor slice a given number of times​. This yields separate geometry for each floor of the facade.
+Note: **one floor of the level should be set as repeatable** (`"floor_repeat": "*"`) to support different mass model heights. The system will calculate how many repeatable floors we can fit into the facade height without scaling. As a result, when pre-molded modules are placed on the facade, the final building can be smaller than the mass model. 
 
 ### Horizontal Segmentation (Tiles/Windows)
 Each floor band is then subdivided vertically (along the facade’s width) into smaller segments. According to the grammar, these segments could represent walls, windows, doors, etc., arranged across the floor​. For instance, a ground floor might be split into an entrance region and wall segments, while an upper floor is split into a series of window panels separated by wall columns.
