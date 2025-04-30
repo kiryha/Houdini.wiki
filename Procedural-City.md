@@ -136,7 +136,7 @@ Each floor band is then subdivided vertically (along the facade’s width) into 
 
 #### Segmented Mass Model Attributes
 After segmentation is done, we get a splitter facade model with such **primitive attributes**:
-* `facade_height`: The vertical size of the current facade primitive. Used to calculate repeatable floors to fit the height with floors.
+* `facade_height`: The vertical size of the current facade primitive. Used to calculate repeatable floors to fit the facade height.
 * `level_index`: Level number of current primitive
 * `floor_index`: Floor number of current primitive
 * `module_name`: Module Name for current primitive
