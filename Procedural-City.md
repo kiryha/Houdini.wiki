@@ -67,7 +67,7 @@ The example facade is a 5-floor building. First floor is a ground floor and then
     "1": {                                  // Upper‑floor template
       "level_index": 1,
       "floor_height": 3.0,
-      "floor_repeat": *,                    // repeatable floor
+      "floor_repeat": "*",                  // repeat floor N times to fit facade height
       "floor_rule": {
         "F0": [ "C|(A-W)*|A|C" ],           // three windows separated by A
         "S0": [ "C|(A)|C" ]                 // plain side wall
@@ -86,6 +86,8 @@ The example facade is a 5-floor building. First floor is a ground floor and then
 `levels` — The vertical split of the facade. The "0", "1", "2", etc. keys tell how many levels each facade has. One level can have several floors (if level_repeat > 1) 
 
 `modules` — module library, definitions of each module.
+
+` "floor_repeat": "*"` — If floor repeat is set to `"*"` instead of an integer number, repeat the floor to fit the mass model height.
 
 `F0, F1, S0, etc` — Vertical split, front (F) and side (S) facades definitions. Those primitive attributes come from the mass model.
 
@@ -134,6 +136,7 @@ Each floor band is then subdivided vertically (along the facade’s width) into 
 
 #### Segmented Mass Model Attributes
 After segmentation is done, we get a splitter facade model with such **primitive attributes**:
+* `facade_height`: The vertical size of the current facade primitive. Used to calculate repeatable floors to fit the height with floors.
 * `level_index`: Level number of current primitive
 * `floor_index`: Floor number of current primitive
 * `module_name`: Module Name for current primitive
