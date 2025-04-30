@@ -87,7 +87,7 @@ The example facade is a 5-floor building. First floor is a ground floor and then
 
 `modules` — module library, definitions of each module.
 
-` "floor_repeat": "*"` — If floor repeat is set to `"*"` instead of an integer number, repeat the floor to fit the mass model height.
+`"floor_repeat": "*"` — If floor repeat is set to `"*"` instead of an integer number, repeat the floor to fit the mass model height.
 
 `F0, F1, S0, etc` — Vertical split, front (F) and side (S) facades definitions. Those primitive attributes come from the mass model.
 
