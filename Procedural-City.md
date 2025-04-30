@@ -119,7 +119,7 @@ The example facade is a 5-floor building. First floor is a ground floor and then
 #### Mass Model Attributes
 The starting point is the input **Mass Model** with all necessary **primitive** attributes defined:
 * `facade_orientation`: Facade Orientation, which axis the facade is facing, `F` - front, `B` - back, `S` - side.
-* `facade_scale`: Facade Scale Factor, the width of the facade in relative units, `1` - narrow, `2` - medium, `3` - wide facade size.
+* `facade_scale`: Facade Scale Factor, the width of the facade in relative units, `1` - narrow, `2` - medium, `3` - wide, etc.
 * `building_style`: Building Style, string attribute for a certain architectural style. Each style has its own JSON file.
 
 ### Vertical Segmentation (Floors/Levels)
