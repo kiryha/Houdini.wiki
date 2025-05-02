@@ -10,6 +10,7 @@ Content
   - [Abstract](#abstract)
   - [Workflow](#workflow)
     - [Shape Grammar Definition](#shape-grammar-definition)
+    - [Shape Grammar Example](#shape-grammar-example)
 
 # Procedural Facade Segmentation with a Shape Grammar
 ## Abstract
@@ -55,26 +56,26 @@ The same style can be applied to the Mass Models of different sizes. To support 
 
 To support the width variations, we are introducing a **facade scale** and **facade orientation** attributes (calculated and stored at the mass model level). Facade scale is an integer value for relative facade width (0, 1, 2, etc). Facade orientation defines the side of the building ("F" for front, "S" for side, "R" for the roof, etc). The _facade scale_ combined with the _facade orientation_ (F0, S0, F1, etc) gives us a **floor rule**.
 
-#### Example JSON Grammar for a Simple Facade
-The example facade is a 5-floor building. First floor is a ground floor and then we have 4 similar foors.
+### Shape Grammar Example
+The example facade is an N-floor building. First floor is a ground floor and then we have 4 similar foors.
 
 ```c++
 {
   "levels": {
-    "0": {                                  // Ground floor
-      "level_index": 0,
-      "floor_height": 4.0,
-      "floor_repeat": 1,  
+    "0": {                                  // Definition of the first floor
+      "level_index": 0,                     // Number of current level
+      "floor_height": 4.0,                  // Height of the floors in current level
+      "floor_repeat": 1,                    // Level 0 divided into 1 floor
       "floor_rule": {
-        "F0": [ "C|(A)*|E|(A)*|C" ],        // front
+        "F0": [ "C|(A)*|E|(A)*|C" ],        // Rule of the building front ("F" attribute of a Masss Model)
         "S0": [ "C|(A)*|C" ]                // side
       }
     },
 
-    "1": {                                  // Upper‑floor template
+    "1": {                                  // Upper‑floors template
       "level_index": 1,
       "floor_height": 3.0,
-      "floor_repeat": "*",                  // repeat floor N times to fit facade height
+      "floor_repeat": "*",                  // Repeat floor N times to fit facade height
       "floor_rule": {
         "F0": [ "C|(A-W)*|A|C" ],           // three windows separated by A
         "S0": [ "C|(A)|C" ]                 // plain side wall
