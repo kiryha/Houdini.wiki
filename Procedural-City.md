@@ -16,7 +16,7 @@ Content
     - [Segmentation Attributes](#segmentation-attributes)
 - [Assembly of Building](#assembly-of-building)
   - [Asset Library](#asset-library)
-  - (Procedural Assets](#procedural-assets)
+  - [Procedural Assets](#procedural-assets)
 
 # Procedural Facade Segmentation with a Shape Grammar
 ## Abstract
