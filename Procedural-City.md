@@ -11,6 +11,10 @@ Content
   - [Workflow](#workflow)
     - [Shape Grammar Definition](#shape-grammar-definition)
     - [Shape Grammar Example](#shape-grammar-example)
+    - [Shape Grammar Semantics](#shape-grammar-semantics)
+    - [Segmentation Process](#segmentation-process)
+    - [Segmentation Attributes](#segmentation-attributes)
+- [Assembly of Building](#assembly-of-building)
 
 # Procedural Facade Segmentation with a Shape Grammar
 ## Abstract
@@ -62,32 +66,42 @@ The example facade is an N-floor building. First floor is a ground floor and the
 ```c++
 {
   "levels": {
-    "0": {                                  // Definition of the first floor
+    "0": {                                  // Definition of the first level: one static floor
       "level_index": 0,                     // Number of current level
       "floor_height": 4.0,                  // Height of the floors in current level
       "floor_repeat": 1,                    // Level 0 divided into 1 floor
       "floor_rule": {
         "F0": [ "C|(A)*|E|(A)*|C" ],        // Rule of the building front ("F" attribute of a Masss Model)
-        "S0": [ "C|(A)*|C" ]                // side
+        "S0": [ "C|(A)*|C" ]                // Rule for the building sides
       }
     },
 
-    "1": {                                  // Upper‑floors template
+    "1": {                                  // Definition of the second level: N floors
       "level_index": 1,
-      "floor_height": 3.0,
+      "floor_height": 3.0,                  // Height of the floor in second level
       "floor_repeat": "*",                  // Repeat floor N times to fit facade height
       "floor_rule": {
-        "F0": [ "C|(A-W)*|A|C" ],           // three windows separated by A
-        "S0": [ "C|(A)|C" ]                 // plain side wall
+        "F0": [ "C|(A)*|C" ],               // Module "A" repeated between corner modules "C", "A" can be scaled
+        "S0": [ "C|(A)|C" ]                 // Module "A" repeated between corner modules "C", width of "A" is static
+      }
+    },
+
+    "2": {                                  // Definition of the last level: two top floors
+      "level_index": 1,
+      "floor_height": 5.0,                  // Height of the top floor
+      "floor_repeat": 2,                    // Repeat floor 2 times
+      "floor_rule": {
+        "F0": [ "C|(W)*|C" ],               
+        "S0": [ "C|(W)*|C" ]                 
       }
     }
   },
 
-  "modules": {                              // reusable façade pieces
-    "C": { "width": 0.5 },                  // corner pier
-    "A": { "width": 1.0 },                  // wall/pier between windows
-    "W": { "width": 2.0 },                  // window bay
-    "E": { "width": 2.5 }                   // entrance door
+  "modules": {                              // Reusable façade pieces
+    "C": { "width": 0.5 },                  // Corner pier
+    "A": { "width": 1.0 },                  // Wall/pier between windows
+    "W": { "width": 2.0 },                  // Window bay
+    "E": { "width": 2.5 }                   // Entrance door
   }
 }
 ```
@@ -119,27 +133,29 @@ The example facade is an N-floor building. First floor is a ground floor and the
     * stochastic (random choice / weighted choice).
 * Useful for subtle variation without changing size category.
 
-#### Shape Grammar Semantics
+### Shape Grammar Semantics
 * `|` — Module bucket boundary. A bucket can be filled with a single module, repeated modules, or a macro pattern of modules
 * `C, W, A, ...` — Module. A key in the BDF file modules dictionary. Each level in the BDF has it's own module dictionary,
 * `(...)` — Repeat module/modules in parentheses unless it fits in the facade length.
 * `[...]n` — Repeat module in square brackets "n" times
 * `*` — The buckets module can be scaled to fit the facade.
 
-#### Mass Model Attributes
-The starting point is the input **Mass Model** with all necessary **primitive** attributes defined:
-* `facade_orientation`: Facade Orientation, which axis the facade is facing, `F` - front, `B` - back, `S` - side.
-* `facade_scale`: Facade Scale Factor, the width of the facade in relative units, `1` - narrow, `2` - medium, `3` - wide, etc.
-* `building_style`: Building Style, string attribute for a certain architectural style. Each style has its own JSON file.
-
-### Vertical Segmentation (Floors/Levels)
+### Segmentation Process
+#### Vertical Segmentation (Floors/Levels)
 We loop through each facade primitive. On a primitive level, we get Mass Model attributes.  
 According to the attributes and BDF data, we calculate the "levels data" necessary for vertical segmentation. Within another loop (by number of floors), we split the facade into levels and floors, sort the floor primitives, and assign attributes to floor primitives.
 
 Note: **one floor of the level should be set as repeatable** (`"floor_repeat": "*"`) to support different mass model heights. The system will calculate how many repeatable floors we can fit into the facade height without scaling. As a result, when pre-molded modules are placed on the facade, the final building can be smaller than the mass model. 
 
-### Horizontal Segmentation (Tiles/Windows)
-Each floor band is then subdivided vertically (along the facade’s width) into smaller segments. According to the grammar, these segments could represent walls, windows, doors, etc., arranged across the floor​. For instance, a ground floor might be split into an entrance region and wall segments, while an upper floor is split into a series of window panels separated by wall columns.
+#### Horizontal Segmentation (Tiles/Windows)
+Each floor band is then subdivided vertically (along the facade’s width) into smaller segments. According to the grammar, these segments could represent walls, windows, doors, etc., arranged across the floor​. For instance, a ground floor might be split into an entrance region and wall segments, while an upper floor is split into a series of window panels separated by wall columns.4
+
+### Segmentation Attributes
+#### Mass Model Attributes
+The starting point is the input **Mass Model** with all necessary **primitive** attributes defined:
+* `facade_orientation`: Facade Orientation, which axis the facade is facing, `F` - front, `B` - back, `S` - side.
+* `facade_scale`: Facade Scale Factor, the width of the facade in relative units, `1` - narrow, `2` - medium, `3` - wide, etc.
+* `building_style`: Building Style, string attribute for a certain architectural style. Each style has its own JSON file.
 
 #### Segmented Mass Model Attributes
 After segmentation is done, we get a splitter facade model with such **primitive attributes**:
@@ -151,12 +167,12 @@ After segmentation is done, we get a splitter facade model with such **primitive
 * `X, Y, Z`: Local axis of current primitive, `Z` is a facade Normal
 * `P0, P1`: Start and end point coordinates of a floor baseline.
 
-### Assembly of Segments
+# Assembly of Building
 After these splits, the facade is composed of many smaller polygonal pieces, each corresponding to a logical facade element (e.g. a window region or wall panel). At this stage, the segmentation is complete. The next step will be to instantiate detailed pre-modeled geometry.
 
 Never scale high‑detail modules (windows, balconies) non‑uniformly. If the slot doesn’t match, pick a narrower or wider variant, or change the grammar so the maths fits. Only featureless filler panels are allowed to stretch.
 
-#### The asset library you need  
+## The asset library you need  
 * **Fixed‑width meshes** for any element that can’t stretch: windows, doors, corner piers, balcony boxes. Width variants are cheap: same mesh cloned at 1 m, 1.2 m, 1.5 m, 2 m…
 * **Scalable meshes for plain surfaces**: blank wall, trim, spandrel panel. Author with clean UVs along X so stretching doesn’t show.
 * **Tile‑able meshes**: repeating grille, louvre, vent strip; just repeat until fit.
