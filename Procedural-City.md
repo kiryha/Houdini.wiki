@@ -1,11 +1,15 @@
-# Intro
+# Introduction
 This project aims to design and implement a procedural workflow for city modeling.
 
 The high-level overview of the process:
 [![](https://live.staticflickr.com/65535/53450353109_45c1538e07_o.png)](https://live.staticflickr.com/65535/53450353109_45c1538e07_o.png)
 
 Content
+- [Introduction](#introduction)
 - [Procedural Facade Segmentation with a Shape Grammar](#procedural-facade-segmentation-with-a-shape-grammar)
+  - [Abstract](#abstract)
+  - [Workflow](#workflow)
+    - [Shape Grammar Definition](#shape-grammar-definition)
 
 # Procedural Facade Segmentation with a Shape Grammar
 ## Abstract
@@ -28,7 +32,7 @@ The Mass Model facade attributes include:
 
 The [Houdini HIP file](https://github.com/kiryha/Houdini/blob/master/Eve/lib/hips/shape_grammar.hiplc) with injected data and logic.
 
-## Overview
+## Workflow
 The system workflow is divided into three main stages: 
 
 * Creating shape grammar files to define building styles,
