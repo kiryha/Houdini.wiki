@@ -12,16 +12,16 @@ The grammar operates in two tiers:
 * **Level grammar** (vertical) cuts the wall into floors.
 * **Bucket grammar** (horizontal) cuts each floor into labelled slots.
 
-This setup interprets the JSON, performs the cuts, and writes attributes. After splitting, each slot is tagged so that later passes can instance or generate geometry (utilizing a pre-modeled modules library).
+This setup interprets the JSON, performs the cuts, and writes attributes. After splitting, each slot is tagged so that later passes can instance or generate geometry (utilizing a pre-modeled modules library or procedural assets).
 
-The inputs to the system are: building **Mass Model** with defined facade attributes, and a **Shape Grammar File**. The result is a Mass Model split into floors and modules, with module attributes assigned:
+The inputs to the system are: a building **Mass Model** with defined facade attributes, and a **Shape Grammar File**. The result is a Mass Model split into floors and modules, with module attributes assigned:
 
 [![](https://live.staticflickr.com/65535/54482925754_6c3ba593b4_o.png)](https://live.staticflickr.com/65535/54482925754_6c3ba593b4_o.png)
 
-The facade attributes include:
-* Building Style (BDF)
-* Facade Orientation (F)
-* Facade Scale (0)
+The Mass Model facade attributes include:
+* Building Style ("BDF", "HKG", etc.)
+* Facade Orientation ("F", "S", "B", etc.)
+* Facade Scale (0, 1, 2, etc.)
 
 The [Houdini HIP file](https://github.com/kiryha/Houdini/blob/master/Eve/lib/hips/shape_grammar.hiplc) with injected data and logic.
 
@@ -35,7 +35,7 @@ The system workflow is divided into three main stages:
 Below is the high-level process:
 
 ### Shape Grammar Definition
-The JSON describes the mass model hierarchical split rules. Each building in the city can have its own style. We store each **Building Style** in a separate Building Definition JSON file (**BDF**).  We assume this JSON is authored manually by the artist. 
+The JSON describes the mass model hierarchical split rules. Each building in the city can have its own style. We store each **Building Style** in a separate Building Definition JSON file (**BDF**). We assume the artist authored this JSON manually. 
 
 In the JSON, we represent the facade decomposition in two tiers:  
 * **Vertical rules (Level Grammar)**: Defines how the facade is divided into levels and floors (vertical slices). Each entry might specify a floor height and a repetition count for repeated floors. 
