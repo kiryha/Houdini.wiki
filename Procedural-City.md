@@ -84,7 +84,7 @@ The example facade is an N-floor building. First floor is a ground floor and the
       "floor_repeat": "*",                  // Repeat floor N times to fit facade height
       "floor_rule": {
         "F0": [ "C|(A)*|C" ],               // Module "A" repeated between corner modules "C", "A" can be scaled
-        "S0": [ "C|(A)|C" ]                 // Module "A" repeated between corner modules "C", width of "A" is static
+        "S0": [ "C|(A)|C" ]                 // Same pattern, the width of "A" is static
       }
     },
 
