@@ -15,6 +15,8 @@ Content
     - [Segmentation Process](#segmentation-process)
     - [Segmentation Attributes](#segmentation-attributes)
 - [Assembly of Building](#assembly-of-building)
+  - [Asset Library](#asset-library)
+  - (Procedural Assets](#procedural-assets)
 
 # Procedural Facade Segmentation with a Shape Grammar
 ## Abstract
@@ -148,9 +150,13 @@ According to the attributes and BDF data, we calculate the "levels data" necessa
 Note: **one floor of the level should be set as repeatable** (`"floor_repeat": "*"`) to support different mass model heights. The system will calculate how many repeatable floors we can fit into the facade height without scaling. As a result, when pre-molded modules are placed on the facade, the final building can be smaller than the mass model. 
 
 #### Horizontal Segmentation (Tiles/Windows)
-Each floor band is then subdivided vertically (along the facade’s width) into smaller segments. According to the grammar, these segments could represent walls, windows, doors, etc., arranged across the floor​. For instance, a ground floor might be split into an entrance region and wall segments, while an upper floor is split into a series of window panels separated by wall columns.4
+Each floor band is then subdivided vertically (along the facade’s width) into smaller segments. According to the grammar, these segments could represent walls, windows, doors, etc., arranged across the floor​. For instance, a ground floor might be split into an entrance region and wall segments, while an upper floor is split into a series of window panels separated by wall columns.
+
+After these splits, the facade is composed of many smaller polygonal pieces, each corresponding to a logical facade element (e.g. a window region or wall panel). At this stage, the segmentation is complete. The next step will be to instantiate detailed pre-modeled geometry.
 
 ### Segmentation Attributes
+To propagate building data to the next stages of procedural modeling, we rely on point, primitive and detail attributes of geometry.
+
 #### Mass Model Attributes
 The starting point is the input **Mass Model** with all necessary **primitive** attributes defined:
 * `facade_orientation`: Facade Orientation, which axis the facade is facing, `F` - front, `B` - back, `S` - side.
@@ -168,17 +174,24 @@ After segmentation is done, we get a splitter facade model with such **primitive
 * `P0, P1`: Start and end point coordinates of a floor baseline.
 
 # Assembly of Building
-After these splits, the facade is composed of many smaller polygonal pieces, each corresponding to a logical facade element (e.g. a window region or wall panel). At this stage, the segmentation is complete. The next step will be to instantiate detailed pre-modeled geometry.
+The segmented mass model is a blueprint for facade detailing. We have two ways to replace the mass model with the final geometry for the rendering:
+* Utilize pre-modeled modules (e.g. building scans or handmade pieces)
+* Copy procedural assets
 
-Never scale high‑detail modules (windows, balconies) non‑uniformly. If the slot doesn’t match, pick a narrower or wider variant, or change the grammar so the maths fits. Only featureless filler panels are allowed to stretch.
+The first option will allow the instancing of a highly detailed geometry at the scale of the city. Memory efficient. 
 
-## The asset library you need  
+Using procedural assets allows infinite variations on the building level for the cost of prformance.
+
+## The Asset Library
 * **Fixed‑width meshes** for any element that can’t stretch: windows, doors, corner piers, balcony boxes. Width variants are cheap: same mesh cloned at 1 m, 1.2 m, 1.5 m, 2 m…
 * **Scalable meshes for plain surfaces**: blank wall, trim, spandrel panel. Author with clean UVs along X so stretching doesn’t show.
 * **Tile‑able meshes**: repeating grille, louvre, vent strip; just repeat until fit.
 * **Transition pieces**: left and right “caps” that bluntly hide mismatches (Matrix used WallCapL, WallCapR).
 
 Nothing stops you from generating the mesh procedurally instead of pre‑modeling, but the film/game pipelines usually go with pre‑modeled modules + instancing because it’s fast and art‑directable.
+
+## Procedural Assets
+Substitution of modules with procedural assets provides full control of the building detailing. We can change parameters of a window individually for each copy, making each copy unique. 
 
 # Workflow R&D
 ## Building Structure and Shape Grammar
