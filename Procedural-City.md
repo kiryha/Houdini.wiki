@@ -1,5 +1,5 @@
 # Introduction
-This project aims to design and implement a procedural workflow for city modeling.
+This project aims to design and implement a procedural workflow for city modeling in Houdini.
 
 The high-level overview of the process:
 [![](https://live.staticflickr.com/65535/53450353109_45c1538e07_o.png)](https://live.staticflickr.com/65535/53450353109_45c1538e07_o.png)
