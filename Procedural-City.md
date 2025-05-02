@@ -174,6 +174,10 @@ After segmentation is done, we get a splitter facade model with such **primitive
 * `P0, P1`: Start and end point coordinates of a floor baseline.
 
 # Assembly of Building
+The example of procedural facade modelling: JSON Building Definition File (HKG Style), Mass Model, Segmented Mass Model with attributes, assembled from procedural asset building. 
+
+[![](https://live.staticflickr.com/65535/54492251501_5f8c05e278_o.png)](https://live.staticflickr.com/65535/54492251501_5f8c05e278_o.png)
+
 The segmented mass model is a blueprint for facade detailing. We have two ways to replace the mass model with the final geometry for the rendering:
 * Utilize pre-modeled modules (e.g. building scans or handmade pieces)
 * Copy procedural assets
