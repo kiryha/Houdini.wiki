@@ -168,6 +168,7 @@ After segmentation is done, we get a splitter facade model with such **primitive
 * `facade_height`: The vertical size of the facade primitive. Used to calculate repeatable floors to fit the facade height.
 * `level_index`: Level number of current primitive
 * `floor_index`: Floor number of current primitive
+* `floor_scale`: Vertical scale of all modules in the level
 * `module_name`: Module Name for current primitive
 * `module_scale`: Horizontal scale of a current module
 * `X, Y, Z`: Local axis of current primitive, `Z` is a facade Normal
