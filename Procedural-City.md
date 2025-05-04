@@ -6,6 +6,7 @@ The high-level overview of the process:
 
 Content
 - [Introduction](#introduction)
+- [Mass Model Generation](#mass-model-generation)
 - [Procedural Facade Segmentation with a Shape Grammar](#procedural-facade-segmentation-with-a-shape-grammar)
   - [Abstract](#abstract)
   - [Workflow](#workflow)
@@ -17,6 +18,9 @@ Content
 - [Assembly of Building](#assembly-of-building)
   - [Asset Library](#asset-library)
   - [Procedural Assets](#procedural-assets)
+
+# Mass Model Generation
+This procedural system generates a rough polygonal building representation called **Mass Model**.
 
 # Procedural Facade Segmentation with a Shape Grammar
 ## Abstract
