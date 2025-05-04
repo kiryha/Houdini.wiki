@@ -169,10 +169,12 @@ After segmentation is done, we get a splitter facade model with such **primitive
 * `level_index`: Level number of current primitive
 * `floor_index`: Floor number of current primitive
 * `floor_scale`: Vertical scale of all modules in the level
+* `floor_height`: Vertical size of the floor from BDF
 * `module_name`: Module Name for current primitive
 * `module_scale`: Horizontal scale of a current module
+* `module_width`: Horizontal size of a module from BDF
 * `X, Y, Z`: Local axis of current primitive, `Z` is a facade Normal
-* `P0, P1`: Start and end point coordinates of a floor baseline.
+* `P0, P1`: A floor baseline's start and end point coordinates.
 
 # Assembly of Building
 The example of procedural facade modelling: JSON Building Definition File (HKG Style), Mass Model, Segmented Mass Model with attributes, assembled from procedural asset building. 
