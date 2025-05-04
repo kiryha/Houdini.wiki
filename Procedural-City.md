@@ -198,16 +198,6 @@ Nothing stops you from generating the mesh procedurally instead of pre‑modelin
 ## Procedural Assets
 Substitution of modules with procedural assets provides full control of the building detailing. We can change parameters of a window individually for each copy, making each copy unique. 
 
-# Workflow R&D
-## Building Structure and Shape Grammar
-The building shape is defined by the **mass model**, a simplified representation of a building structure.
-
-To refine the building, we slice it into individual modular components. We organize modules by **levels**, vertical segments of a building. The level can contain one or more floors.
-
-Base Modules: corner, wall, entrance. Additional Modules: Wall Cap, Transition (designed to be scaled to fill the gaps), Pillar/Column. The **building modules** are generated in a specific size, size is stored in a module dictionary as width and height.
-
-**Shape Grammar** represents an architectural style, so it may be reproduced on buildings (mass models) of different sizes. 
-
 # Solaris and USD
 #### Import USD to Solaris
 * From "Geo" context: **Scene Import (All)** or **Sop Import** nodes.
