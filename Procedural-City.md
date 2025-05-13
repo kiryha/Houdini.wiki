@@ -22,6 +22,12 @@ Content
 # Mass Model Generation
 This procedural system generates a rough polygonal building representation called **Mass Model**.
 
+#### Mass Model Attributes
+The **Mass Model** comes with all necessary **primitive** attributes for the next stages:
+* `facade_orientation`: Facade Orientation, which axis the facade is facing, `F` - front, `B` - back, `S` - side.
+* `facade_scale`: Facade Scale Factor, the width of the facade in relative units, `1` - narrow, `2` - medium, `3` - wide, etc.
+* `building_style`: Building Style, string attribute for a certain architectural style. Each style has its own JSON file.
+
 # Procedural Facade Segmentation with a Shape Grammar
 ## Abstract
 Introducing a procedural system to split a polygonal **Mass Model** of a building into smaller sections using **shape grammar rules**. According to the grammar, the approach treats the facade as an initial shape subdivided vertically into **floors** and then horizontally into **modules** — facade elements (e.g., walls, windows, and doors, etc.). This allows a Houdini setup where a single input quad is automatically partitioned floor-by-floor and window-by-window based on rules. 
@@ -160,12 +166,6 @@ After these splits, the facade is composed of many smaller polygonal pieces, eac
 
 ### Segmentation Attributes
 To propagate building data to the next stages of procedural modeling, we rely on point, primitive and detail attributes of geometry.
-
-#### Mass Model Attributes
-The starting point is the input **Mass Model** with all necessary **primitive** attributes defined:
-* `facade_orientation`: Facade Orientation, which axis the facade is facing, `F` - front, `B` - back, `S` - side.
-* `facade_scale`: Facade Scale Factor, the width of the facade in relative units, `1` - narrow, `2` - medium, `3` - wide, etc.
-* `building_style`: Building Style, string attribute for a certain architectural style. Each style has its own JSON file.
 
 #### Segmented Mass Model Attributes
 After segmentation is done, we get a splitter facade model with such **primitive attributes**:
