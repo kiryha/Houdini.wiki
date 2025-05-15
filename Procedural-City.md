@@ -22,6 +22,8 @@ Content
 # Mass Model Generation
 This procedural system generates a rough polygonal building representation called **Mass Model**. The output of this system is a polygonal shape with a set of primitive attributes.
 
+[![](https://live.staticflickr.com/65535/54521197732_592bcb5c06_b.jpg)](https://live.staticflickr.com/65535/54521197732_592bcb5c06_b.jpg)
+
 #### Mass Model Attributes
 The **Mass Model** comes with all necessary **primitive** attributes for the next stages:
 * `facade_orientation`: Facade Orientation, which axis the facade is facing, `F` - front, `B` - back, `S` - side.
