@@ -1,5 +1,5 @@
 # Introduction
-![facade](https://github.com/kiryha/Houdini/blob/master/Eve/docs/images/facade.jpg)
+[![](https://github.com/kiryha/Houdini/blob/master/Eve/docs/images/facade.jpg)](https://github.com/kiryha/Houdini/blob/master/Eve/docs/images/facade.jpg)
 This project aims to design and implement a procedural workflow for city modeling in Houdini.
 
 The high-level overview of the process:
