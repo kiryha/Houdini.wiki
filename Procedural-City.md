@@ -1,5 +1,4 @@
 # Introduction
-[![](https://github.com/kiryha/Houdini/blob/master/Eve/docs/images/facade.jpg)](https://github.com/kiryha/Houdini/blob/master/Eve/docs/images/facade.jpg)
 This project aims to design and implement a procedural workflow for city modeling in Houdini.
 
 The high-level overview of the process:
@@ -208,6 +207,7 @@ Nothing stops you from generating the mesh procedurally instead of pre‑modelin
 Substitution of modules with procedural assets provides full control of the building detailing. We can change parameters of a window individually for each copy, making each copy unique. 
 
 # Solaris and USD
+[![](https://github.com/kiryha/Houdini/blob/master/Eve/docs/images/facade.jpg)](https://github.com/kiryha/Houdini/blob/master/Eve/docs/images/facade.jpg)
 #### Import USD to Solaris
 * From "Geo" context: **Scene Import (All)** or **Sop Import** nodes.
 * From USD File: **Sublayer** or **Asset Reference** nodes
