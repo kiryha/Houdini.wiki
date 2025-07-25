@@ -1,13 +1,14 @@
 # Introduction
-For those who tried or even afraid to begin to learn VEX but fail and stop because it was too hard. 
+For those who tried or were even afraid to begin to learn VEX but failed and stopped because it was too hard. 
+[![](https://live.staticflickr.com/65535/50094728617_35c1dcc526_o.png)](https://live.staticflickr.com/65535/50094728617_35c1dcc526_o.png)
 
-Here you will **learn VEX** and applied math **starting from the basics**. From general to specific, keeping things extremely simple, with a detailed explanation we will go through the process of solving problems with the help of programming.
+Here you will **learn VEX** and applied math **starting from the basics**. From general to specific, keeping things extremely simple, with a detailed explanation, we will go through the process of solving problems using programming.
 
-In order to follow you need elementary knowledge of Houdini UI and an essential understanding of core programming concepts. If you can render the metal sphere and able to distinguish a `loop` form `variable`, then you are fine to go. If not, that is also fine. Check [Programming Basics tutorial](Programming-basics) if you are a total noob in developing.
+In order to follow, you need basic knowledge of Houdini UI and an essential understanding of core programming concepts. If you can render the metal sphere and can distinguish a `loop` from `variable`, then you are fine to go. If not, that is also fine. Check [Programming Basics tutorial](Programming-basics) if you are a total noob in developing.
 
-The **only important thing you really need to start is a strong desire** to finally kick off the VEX code by yourself, not just copying symbols from arbitrary tutorials.
+The **only important thing you need to start is a strong desire** to finally kick off the VEX code by yourself, not just copying symbols from arbitrary tutorials.
 
-This article is structured in a way that the beginner information locate on top and the more you go down, the more advanced it becomes.
+This article is structured in a way that the beginner information is located on top, and the more you go down, the more advanced it becomes.
 
 Article content:  
 - [VEX orientation](#vex-orientation)  
@@ -22,32 +23,32 @@ Article content:
 All exercises from this chapter you can find in [VEX snippets hip file](../blob/master/Eve/lib/hips/vex_snippets.hipnc)
 
 # VEX orientation
-The goal here is to start with the straightforward and basic tasks keeping the amount of code minimal and gradually, step by step increase the complexity of exercises. If you will really understand the basics it would be easy to develop extra functionality for the staring code.
+The goal here is to start with the straightforward and basic tasks, keeping the amount of code minimal, and gradually, step by step, increase the complexity of the exercises. If you understand the basics, it would be easy to develop extra functionality for the starting code.
 
 ### Attribute Wrangle
 The Attribute Wrangle node creates or modifies existing geometry with a code written in VEX language. 
 
-Any code written in any programming language needs to be compiled (converted from human-readable form to machine code) and executed. Some languages like Python do code compilation behind the scene, so you just run the code and get results. Usually, any program takes something as input, produce some computations, and output some results. 
+Any code written in any programming language needs to be compiled (converted from human-readable form to machine code) and executed. Some languages like Python, do code compilation behind the scenes, so you just run the code and get results. Usually, any program takes something as input, produces some computations, and outputs some results. 
 
 E.g. `print 2 + 2` program in Python will produce the addition `+` of two input values `2` and `2`, and output the result of `4`.
 
-The Attribute Wrangle node is a container for the VEX code which allows making desired computation on input geometry and so you can get results from the node output. 
+The Attribute Wrangle node is a container for the VEX code, which allows making desired computations on input geometry, and so you can get results from the node output. 
 
 #### Create a wrangle in a fresh Houdini scene
 - Press TAB in Node View, type `geometry`, hit ENTER
-- Dive inside "Geometry" node, delete "File" node
+- Dive inside the "Geometry" node, delete the "File" node
 - Press TAB, type `aw`, hit ENTER to create the "Attribute Wrangle" node.
 
 The Attribute Wrangle node can execute a VEX code in two different ways: `serial` and `parallel`.
 
 #### Serial mode
-Attribute Wrangle working in `serial` mode if you set the "Run Over" parameter to Detail.
+Attribute Wrangle is working in `serial` mode if you set the "Run Over" parameter to Detail.
 
 [![](https://live.staticflickr.com/65535/50090347908_068b0a8b44_o.png)](https://live.staticflickr.com/65535/50090347908_068b0a8b44_o.png)
 
-In serial mode, the VEX code written in `VEXpression` window will be executed once. This is the usual workflow of programming, the code executed line by line and produces some result at the end. 
+In serial mode, the VEX code written in the `VEXpression` window will be executed once. This is the usual workflow of programming; the code is executed line by line and produces a result at the end. 
 
-You don`t need to connect geometry in order to work with a Wrangle in this mode, although you can if you need it. You will be able to access your geometry attributes for every point (vertex or primitive) by their indexes.
+You don`t need to connect geometry to work with a Wrangle in this mode, although you can if you need it. You will be able to access your geometry attributes for every point (vertex or primitive) by their indexes.
 
 Create Attribute Wrangle, set Run Over Detail, enter code:
 
@@ -55,7 +56,7 @@ Create Attribute Wrangle, set Run Over Detail, enter code:
 printf('%s\n', 'Hello, World!');
 ```
 
-You should have a "Hello, World!" message in the Houdini Console window. Never mind if you don't understand the code, we are just exploring the concept of code flow here.
+You should have a "Hello, World!" message in the Houdini Console window. Never mind if you don't understand the code; we are just exploring the concept of code flow here.
 
 Now connect any geometry to the first wrangle input. Let`s print the X position of the third point (index of the third point is 2):
 
@@ -66,7 +67,7 @@ vector point_position = point(0, 'P', 2);
 printf('position X = %s\n', point_position.x);
 ```
 
-In order to get a positions for all input points, you need to create an array of all those points, [iterate](Programming-basics#loops) through that array and get position for each point during each step of the iteration.
+To get a position for all input points, you need to create an array of all those points, [iterate](Programming-basics#loops) through that array, and get a position for each point during each step of the iteration.
 
 ```C
 printf('%s\n', 'Hello, World!');
@@ -77,12 +78,12 @@ for(int i=0; i<npoints(0); i++){
 }
 ```
 
-#### Paralel mode
+#### Parallel mode
 Attribute Wrangle working in `parallel` mode when you set the "Run Over" parameter to Primitives, Points, Vertices, or Number.
 
 [![](https://live.staticflickr.com/65535/50043855783_23d9464339_o.png)](https://live.staticflickr.com/65535/50043855783_23d9464339_o.png)
 
-You need to have at least one point as input to be able to work in parallel mode, e.g. connect any geometry to your Attribute Wrangle. The VEX code written in `VEXpression` window will be executed on every point at the same time (that's why it called parallel).
+You need to have at least one point as input to be able to work in parallel mode, e.g. connect any geometry to your Attribute Wrangle. The VEX code written in the `VEXpression` window will be executed on every point at the same time (that's why it called parallel).
 
 It does not mean that VEX code will be executed as many times as many points you have in input, but in cases when you accessing input geometry (e.g. reading a point position) it will be done for every point at the same time.
 
@@ -103,7 +104,7 @@ vector point_position = point(0, 'P', 2);
 printf('position X = %s\n', point_position.x);
 ```
 
-So far so good. What about all points positions? Here we go:
+So far so good. What about all point positions? Here we go:
 ```C
 printf('%s\n', 'Hello, World!');
 
@@ -113,11 +114,11 @@ printf('position X = %s\n', point_position.x);
 
 Some parts of the code work once ("Hello, World!"), another was executed on every point. The parallel mode might be confusing even for experienced users.  You need to practice a lot and you will get it. 
 
-For now, just imagine your Attribute Wrangle as a node that runs the VEX code from the VEXpression window and doing required stuff with your points.
+For now, just imagine your Attribute Wrangle as a node that runs the VEX code from the VEXpression window and does the required stuff with your points.
 
 
 ### Point concept
-Point is a basement of 3 Dimensional data representation and its a core entity in Houdini. Understanding points allow understanding a huge part of SOP context (an area where you are creating models) in Houdini. To make things simple you can consider the single point as a complete geometry of any complexity.
+Point is a basis of 3-dimensional data representation, and it's a core entity in Houdini. Understanding points allows understanding a huge part of SOP context (an area where you are creating models) in Houdini. To make things simple you can consider the single point as a complete geometry of any complexity.
 
 **Point** in Houdini is a basic container in 3D space with a number of **attributes** associated with it.  
 **Attributes** are just variables on points to store data. The minimal amount of point attributes is one: point position in the scene (`P`). Point position is a built-in [vector](Programming-basics#data-types) attribute, it holds 3 float number: point position in X, Y and Z in the global coordinate system (scene). 
