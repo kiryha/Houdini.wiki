@@ -1,5 +1,5 @@
 # Introduction
-For those who tried or were even afraid to begin to learn VEX but failed and stopped because it was too hard. 
+For those who tried (or were even afraid to begin) to learn VEX but failed and stopped because it was too hard. 
 [![](https://live.staticflickr.com/65535/50094728617_35c1dcc526_o.png)](https://live.staticflickr.com/65535/50094728617_35c1dcc526_o.png)
 
 Here you will **learn VEX** and applied math **starting from the basics**. From general to specific, keeping things extremely simple, with a detailed explanation, we will go through the process of solving problems using programming.
