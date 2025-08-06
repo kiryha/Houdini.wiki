@@ -15,6 +15,7 @@ The best places to start with VEX and Python in Houdini:
 - [Python for Artists](python-for-artists)
 - [USD for Artists](pixar-usd-python-api)  
 - [AI for Artists](ai-for-artists)  
+- [Procedural City R&D](procedural-city)
 
 ## Try Eve
 Would you be interested in trying Eve? Go to the [Eve Tutorials](pipeline-tutorials) section, and install and create your first project!
