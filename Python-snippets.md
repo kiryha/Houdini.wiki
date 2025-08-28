@@ -8,6 +8,18 @@ You can explore the node parameters with Python Shel:
 - Type `print node.asCode()`
 
 ## Snippets
+##### File Path modern operations
+```python
+from pathlib import Path
+
+p = Path("D:/projects/usd_publish_python/assets/udm_basic/udm_basic.usd")
+
+filename = p.name         # 'udm_basic.usd'
+directory = p.parent      # 'D:/projects/usd_publish_python/assets/udm_basic'
+stem = p.stem             # 'udm_basic'
+suffix = p.suffix         # '.usd'
+```
+
 ##### Code performance check
 ```python
 import cProfile
