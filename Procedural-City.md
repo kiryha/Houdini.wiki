@@ -233,5 +233,10 @@ USD/Solaris geometry prep: define material assignment by Houdini groups (create 
 
 Remove internal edges of a polygon: Divide SOP > Remove Shared Edges
 
+#### Instansing
+If we creating geometry with **SOP Create** LOP in Solaris and we have instances made with **Copy to Points** SOP:
+  - check "Pack and Instance" ON in the Copy To Points SOP, 
+  - in Sop Create, **Import from SOPs** tab > Primitive Definition > Packed Primitives > Create Point Instancer 
+
 # References
 [1] The Matrix Awakens: Creating a World | Tech Talk | State of Unreal 2022. https://www.youtube.com/watch?v=xLVJP-o0g28
