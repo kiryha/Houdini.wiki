@@ -1280,8 +1280,6 @@ The core idea of positional notation is that to represent any number you have a 
 
 In order to implement a positional notation, humans have to invent a zero first. It might look like an obvious solution today but indeed, back in time, it was not a trivial invention and a huge step forward.
 
-TBD...
-
 
 # VEX next steps
 Check [VEX snippets](vex-snippets) for more VEX examples.
